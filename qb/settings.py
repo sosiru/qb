@@ -75,9 +75,11 @@ INSTALLED_APPS = [
     "audit.apps.AuditConfig",
     "reports",
     "ledger.apps.LedgerConfig",
+    "activity.apps.ActivityConfig",
 ]
 
 MIDDLEWARE = [
+    "activity.middleware.ActivityLogMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     'whitenoise.middleware.WhiteNoiseMiddleware',
     "django.middleware.security.SecurityMiddleware",
@@ -168,6 +170,15 @@ CHANNEL_LAYERS = {
         "BACKEND": "channels.layers.InMemoryChannelLayer",
     },
 }
+
+# System-wide activity log (activity app): every request with source IP, parameters and response.
+# The Tanzira activity console reads it through /_activity/ using ACTIVITY_LOG_API_TOKEN.
+ACTIVITY_LOG_ENABLED = _env_bool("ACTIVITY_LOG_ENABLED", True)
+ACTIVITY_LOG_SERVICE = "quickbills"
+ACTIVITY_LOG_API_TOKEN = os.environ.get("ACTIVITY_LOG_API_TOKEN", "")
+ACTIVITY_LOG_MAX_BODY = int(os.environ.get("ACTIVITY_LOG_MAX_BODY", 64 * 1024))
+ACTIVITY_LOG_RETENTION_DAYS = int(os.environ.get("ACTIVITY_LOG_RETENTION_DAYS", 90))
+ACTIVITY_LOG_TRUST_FORWARDED = _env_bool("ACTIVITY_LOG_TRUST_FORWARDED", True)
 
 DATABASES = {
     "default": {

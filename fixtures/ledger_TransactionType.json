@@ -1,0 +1,67 @@
+[
+  {
+    "model": "ledger.transactiontype",
+    "pk": "27aca4e1-1dd3-4ced-8163-2e24bc246dff",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.174Z",
+      "updated_at": "2026-12-19T07:48:27.174Z",
+      "name": "WalletTransfer",
+      "simple_name": "Transfer",
+      "description": "",
+      "is_viewable": true,
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.transactiontype",
+    "pk": "3a3d873d-4394-48cd-b110-82dfbf803b03",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.172Z",
+      "updated_at": "2026-12-19T07:48:27.172Z",
+      "name": "WalletTopup",
+      "simple_name": "Topup",
+      "description": "",
+      "is_viewable": true,
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.transactiontype",
+    "pk": "6be66db8-7c11-4a45-b966-723ce9fea1f6",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.173Z",
+      "updated_at": "2026-12-19T07:48:27.173Z",
+      "name": "BatchDisbursement",
+      "simple_name": "Disbursement",
+      "description": "",
+      "is_viewable": true,
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.transactiontype",
+    "pk": "b9e59242-ee8e-4650-9291-e5f1e041fafa",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.174Z",
+      "updated_at": "2026-12-19T07:48:27.174Z",
+      "name": "Adjustment",
+      "simple_name": "Adjustment",
+      "description": "",
+      "is_viewable": true,
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.transactiontype",
+    "pk": "f315d727-91b5-4499-80ab-b3c83fcef8e7",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.173Z",
+      "updated_at": "2026-12-19T07:48:27.173Z",
+      "name": "WalletWithdrawal",
+      "simple_name": "Withdrawal",
+      "description": "",
+      "is_viewable": true,
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "model": "ledger.accountfieldtype",
+    "pk": "143b4843-74b2-42ac-9991-57eaf7d4b6f3",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.165Z",
+      "updated_at": "2026-12-19T07:48:27.165Z",
+      "name": "Current",
+      "description": "",
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.accountfieldtype",
+    "pk": "1703e07b-1679-40d2-bb27-c980f21b29b5",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.166Z",
+      "updated_at": "2026-12-19T07:48:27.166Z",
+      "name": "Charge",
+      "description": "",
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.accountfieldtype",
+    "pk": "86a74696-5525-458d-a5aa-ff831be85ecd",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.166Z",
+      "updated_at": "2026-12-19T07:48:27.166Z",
+      "name": "Uncleared",
+      "description": "",
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.accountfieldtype",
+    "pk": "c44b475e-dd6f-4a5a-96c3-8301745779e3",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.165Z",
+      "updated_at": "2026-12-19T07:48:27.165Z",
+      "name": "Reserved",
+      "description": "",
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.accountfieldtype",
+    "pk": "ce392186-efc7-4869-8656-55830ad25d01",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.164Z",
+      "updated_at": "2026-12-19T07:48:27.164Z",
+      "name": "Available",
+      "description": "",
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "08c53878-f308-4e27-bf0a-33ab1c5bf97b",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.203Z",
+      "updated_at": "2026-12-19T07:48:27.203Z",
+      "execution_profile": "d506fe2b-4577-4ab4-a2b5-f9bdaf320011",
+      "name": "WalletAdjustmentDebit",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "5aecdd01-4656-4b4a-b2bd-b245bed9c109",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.182Z",
+      "updated_at": "2026-12-19T07:48:27.182Z",
+      "execution_profile": "399a7400-77d9-47a8-9bcb-2bf9434b1e5d",
+      "name": "InitiatePayIn",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "70a51976-dbb9-485e-9a8e-cd7824401be2",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.193Z",
+      "updated_at": "2026-12-19T07:48:27.193Z",
+      "execution_profile": "1be2fb51-7489-4bcc-bd4c-1b75891077c7",
+      "name": "ApprovePayout",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "7cd4413d-c704-4657-b210-632b65dffad2",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.191Z",
+      "updated_at": "2026-12-19T07:48:27.191Z",
+      "execution_profile": "9155e252-3f73-4dd6-b4a9-57220032b2e5",
+      "name": "InitiatePayout",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "88f883e4-8a95-47cd-895e-ace34a96d72d",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.200Z",
+      "updated_at": "2026-12-19T07:48:27.200Z",
+      "execution_profile": "c34e21de-4a20-4478-b602-3cbf2807080f",
+      "name": "WalletAdjustmentCredit",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "910363de-295a-48cc-9dde-95cb1ef9ad07",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.188Z",
+      "updated_at": "2026-12-19T07:48:27.188Z",
+      "execution_profile": "e5b8ebe1-a6d3-41d2-a82e-736155bb4ca6",
+      "name": "CompletePayIn",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "b6f6ea26-82cb-4cf1-a326-5cf2158c68dc",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.185Z",
+      "updated_at": "2026-12-19T07:48:27.186Z",
+      "execution_profile": "8bb1b49c-55c6-413a-9845-64b8230e8bd2",
+      "name": "ApprovePayIn",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "e67324ed-bfcb-4560-8e68-b99e4febc4c8",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.198Z",
+      "updated_at": "2026-12-19T07:48:27.198Z",
+      "execution_profile": "241261f9-1dad-4b91-a77e-0a44fafd8791",
+      "name": "FailPayout",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "eb7f893f-29ba-42f2-8dd1-dccb1c8d39ba",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.195Z",
+      "updated_at": "2026-12-19T07:48:27.195Z",
+      "execution_profile": "8f521f79-89a8-4d2e-8194-641df9b4536d",
+      "name": "CompleteUnreservedPayout",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  }
+]

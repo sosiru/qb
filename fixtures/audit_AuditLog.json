@@ -1,0 +1,738 @@
+[
+  {
+    "model": "audit.auditlog",
+    "pk": "08285d29-a6ba-4f4b-a88a-615db4549a09",
+    "fields": {
+      "created_at": "2026-12-18T15:21:26.139Z",
+      "updated_at": "2026-12-18T15:21:26.139Z",
+      "actor": null,
+      "action": "http.request",
+      "description": "POST /api/v1/auth/login/ completed with HTTP 400.",
+      "target_type": "login",
+      "target_id": "9a975e24-5dc0-48e3-8de1-887e5a980ca3",
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/auth/login/",
+        "query_string": "",
+        "status_code": 400,
+        "duration_ms": 217.07,
+        "route_name": "login",
+        "auth_mode": null,
+        "integration_api_key_id": null,
+        "ip_address": "127.0.0.1",
+        "user_agent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "0dcc95d4-0862-4657-8f62-a445e13e8a1c",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.265Z",
+      "updated_at": "2026-12-19T07:48:30.265Z",
+      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "action": "payee.created",
+      "description": "Created payee Daniel Kiplagat.",
+      "target_type": "payee",
+      "target_id": "5f4cd98d-007f-45b9-8798-920ee5f140be",
+      "metadata": {
+        "payee_label": "Daniel Kiplagat",
+        "payee_type": "MOBILE",
+        "organization_id": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "1197dbb5-0131-4a7f-875c-b1d5c8230c27",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.346Z",
+      "updated_at": "2026-12-19T07:48:32.346Z",
+      "actor": "452e2736-a8ac-40a0-94f7-4c48a4c3dfb5",
+      "action": "payee.created",
+      "description": "Created payee Brookside Academy fees.",
+      "target_type": "payee",
+      "target_id": "3ab43e36-b117-43a9-b659-327e66a676df",
+      "metadata": {
+        "payee_label": "Brookside Academy fees",
+        "payee_type": "PAYBILL",
+        "organization_id": null
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "1a99ea43-4735-449a-a673-7a86f89f11a5",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.354Z",
+      "updated_at": "2026-12-19T07:48:32.354Z",
+      "actor": "eb16b7b6-7a42-4144-9964-248fecb06afb",
+      "action": "schedule.created",
+      "description": "Created payment schedule for Landlord — Mrs. Nduta worth KES 18000.00.",
+      "target_type": "schedule",
+      "target_id": "799d3418-4b6f-4313-8359-85e4b83c3d43",
+      "metadata": {
+        "payee_label": "Landlord — Mrs. Nduta",
+        "amount_minor": "18000.00",
+        "day_of_month": 1,
+        "interval_months": 1,
+        "next_due_date": "2027-01-01"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "481bc4b2-efcb-4437-8421-4aff7afe193b",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.300Z",
+      "updated_at": "2026-12-19T07:48:30.300Z",
+      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "action": "payee.created",
+      "description": "Created payee Ulinzi Security Group.",
+      "target_type": "payee",
+      "target_id": "e2bd29d5-f9c6-467b-9dbb-4f53b556995b",
+      "metadata": {
+        "payee_label": "Ulinzi Security Group",
+        "payee_type": "BANK",
+        "organization_id": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "54a920f9-be94-49d3-b314-d0f42d087f91",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.273Z",
+      "updated_at": "2026-12-19T07:48:30.273Z",
+      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "action": "payee.created",
+      "description": "Created payee Esther Nyambura.",
+      "target_type": "payee",
+      "target_id": "6275c19f-802a-4bdd-aaf9-cae3989dc05b",
+      "metadata": {
+        "payee_label": "Esther Nyambura",
+        "payee_type": "MOBILE",
+        "organization_id": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "5e849f74-03a6-49d1-8e94-977896574941",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.356Z",
+      "updated_at": "2026-12-19T07:48:32.356Z",
+      "actor": "452e2736-a8ac-40a0-94f7-4c48a4c3dfb5",
+      "action": "schedule.created",
+      "description": "Created payment schedule for SHA contribution worth KES 1500.00.",
+      "target_type": "schedule",
+      "target_id": "7d56d1f5-694b-474b-9b15-04976d33393b",
+      "metadata": {
+        "payee_label": "SHA contribution",
+        "amount_minor": "1500.00",
+        "day_of_month": 9,
+        "interval_months": 1,
+        "next_due_date": "2027-01-09"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "61a47a14-8ea5-49aa-b959-751182895d83",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.885Z",
+      "updated_at": "2026-12-19T07:48:32.885Z",
+      "actor": "eb16b7b6-7a42-4144-9964-248fecb06afb",
+      "action": "auth.login.succeeded",
+      "description": "Login completed for 254733000001 from 105.163.2.77.",
+      "target_type": "user",
+      "target_id": "eb16b7b6-7a42-4144-9964-248fecb06afb",
+      "metadata": {
+        "phone_number": "254733000001",
+        "ip_address": "105.163.2.77"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "62ae13ac-0a2d-41ff-b590-25d57cdaf500",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.885Z",
+      "updated_at": "2026-12-19T07:48:32.885Z",
+      "actor": "5204160b-1b11-435a-bdff-3d65c64f607d",
+      "action": "auth.login.succeeded",
+      "description": "Login completed for 254733000002 from 105.163.2.77.",
+      "target_type": "user",
+      "target_id": "5204160b-1b11-435a-bdff-3d65c64f607d",
+      "metadata": {
+        "phone_number": "254733000002",
+        "ip_address": "105.163.2.77"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "6c458dba-85dc-44b0-a922-f39127813ec5",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.885Z",
+      "updated_at": "2026-12-19T07:48:32.885Z",
+      "actor": "0e004bf2-7294-48d7-8040-45891b513ba9",
+      "action": "auth.login.succeeded",
+      "description": "Login completed for 254711000001 from 197.248.15.3.",
+      "target_type": "user",
+      "target_id": "0e004bf2-7294-48d7-8040-45891b513ba9",
+      "metadata": {
+        "phone_number": "254711000001",
+        "ip_address": "197.248.15.3"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "79578222-f932-4a96-8970-3be53316b71b",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.352Z",
+      "updated_at": "2026-12-19T07:48:32.352Z",
+      "actor": "452e2736-a8ac-40a0-94f7-4c48a4c3dfb5",
+      "action": "payee.created",
+      "description": "Created payee SHA contribution.",
+      "target_type": "payee",
+      "target_id": "fc1f3ee2-0210-4257-bf81-25f9b4179390",
+      "metadata": {
+        "payee_label": "SHA contribution",
+        "payee_type": "PAYBILL",
+        "organization_id": null
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "80e81d7b-622a-4d9b-a475-6ae040878a56",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.333Z",
+      "updated_at": "2026-12-19T07:48:32.333Z",
+      "actor": "5204160b-1b11-435a-bdff-3d65c64f607d",
+      "action": "payee.created",
+      "description": "Created payee DStv Compact.",
+      "target_type": "payee",
+      "target_id": "04dd7f69-0a0f-4800-b069-63bd053aa69d",
+      "metadata": {
+        "payee_label": "DStv Compact",
+        "payee_type": "PAYBILL",
+        "organization_id": null
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "8b373388-2f58-4a57-a6f9-9ad39714b74a",
+    "fields": {
+      "created_at": "2026-12-19T07:48:29.505Z",
+      "updated_at": "2026-12-19T07:48:29.505Z",
+      "actor": "969a49cb-7ac2-41b6-9f18-31268d22a396",
+      "action": "organization.created",
+      "description": "Created organization Savannah Logistics Ltd.",
+      "target_type": "organization",
+      "target_id": "d01b6bac-0955-4662-b6e6-a68f5b808c4d",
+      "metadata": {
+        "organization_name": "Savannah Logistics Ltd",
+        "role": "ADMIN"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "9bbe1723-9034-4700-945d-5c263c40ccaf",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.354Z",
+      "updated_at": "2026-12-19T07:48:32.354Z",
+      "actor": "eb16b7b6-7a42-4144-9964-248fecb06afb",
+      "action": "schedule.created",
+      "description": "Created payment schedule for Home internet worth KES 2999.00.",
+      "target_type": "schedule",
+      "target_id": "e4868465-2394-4f5c-8337-643fe5734810",
+      "metadata": {
+        "payee_label": "Home internet",
+        "amount_minor": "2999.00",
+        "day_of_month": 10,
+        "interval_months": 1,
+        "next_due_date": "2027-01-10"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "9cebedd7-cb3b-4ff9-ad46-02717d3d6f25",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.333Z",
+      "updated_at": "2026-12-19T07:48:30.333Z",
+      "actor": "713f3ff7-c0ab-405b-b45c-cf1943500a4d",
+      "action": "payee.created",
+      "description": "Created payee Ann Chebet.",
+      "target_type": "payee",
+      "target_id": "6c86acfc-4a56-43db-9664-d429bcdbd960",
+      "metadata": {
+        "payee_label": "Ann Chebet",
+        "payee_type": "MOBILE",
+        "organization_id": "d01b6bac-0955-4662-b6e6-a68f5b808c4d"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "9ec0e2dc-c4f6-40f4-948f-5fb09b009fe9",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.314Z",
+      "updated_at": "2026-12-19T07:48:32.314Z",
+      "actor": "eb16b7b6-7a42-4144-9964-248fecb06afb",
+      "action": "payee.created",
+      "description": "Created payee Home electricity.",
+      "target_type": "payee",
+      "target_id": "55e95f44-f28e-49dd-a0a6-da6cefca391f",
+      "metadata": {
+        "payee_label": "Home electricity",
+        "payee_type": "PAYBILL",
+        "organization_id": null
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "a1de88d2-52ad-4c68-99e3-5594d7f6430f",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.335Z",
+      "updated_at": "2026-12-19T07:48:30.335Z",
+      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "action": "schedule.created",
+      "description": "Created payment schedule for Block A common-area power worth KES 18500.00.",
+      "target_type": "schedule",
+      "target_id": "ee631a02-2e2c-4242-bd82-77ccb89c78f5",
+      "metadata": {
+        "payee_label": "Block A common-area power",
+        "amount_minor": "18500.00",
+        "day_of_month": 5,
+        "interval_months": 1,
+        "next_due_date": "2027-01-05"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "a343b218-dc34-4cb7-85d9-404620b71f9c",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.327Z",
+      "updated_at": "2026-12-19T07:48:32.327Z",
+      "actor": "eb16b7b6-7a42-4144-9964-248fecb06afb",
+      "action": "payee.created",
+      "description": "Created payee Landlord — Mrs. Nduta.",
+      "target_type": "payee",
+      "target_id": "ea4056da-c3df-483e-ac52-4949b07caf9c",
+      "metadata": {
+        "payee_label": "Landlord — Mrs. Nduta",
+        "payee_type": "BANK",
+        "organization_id": null
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "a486f2e3-7ad9-4ddb-8348-e2e5c18beddc",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.336Z",
+      "updated_at": "2026-12-19T07:48:30.336Z",
+      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "action": "schedule.created",
+      "description": "Created payment schedule for Block A water worth KES 9200.00.",
+      "target_type": "schedule",
+      "target_id": "64c73551-fbe8-449f-8f10-f78260bd2455",
+      "metadata": {
+        "payee_label": "Block A water",
+        "amount_minor": "9200.00",
+        "day_of_month": 8,
+        "interval_months": 1,
+        "next_due_date": "2027-01-08"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "a54f9e4d-ea1c-4c7d-a275-81c3df5889ef",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.287Z",
+      "updated_at": "2026-12-19T07:48:30.287Z",
+      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "action": "payee.created",
+      "description": "Created payee Mjengo Hardware Supplies.",
+      "target_type": "payee",
+      "target_id": "f9673681-1605-43d7-bf2d-7d3eb6aa3a55",
+      "metadata": {
+        "payee_label": "Mjengo Hardware Supplies",
+        "payee_type": "BANK",
+        "organization_id": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "aa1d2c03-cc9d-4381-9e4a-3d4b3ad31f0a",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.320Z",
+      "updated_at": "2026-12-19T07:48:32.320Z",
+      "actor": "eb16b7b6-7a42-4144-9964-248fecb06afb",
+      "action": "payee.created",
+      "description": "Created payee Home internet.",
+      "target_type": "payee",
+      "target_id": "26c2f072-d2e4-4ff5-a579-1318489f654a",
+      "metadata": {
+        "payee_label": "Home internet",
+        "payee_type": "PAYBILL",
+        "organization_id": null
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "ae9a20f9-e0c0-4c91-bee1-26b058ded520",
+    "fields": {
+      "created_at": "2026-12-19T07:48:29.479Z",
+      "updated_at": "2026-12-19T07:48:29.479Z",
+      "actor": "0e004bf2-7294-48d7-8040-45891b513ba9",
+      "action": "organization.created",
+      "description": "Created organization Kilimani Heights Management.",
+      "target_type": "organization",
+      "target_id": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba",
+      "metadata": {
+        "organization_name": "Kilimani Heights Management",
+        "role": "ADMIN"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "aeedcd16-e4d7-41f0-b190-0ed287ab8eaf",
+    "fields": {
+      "created_at": "2026-12-18T06:37:14.968Z",
+      "updated_at": "2026-12-18T06:37:14.968Z",
+      "actor": null,
+      "action": "auth.login.failed",
+      "description": "Login failed for 254700000000 from 127.0.0.1: Invalid credentials..",
+      "target_type": "auth",
+      "target_id": "c7101333-2f8c-434f-a20b-222d20be1a2a",
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/auth/login/",
+        "ip_address": "127.0.0.1",
+        "user_agent": "curl/7.81.0",
+        "phone_number": "254700000000",
+        "status_code": 400,
+        "reason": "Invalid credentials."
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "b0043899-ada8-4ea6-8226-9a005721cacf",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.339Z",
+      "updated_at": "2026-12-19T07:48:32.339Z",
+      "actor": "5204160b-1b11-435a-bdff-3d65c64f607d",
+      "action": "payee.created",
+      "description": "Created payee Mama Mboga Kiosk.",
+      "target_type": "payee",
+      "target_id": "536536ed-7c4e-4aaf-8817-df9242c0b050",
+      "metadata": {
+        "payee_label": "Mama Mboga Kiosk",
+        "payee_type": "TILL",
+        "organization_id": null
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "b316c14b-7a2e-4184-990d-926631975f2c",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.338Z",
+      "updated_at": "2026-12-19T07:48:30.338Z",
+      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "action": "schedule.created",
+      "description": "Created payment schedule for Ulinzi Security Group worth KES 145000.00.",
+      "target_type": "schedule",
+      "target_id": "f4cf41dc-aea9-4213-9b68-6e403a6b6934",
+      "metadata": {
+        "payee_label": "Ulinzi Security Group",
+        "amount_minor": "145000.00",
+        "day_of_month": 28,
+        "interval_months": 1,
+        "next_due_date": "2027-01-28"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "b49ffb17-ca45-4eed-9918-6edf6b838af2",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.307Z",
+      "updated_at": "2026-12-19T07:48:30.307Z",
+      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "action": "payee.created",
+      "description": "Created payee Block A common-area power.",
+      "target_type": "payee",
+      "target_id": "ecdace54-5b77-4f48-b9e9-0edfa74d66a7",
+      "metadata": {
+        "payee_label": "Block A common-area power",
+        "payee_type": "PAYBILL",
+        "organization_id": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "cf1d8438-acc9-4f59-b012-5fdb648af419",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.885Z",
+      "updated_at": "2026-12-19T07:48:32.885Z",
+      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "action": "auth.login.succeeded",
+      "description": "Login completed for 254711000002 from 197.248.15.3.",
+      "target_type": "user",
+      "target_id": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "metadata": {
+        "phone_number": "254711000002",
+        "ip_address": "197.248.15.3"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "d42c3fda-43d1-44c9-ac52-a21daa003b74",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.294Z",
+      "updated_at": "2026-12-19T07:48:30.294Z",
+      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "action": "payee.created",
+      "description": "Created payee Usafi Cleaning Services.",
+      "target_type": "payee",
+      "target_id": "44d1da12-ffb1-4405-b55b-f5aae33e19c6",
+      "metadata": {
+        "payee_label": "Usafi Cleaning Services",
+        "payee_type": "TILL",
+        "organization_id": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "d8c2f580-050f-48f7-9252-a311597b1c19",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.313Z",
+      "updated_at": "2026-12-19T07:48:30.313Z",
+      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "action": "payee.created",
+      "description": "Created payee Block A water.",
+      "target_type": "payee",
+      "target_id": "ab5cb053-3861-4c3c-bb98-74390ad90a32",
+      "metadata": {
+        "payee_label": "Block A water",
+        "payee_type": "PAYBILL",
+        "organization_id": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "de2caa3d-12d6-4ce1-9dcc-dda61293910d",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.355Z",
+      "updated_at": "2026-12-19T07:48:32.355Z",
+      "actor": "5204160b-1b11-435a-bdff-3d65c64f607d",
+      "action": "schedule.created",
+      "description": "Created payment schedule for DStv Compact worth KES 2700.00.",
+      "target_type": "schedule",
+      "target_id": "c3f5182e-bb93-4c86-87ac-3ff007e49915",
+      "metadata": {
+        "payee_label": "DStv Compact",
+        "amount_minor": "2700.00",
+        "day_of_month": 15,
+        "interval_months": 1,
+        "next_due_date": "2027-01-15"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "dea5828b-6809-429c-b796-2aa96f213222",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.320Z",
+      "updated_at": "2026-12-19T07:48:30.320Z",
+      "actor": "713f3ff7-c0ab-405b-b45c-cf1943500a4d",
+      "action": "payee.created",
+      "description": "Created payee Esther Nyambura.",
+      "target_type": "payee",
+      "target_id": "8e6b0387-87bc-4dea-9fcc-4eb4f7f4fbef",
+      "metadata": {
+        "payee_label": "Esther Nyambura",
+        "payee_type": "MOBILE",
+        "organization_id": "d01b6bac-0955-4662-b6e6-a68f5b808c4d"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "e12a92ca-ccf7-4206-9791-dc9e2bd49b89",
+    "fields": {
+      "created_at": "2026-12-18T15:21:26.131Z",
+      "updated_at": "2026-12-18T15:21:26.131Z",
+      "actor": null,
+      "action": "auth.login.failed",
+      "description": "Login failed for 254710956633 from 127.0.0.1: Invalid credentials..",
+      "target_type": "auth",
+      "target_id": "18bc47d1-a1fd-4358-b7eb-b25396059035",
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/auth/login/",
+        "ip_address": "127.0.0.1",
+        "user_agent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "phone_number": "254710956633",
+        "status_code": 400,
+        "reason": "Invalid credentials."
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "e7219578-d233-4e5c-8663-ee1357e4bcd8",
+    "fields": {
+      "created_at": "2026-12-18T06:37:14.985Z",
+      "updated_at": "2026-12-18T06:37:14.985Z",
+      "actor": null,
+      "action": "http.request",
+      "description": "POST /api/v1/auth/login/ completed with HTTP 400.",
+      "target_type": "login",
+      "target_id": "dc8ea32d-1303-4f97-8b41-73adbaf8e48a",
+      "metadata": {
+        "method": "POST",
+        "path": "/api/v1/auth/login/",
+        "query_string": "",
+        "status_code": 400,
+        "duration_ms": 665.2,
+        "route_name": "login",
+        "auth_mode": null,
+        "integration_api_key_id": null,
+        "ip_address": "127.0.0.1",
+        "user_agent": "curl/7.81.0"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "ebff2f67-368f-423c-9a85-1336ad002255",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.353Z",
+      "updated_at": "2026-12-19T07:48:32.353Z",
+      "actor": "eb16b7b6-7a42-4144-9964-248fecb06afb",
+      "action": "schedule.created",
+      "description": "Created payment schedule for Home electricity worth KES 2500.00.",
+      "target_type": "schedule",
+      "target_id": "4d345a9a-937f-450a-91d2-65c7d3127d6a",
+      "metadata": {
+        "payee_label": "Home electricity",
+        "amount_minor": "2500.00",
+        "day_of_month": 3,
+        "interval_months": 1,
+        "next_due_date": "2027-01-03"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "eeebbd77-ff64-425b-8036-a726fd11d035",
+    "fields": {
+      "created_at": "2026-12-19T07:48:32.355Z",
+      "updated_at": "2026-12-19T07:48:32.355Z",
+      "actor": "452e2736-a8ac-40a0-94f7-4c48a4c3dfb5",
+      "action": "schedule.created",
+      "description": "Created payment schedule for Brookside Academy fees worth KES 35000.00.",
+      "target_type": "schedule",
+      "target_id": "97240f17-2a44-48e7-8ff6-3ca31b6a7ec4",
+      "metadata": {
+        "payee_label": "Brookside Academy fees",
+        "amount_minor": "35000.00",
+        "day_of_month": 5,
+        "interval_months": 1,
+        "next_due_date": "2027-01-05"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "f0318776-e65c-4b74-8beb-e827162f0885",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.280Z",
+      "updated_at": "2026-12-19T07:48:30.280Z",
+      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "action": "payee.created",
+      "description": "Created payee Collins Omondi.",
+      "target_type": "payee",
+      "target_id": "382e3b28-b764-42c6-98a1-eebfbce46b9b",
+      "metadata": {
+        "payee_label": "Collins Omondi",
+        "payee_type": "MOBILE",
+        "organization_id": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "f8cc47cd-84bd-49b0-a1fd-e7a0bb043cb3",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.257Z",
+      "updated_at": "2026-12-19T07:48:30.257Z",
+      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "action": "payee.created",
+      "description": "Created payee Lucy Wairimu.",
+      "target_type": "payee",
+      "target_id": "ed9a7174-23b1-49f5-9c5e-9b64ce19f0ab",
+      "metadata": {
+        "payee_label": "Lucy Wairimu",
+        "payee_type": "MOBILE",
+        "organization_id": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "fbe70853-0eb3-4d40-8006-9ff96a1b8be0",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.250Z",
+      "updated_at": "2026-12-19T07:48:30.250Z",
+      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "action": "payee.created",
+      "description": "Created payee Joseph Mutua.",
+      "target_type": "payee",
+      "target_id": "0513b91e-69b1-4928-96c1-b2736d74753c",
+      "metadata": {
+        "payee_label": "Joseph Mutua",
+        "payee_type": "MOBILE",
+        "organization_id": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba"
+      }
+    }
+  },
+  {
+    "model": "audit.auditlog",
+    "pk": "ffc2f636-ff36-403d-8ebc-b8eb1ec57e84",
+    "fields": {
+      "created_at": "2026-12-19T07:48:30.326Z",
+      "updated_at": "2026-12-19T07:48:30.326Z",
+      "actor": "713f3ff7-c0ab-405b-b45c-cf1943500a4d",
+      "action": "payee.created",
+      "description": "Created payee Collins Omondi.",
+      "target_type": "payee",
+      "target_id": "902b1440-3985-4107-9d7e-62319a8a2e61",
+      "metadata": {
+        "payee_label": "Collins Omondi",
+        "payee_type": "MOBILE",
+        "organization_id": "d01b6bac-0955-4662-b6e6-a68f5b808c4d"
+      }
+    }
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "model": "base.payeepreset",
+    "pk": "03c51c15-31c6-477e-ae78-52a898694d66",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.217Z",
+      "updated_at": "2026-12-19T07:48:27.217Z",
+      "label": "KPLC Postpaid",
+      "payee_type": "PAYBILL",
+      "paybill_number": "888888",
+      "till_number": "",
+      "expense_category": "electricity",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "0d2d2f72-1e93-4016-ba79-2ff62e66915a",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.219Z",
+      "updated_at": "2026-12-19T07:48:27.219Z",
+      "label": "GOtv Kenya",
+      "payee_type": "PAYBILL",
+      "paybill_number": "423655",
+      "till_number": "",
+      "expense_category": "tv_entertainment",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "66a8709c-cfaa-4584-b2b5-27cbbfc890c0",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.219Z",
+      "updated_at": "2026-12-19T07:48:27.219Z",
+      "label": "DStv Kenya",
+      "payee_type": "PAYBILL",
+      "paybill_number": "444900",
+      "till_number": "",
+      "expense_category": "tv_entertainment",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "7b3a8520-a97f-4b89-bbe0-bcf1903103a7",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.218Z",
+      "updated_at": "2026-12-19T07:48:27.218Z",
+      "label": "Safaricom Home Fibre",
+      "payee_type": "PAYBILL",
+      "paybill_number": "150501",
+      "till_number": "",
+      "expense_category": "internet",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "97d3eefa-522f-4943-aa87-06619cc0c776",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.216Z",
+      "updated_at": "2026-12-19T07:48:27.216Z",
+      "label": "KPLC Prepaid Tokens",
+      "payee_type": "PAYBILL",
+      "paybill_number": "888880",
+      "till_number": "",
+      "expense_category": "electricity",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "b94421b7-3c41-4cc7-8e24-daad50d07aa4",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.218Z",
+      "updated_at": "2026-12-19T07:48:27.218Z",
+      "label": "Nairobi City Water",
+      "payee_type": "PAYBILL",
+      "paybill_number": "444400",
+      "till_number": "",
+      "expense_category": "water",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "ba1563d8-04a5-42af-ab35-f5292cf415d8",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.219Z",
+      "updated_at": "2026-12-19T07:48:27.219Z",
+      "label": "Social Health Authority",
+      "payee_type": "PAYBILL",
+      "paybill_number": "200222",
+      "till_number": "",
+      "expense_category": "healthcare",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "c238dfec-6b41-4863-b3dc-d0e99d2846e1",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.218Z",
+      "updated_at": "2026-12-19T07:48:27.218Z",
+      "label": "Zuku Fibre",
+      "payee_type": "PAYBILL",
+      "paybill_number": "320320",
+      "till_number": "",
+      "expense_category": "internet",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "d58f668d-6370-4929-95b4-8711184047df",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.220Z",
+      "updated_at": "2026-12-19T07:48:27.220Z",
+      "label": "KRA iTax",
+      "payee_type": "PAYBILL",
+      "paybill_number": "572572",
+      "till_number": "",
+      "expense_category": "government_taxes",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "f9c38164-288a-4881-bee1-f8733d4de559",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.220Z",
+      "updated_at": "2026-12-19T07:48:27.220Z",
+      "label": "Nairobi County Parking",
+      "payee_type": "PAYBILL",
+      "paybill_number": "647647",
+      "till_number": "",
+      "expense_category": "transport_parking",
+      "active": true
+    }
+  }
+]

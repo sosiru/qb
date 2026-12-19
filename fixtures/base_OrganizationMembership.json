@@ -1,0 +1,74 @@
+[
+  {
+    "model": "base.organizationmembership",
+    "pk": "3185125d-d69b-40fd-a093-461233958b33",
+    "fields": {
+      "created_at": "2026-12-19T07:48:29.479Z",
+      "updated_at": "2026-12-19T07:48:29.479Z",
+      "user": "8c008d13-2d9a-4a7d-9813-2e91c629816e",
+      "organization": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba",
+      "role": "CHECKER",
+      "is_active": true
+    }
+  },
+  {
+    "model": "base.organizationmembership",
+    "pk": "45b5d1f8-14d5-4528-a957-645bc67afa67",
+    "fields": {
+      "created_at": "2026-12-19T07:48:29.506Z",
+      "updated_at": "2026-12-19T07:48:29.506Z",
+      "user": "713f3ff7-c0ab-405b-b45c-cf1943500a4d",
+      "organization": "d01b6bac-0955-4662-b6e6-a68f5b808c4d",
+      "role": "MAKER",
+      "is_active": true
+    }
+  },
+  {
+    "model": "base.organizationmembership",
+    "pk": "721aee3f-4b0f-41dc-92e5-d625d62b46b8",
+    "fields": {
+      "created_at": "2026-12-19T07:48:29.480Z",
+      "updated_at": "2026-12-19T07:48:29.480Z",
+      "user": "85a33237-4bb1-456b-8cf7-2de1ff3efe26",
+      "organization": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba",
+      "role": "VIEWER",
+      "is_active": true
+    }
+  },
+  {
+    "model": "base.organizationmembership",
+    "pk": "7d007170-55f3-4284-8f4e-5079af1a754b",
+    "fields": {
+      "created_at": "2026-12-19T07:48:29.451Z",
+      "updated_at": "2026-12-19T07:48:29.451Z",
+      "user": "0e004bf2-7294-48d7-8040-45891b513ba9",
+      "organization": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba",
+      "role": "ADMIN",
+      "is_active": true
+    }
+  },
+  {
+    "model": "base.organizationmembership",
+    "pk": "da61adc5-7697-4f0c-825a-08cd9c40ed64",
+    "fields": {
+      "created_at": "2026-12-19T07:48:29.479Z",
+      "updated_at": "2026-12-19T07:48:29.479Z",
+      "user": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "organization": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba",
+      "role": "MAKER",
+      "is_active": true
+    }
+  },
+  {
+    "model": "base.organizationmembership",
+    "pk": "e3f945ef-a3e8-4865-ad6f-a59d6876c6ff",
+    "fields": {
+      "created_at": "2026-12-19T07:48:29.480Z",
+      "updated_at": "2026-12-19T07:48:29.480Z",
+      "user": "969a49cb-7ac2-41b6-9f18-31268d22a396",
+      "organization": "d01b6bac-0955-4662-b6e6-a68f5b808c4d",
+      "role": "ADMIN",
+      "is_active": true
+    }
+  }
+]

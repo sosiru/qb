@@ -1,0 +1,62 @@
+[
+  {
+    "model": "reports.reportexport",
+    "pk": "10d2d8e8-99de-4c8c-96e7-de54a40caba5",
+    "fields": {
+      "created_at": "2026-12-09T10:11:00Z",
+      "updated_at": "2026-12-19T07:48:32.882Z",
+      "requested_by": "0e004bf2-7294-48d7-8040-45891b513ba9",
+      "organization": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba",
+      "export_type": "TRANSACTION_HISTORY",
+      "file_format": "XLSX",
+      "status": "GENERATED",
+      "file_name": "transaction_history-20261219.xlsx",
+      "filters": {
+        "from": "2026-11-19",
+        "to": "2026-12-19"
+      },
+      "generated_at": "2026-12-19T07:48:32.882Z",
+      "last_error": ""
+    }
+  },
+  {
+    "model": "reports.reportexport",
+    "pk": "bcc90e66-1d16-459f-9b4c-b9278bcd67d6",
+    "fields": {
+      "created_at": "2026-12-15T10:35:00Z",
+      "updated_at": "2026-12-19T07:48:32.883Z",
+      "requested_by": "8c008d13-2d9a-4a7d-9813-2e91c629816e",
+      "organization": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba",
+      "export_type": "WALLET_STATEMENT",
+      "file_format": "PDF",
+      "status": "GENERATED",
+      "file_name": "wallet_statement-20261219.pdf",
+      "filters": {
+        "from": "2026-11-19",
+        "to": "2026-12-19"
+      },
+      "generated_at": "2026-12-19T07:48:32.883Z",
+      "last_error": ""
+    }
+  },
+  {
+    "model": "reports.reportexport",
+    "pk": "e009a0c4-6a23-4056-abed-8e2db4a66997",
+    "fields": {
+      "created_at": "2026-12-12T10:02:00Z",
+      "updated_at": "2026-12-19T07:48:32.884Z",
+      "requested_by": "eb16b7b6-7a42-4144-9964-248fecb06afb",
+      "organization": null,
+      "export_type": "WALLET_STATEMENT",
+      "file_format": "CSV",
+      "status": "GENERATED",
+      "file_name": "wallet_statement-20261219.csv",
+      "filters": {
+        "from": "2026-11-19",
+        "to": "2026-12-19"
+      },
+      "generated_at": "2026-12-19T07:48:32.884Z",
+      "last_error": ""
+    }
+  }
+]

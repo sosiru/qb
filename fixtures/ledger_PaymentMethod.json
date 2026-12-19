@@ -1,0 +1,57 @@
+[
+  {
+    "model": "ledger.paymentmethod",
+    "pk": "028734ab-d061-462b-9f19-be5015c0b5eb",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.169Z",
+      "updated_at": "2026-12-19T07:48:27.169Z",
+      "name": "Wallet",
+      "description": "",
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.paymentmethod",
+    "pk": "7da80d51-cbc5-4c00-8d1f-a7a706385b0e",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.170Z",
+      "updated_at": "2026-12-19T07:48:27.170Z",
+      "name": "Pay In",
+      "description": "",
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.paymentmethod",
+    "pk": "ac8152a0-259a-46c6-a9cf-0d5a4ac8eb4e",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.169Z",
+      "updated_at": "2026-12-19T07:48:27.169Z",
+      "name": "STK Push",
+      "description": "",
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.paymentmethod",
+    "pk": "d4b200ee-5a7e-4496-963b-ff168d5b8ddd",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.171Z",
+      "updated_at": "2026-12-19T07:48:27.171Z",
+      "name": "Sandbox",
+      "description": "",
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  },
+  {
+    "model": "ledger.paymentmethod",
+    "pk": "df9f0105-9b82-4d1a-9348-b937bf7201c2",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.170Z",
+      "updated_at": "2026-12-19T07:48:27.170Z",
+      "name": "Payout",
+      "description": "",
+      "state": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed"
+    }
+  }
+]

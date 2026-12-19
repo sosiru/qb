@@ -1,0 +1,895 @@
+[
+  {
+    "model": "base.paymentinstruction",
+    "pk": "0db323c9-7835-4eb1-8866-b92e27d6e939",
+    "fields": {
+      "created_at": "2026-12-18T09:03:00Z",
+      "updated_at": "2026-12-19T07:48:31.651Z",
+      "batch": "f29c207d-57b7-4585-b345-cbb9ae072e07",
+      "payee": "0513b91e-69b1-4928-96c1-b2736d74753c",
+      "recipient_name": "Joseph Mutua",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345601"
+      },
+      "amount_minor": "32000.00",
+      "fee_amount_minor": "640.00",
+      "category": "professional_business_services",
+      "external_reference": "",
+      "microservice_request_id": "",
+      "microservice_response": {},
+      "status": "PENDING",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "0dd50b10-fed4-4a6e-b470-c368556cc0e5",
+    "fields": {
+      "created_at": "2026-10-28T09:38:00Z",
+      "updated_at": "2026-12-19T07:48:30.640Z",
+      "batch": "ce384636-e70f-4388-8285-b4c119a5e809",
+      "payee": "6275c19f-802a-4bdd-aaf9-cae3989dc05b",
+      "recipient_name": "Esther Nyambura",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345604"
+      },
+      "amount_minor": "26000.00",
+      "fee_amount_minor": "520.00",
+      "category": "professional_business_services",
+      "external_reference": "S4WH75LK9P",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "15381a80-e463-4d8a-bd87-627063ac267a",
+    "fields": {
+      "created_at": "2026-12-19T09:48:00Z",
+      "updated_at": "2026-12-19T07:48:31.654Z",
+      "batch": "6bfbdf62-60fb-4d86-9d8d-9d342c2672dc",
+      "payee": "ecdace54-5b77-4f48-b9e9-0edfa74d66a7",
+      "recipient_name": "Block A common-area power",
+      "recipient_type": "PAYBILL",
+      "destination": {
+        "paybill_number": "888888",
+        "account_reference": "37192845001"
+      },
+      "amount_minor": "18500.00",
+      "fee_amount_minor": "370.00",
+      "category": "electricity",
+      "external_reference": "",
+      "microservice_request_id": "",
+      "microservice_response": {},
+      "status": "PENDING",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "198f0fd8-5d63-4f20-a2b3-80c57452856f",
+    "fields": {
+      "created_at": "2026-12-05T09:46:00Z",
+      "updated_at": "2026-12-19T07:48:32.782Z",
+      "batch": "2638167d-6e00-451d-88af-316dd4ece87f",
+      "payee": "fc1f3ee2-0210-4257-bf81-25f9b4179390",
+      "recipient_name": "SHA contribution",
+      "recipient_type": "PAYBILL",
+      "destination": {
+        "paybill_number": "200222",
+        "account_reference": "ID-29384756"
+      },
+      "amount_minor": "1500.00",
+      "fee_amount_minor": "30.00",
+      "category": "healthcare",
+      "external_reference": "SB3JY200R2",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "1a07e61c-7b4c-43d4-8c7f-ba93bd38be9a",
+    "fields": {
+      "created_at": "2026-11-30T09:38:00Z",
+      "updated_at": "2026-12-19T07:48:32.215Z",
+      "batch": "64eb017b-a81c-48d2-a9cc-e995321c7ed0",
+      "payee": "6c86acfc-4a56-43db-9664-d429bcdbd960",
+      "recipient_name": "Ann Chebet",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345606"
+      },
+      "amount_minor": "5800.00",
+      "fee_amount_minor": "116.00",
+      "category": "transport_parking",
+      "external_reference": "",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "FAILED"
+      },
+      "status": "FAILED",
+      "failure_reason": "Insufficient wallet balance."
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "1e87f80e-e031-4d4a-b67f-a0168d521526",
+    "fields": {
+      "created_at": "2026-12-18T09:03:00Z",
+      "updated_at": "2026-12-19T07:48:31.652Z",
+      "batch": "f29c207d-57b7-4585-b345-cbb9ae072e07",
+      "payee": "382e3b28-b764-42c6-98a1-eebfbce46b9b",
+      "recipient_name": "Collins Omondi",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345605"
+      },
+      "amount_minor": "31200.00",
+      "fee_amount_minor": "624.00",
+      "category": "professional_business_services",
+      "external_reference": "",
+      "microservice_request_id": "",
+      "microservice_response": {},
+      "status": "PENDING",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "1f286c4a-de9f-44cd-b887-3d05f994caea",
+    "fields": {
+      "created_at": "2026-10-28T09:38:00Z",
+      "updated_at": "2026-12-19T07:48:30.363Z",
+      "batch": "ce384636-e70f-4388-8285-b4c119a5e809",
+      "payee": "0513b91e-69b1-4928-96c1-b2736d74753c",
+      "recipient_name": "Joseph Mutua",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345601"
+      },
+      "amount_minor": "32000.00",
+      "fee_amount_minor": "640.00",
+      "category": "professional_business_services",
+      "external_reference": "S8UF2LJV82",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "254a7b2c-0c95-4d33-a1f0-a9cfb4a9a162",
+    "fields": {
+      "created_at": "2026-11-29T09:43:00Z",
+      "updated_at": "2026-12-19T07:48:31.649Z",
+      "batch": "976555bb-0a45-4d2f-8eca-c204fd0f3f8f",
+      "payee": "ed9a7174-23b1-49f5-9c5e-9b64ce19f0ab",
+      "recipient_name": "Lucy Wairimu",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345602"
+      },
+      "amount_minor": "30000.00",
+      "fee_amount_minor": "600.00",
+      "category": "professional_business_services",
+      "external_reference": "",
+      "microservice_request_id": "",
+      "microservice_response": {},
+      "status": "PENDING",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "271bcebd-15d0-42b8-87af-3c13b1fc748e",
+    "fields": {
+      "created_at": "2026-11-30T09:38:00Z",
+      "updated_at": "2026-12-19T07:48:32.126Z",
+      "batch": "64eb017b-a81c-48d2-a9cc-e995321c7ed0",
+      "payee": "902b1440-3985-4107-9d7e-62319a8a2e61",
+      "recipient_name": "Collins Omondi",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345605"
+      },
+      "amount_minor": "7200.00",
+      "fee_amount_minor": "144.00",
+      "category": "transport_parking",
+      "external_reference": "",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "FAILED"
+      },
+      "status": "FAILED",
+      "failure_reason": "Insufficient wallet balance."
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "386fe632-3b2f-4bec-a118-44938f4dbfaf",
+    "fields": {
+      "created_at": "2026-10-28T09:38:00Z",
+      "updated_at": "2026-12-19T07:48:30.731Z",
+      "batch": "ce384636-e70f-4388-8285-b4c119a5e809",
+      "payee": "382e3b28-b764-42c6-98a1-eebfbce46b9b",
+      "recipient_name": "Collins Omondi",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345605"
+      },
+      "amount_minor": "30500.00",
+      "fee_amount_minor": "610.00",
+      "category": "professional_business_services",
+      "external_reference": "S3X5QE1CNM",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "3d1234df-a4b2-47b0-b890-7a924e335d6d",
+    "fields": {
+      "created_at": "2026-12-04T09:34:00Z",
+      "updated_at": "2026-12-19T07:48:31.356Z",
+      "batch": "58689859-65c1-4efd-8173-5ba3c5697a08",
+      "payee": "f9673681-1605-43d7-bf2d-7d3eb6aa3a55",
+      "recipient_name": "Mjengo Hardware Supplies",
+      "recipient_type": "BANK",
+      "destination": {
+        "bank_code": "68",
+        "account_number": "0180291934455",
+        "account_reference": "INV-2291"
+      },
+      "amount_minor": "86400.00",
+      "fee_amount_minor": "1728.00",
+      "category": "rent_property",
+      "external_reference": "SMBYLYPHTP",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "4ca21525-005f-4db0-9ce1-abb1773bf81f",
+    "fields": {
+      "created_at": "2026-11-27T09:02:00Z",
+      "updated_at": "2026-12-19T07:48:31.148Z",
+      "batch": "fab4802f-1297-4980-9ad9-10165d9dbfb1",
+      "payee": "6275c19f-802a-4bdd-aaf9-cae3989dc05b",
+      "recipient_name": "Esther Nyambura",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345604"
+      },
+      "amount_minor": "26000.00",
+      "fee_amount_minor": "520.00",
+      "category": "professional_business_services",
+      "external_reference": "S5MW964H99",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "4d44c2e6-821c-4754-9afb-f8c8d01b6080",
+    "fields": {
+      "created_at": "2026-10-28T09:38:00Z",
+      "updated_at": "2026-12-19T07:48:30.547Z",
+      "batch": "ce384636-e70f-4388-8285-b4c119a5e809",
+      "payee": "5f4cd98d-007f-45b9-8798-920ee5f140be",
+      "recipient_name": "Daniel Kiplagat",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345603"
+      },
+      "amount_minor": "41000.00",
+      "fee_amount_minor": "820.00",
+      "category": "professional_business_services",
+      "external_reference": "SDYYBB86WV",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "553e3608-6300-4768-910d-0a8bfe6e263f",
+    "fields": {
+      "created_at": "2026-12-01T09:40:00Z",
+      "updated_at": "2026-12-19T07:48:32.473Z",
+      "batch": "8b709f91-faab-452c-9abe-e321f196c5f4",
+      "payee": "26c2f072-d2e4-4ff5-a579-1318489f654a",
+      "recipient_name": "Home internet",
+      "recipient_type": "PAYBILL",
+      "destination": {
+        "paybill_number": "320320",
+        "account_reference": "ZK-771203"
+      },
+      "amount_minor": "2999.00",
+      "fee_amount_minor": "59.98",
+      "category": "professional_business_services",
+      "external_reference": "SS0UYD3BUX",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "55d40a28-a4d4-42fb-800c-6e7bc9b518f2",
+    "fields": {
+      "created_at": "2026-11-29T09:43:00Z",
+      "updated_at": "2026-12-19T07:48:31.648Z",
+      "batch": "976555bb-0a45-4d2f-8eca-c204fd0f3f8f",
+      "payee": "0513b91e-69b1-4928-96c1-b2736d74753c",
+      "recipient_name": "Joseph Mutua",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345601"
+      },
+      "amount_minor": "30000.00",
+      "fee_amount_minor": "600.00",
+      "category": "professional_business_services",
+      "external_reference": "",
+      "microservice_request_id": "",
+      "microservice_response": {},
+      "status": "PENDING",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "644e3f33-7c10-4dca-91f6-1e65906f5387",
+    "fields": {
+      "created_at": "2026-12-19T09:48:00Z",
+      "updated_at": "2026-12-19T07:48:31.654Z",
+      "batch": "6bfbdf62-60fb-4d86-9d8d-9d342c2672dc",
+      "payee": "ab5cb053-3861-4c3c-bb98-74390ad90a32",
+      "recipient_name": "Block A water",
+      "recipient_type": "PAYBILL",
+      "destination": {
+        "paybill_number": "444400",
+        "account_reference": "NCW-0045512"
+      },
+      "amount_minor": "9200.00",
+      "fee_amount_minor": "184.00",
+      "category": "water",
+      "external_reference": "",
+      "microservice_request_id": "",
+      "microservice_response": {},
+      "status": "PENDING",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "774a20af-f85e-4f85-a4d3-0c3fbbd7283f",
+    "fields": {
+      "created_at": "2026-12-13T09:42:00Z",
+      "updated_at": "2026-12-19T07:48:32.873Z",
+      "batch": "873362e3-e7f3-452e-9087-4b409711bc89",
+      "payee": "536536ed-7c4e-4aaf-8817-df9242c0b050",
+      "recipient_name": "Mama Mboga Kiosk",
+      "recipient_type": "TILL",
+      "destination": {
+        "till_number": "8812345"
+      },
+      "amount_minor": "1850.00",
+      "fee_amount_minor": "37.00",
+      "category": "professional_business_services",
+      "external_reference": "SQJMB1SKQB",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "7d5f3fd4-170d-4133-935b-a1bd9849b832",
+    "fields": {
+      "created_at": "2026-11-23T09:22:00Z",
+      "updated_at": "2026-12-19T07:48:31.688Z",
+      "batch": "f9ac5b9c-2922-45d7-b17b-5b5be0f6a703",
+      "payee": "8e6b0387-87bc-4dea-9fcc-4eb4f7f4fbef",
+      "recipient_name": "Esther Nyambura",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345604"
+      },
+      "amount_minor": "6500.00",
+      "fee_amount_minor": "130.00",
+      "category": "transport_parking",
+      "external_reference": "SMG8WTEUWL",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "81b0aa7d-790d-4795-922e-3fb0dcc4553f",
+    "fields": {
+      "created_at": "2026-12-05T09:46:00Z",
+      "updated_at": "2026-12-19T07:48:32.683Z",
+      "batch": "2638167d-6e00-451d-88af-316dd4ece87f",
+      "payee": "3ab43e36-b117-43a9-b659-327e66a676df",
+      "recipient_name": "Brookside Academy fees",
+      "recipient_type": "PAYBILL",
+      "destination": {
+        "paybill_number": "522522",
+        "account_reference": "ADM-4471"
+      },
+      "amount_minor": "35000.00",
+      "fee_amount_minor": "700.00",
+      "category": "education",
+      "external_reference": "SHLHHCJ9YV",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "8606f6a2-0310-419d-9dab-959ed3f02cbc",
+    "fields": {
+      "created_at": "2026-11-27T09:02:00Z",
+      "updated_at": "2026-12-19T07:48:31.054Z",
+      "batch": "fab4802f-1297-4980-9ad9-10165d9dbfb1",
+      "payee": "5f4cd98d-007f-45b9-8798-920ee5f140be",
+      "recipient_name": "Daniel Kiplagat",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345603"
+      },
+      "amount_minor": "41000.00",
+      "fee_amount_minor": "820.00",
+      "category": "professional_business_services",
+      "external_reference": "SVMYMS572U",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "8bb2855a-318c-4eb1-8c41-53857726479d",
+    "fields": {
+      "created_at": "2026-12-04T09:34:00Z",
+      "updated_at": "2026-12-19T07:48:31.457Z",
+      "batch": "58689859-65c1-4efd-8173-5ba3c5697a08",
+      "payee": "44d1da12-ffb1-4405-b55b-f5aae33e19c6",
+      "recipient_name": "Usafi Cleaning Services",
+      "recipient_type": "TILL",
+      "destination": {
+        "till_number": "5539127"
+      },
+      "amount_minor": "24000.00",
+      "fee_amount_minor": "480.00",
+      "category": "waste_management",
+      "external_reference": "",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "FAILED"
+      },
+      "status": "FAILED",
+      "failure_reason": "Till number is not registered for this merchant."
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "9ac27c0a-d6c8-4666-adb7-99ba6e864322",
+    "fields": {
+      "created_at": "2026-12-01T09:40:00Z",
+      "updated_at": "2026-12-19T07:48:32.561Z",
+      "batch": "8b709f91-faab-452c-9abe-e321f196c5f4",
+      "payee": "ea4056da-c3df-483e-ac52-4949b07caf9c",
+      "recipient_name": "Landlord — Mrs. Nduta",
+      "recipient_type": "BANK",
+      "destination": {
+        "bank_code": "11",
+        "account_number": "01129384756600",
+        "account_reference": "HSE-B4"
+      },
+      "amount_minor": "18000.00",
+      "fee_amount_minor": "360.00",
+      "category": "rent_property",
+      "external_reference": "SUHV2WBXND",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "9fb12b7f-7a8f-429f-846b-32a076aa503d",
+    "fields": {
+      "created_at": "2026-12-16T09:01:00Z",
+      "updated_at": "2026-12-19T07:48:32.875Z",
+      "batch": "d7a4e621-2473-42e9-ac60-3793f781c3cd",
+      "payee": "04dd7f69-0a0f-4800-b069-63bd053aa69d",
+      "recipient_name": "DStv Compact",
+      "recipient_type": "PAYBILL",
+      "destination": {
+        "paybill_number": "444900",
+        "account_reference": "7023341129"
+      },
+      "amount_minor": "2700.00",
+      "fee_amount_minor": "54.00",
+      "category": "professional_business_services",
+      "external_reference": "",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "FAILED"
+      },
+      "status": "FAILED",
+      "failure_reason": "Customer cancelled the M-Pesa prompt."
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "a888bc13-043e-4ab9-8a33-b38fdd831557",
+    "fields": {
+      "created_at": "2026-11-23T09:22:00Z",
+      "updated_at": "2026-12-19T07:48:31.890Z",
+      "batch": "f9ac5b9c-2922-45d7-b17b-5b5be0f6a703",
+      "payee": "6c86acfc-4a56-43db-9664-d429bcdbd960",
+      "recipient_name": "Ann Chebet",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345606"
+      },
+      "amount_minor": "5800.00",
+      "fee_amount_minor": "116.00",
+      "category": "transport_parking",
+      "external_reference": "SGRBVHGYW5",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "ac803d67-7993-4b56-b729-4be314e6f2cc",
+    "fields": {
+      "created_at": "2026-11-27T09:02:00Z",
+      "updated_at": "2026-12-19T07:48:30.963Z",
+      "batch": "fab4802f-1297-4980-9ad9-10165d9dbfb1",
+      "payee": "ed9a7174-23b1-49f5-9c5e-9b64ce19f0ab",
+      "recipient_name": "Lucy Wairimu",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345602"
+      },
+      "amount_minor": "28500.00",
+      "fee_amount_minor": "570.00",
+      "category": "professional_business_services",
+      "external_reference": "SJLM0T32F0",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "baf93be9-0f60-4c44-90ed-7e5f78d62702",
+    "fields": {
+      "created_at": "2026-12-04T09:34:00Z",
+      "updated_at": "2026-12-19T07:48:31.552Z",
+      "batch": "58689859-65c1-4efd-8173-5ba3c5697a08",
+      "payee": "e2bd29d5-f9c6-467b-9dbb-4f53b556995b",
+      "recipient_name": "Ulinzi Security Group",
+      "recipient_type": "BANK",
+      "destination": {
+        "bank_code": "01",
+        "account_number": "1102938475",
+        "account_reference": "SEC-DEC"
+      },
+      "amount_minor": "145000.00",
+      "fee_amount_minor": "2900.00",
+      "category": "security_services",
+      "external_reference": "SUTJGSG3LG",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "bc5261dc-257d-41d7-8778-eebf0bc05d73",
+    "fields": {
+      "created_at": "2026-11-27T09:02:00Z",
+      "updated_at": "2026-12-19T07:48:31.236Z",
+      "batch": "fab4802f-1297-4980-9ad9-10165d9dbfb1",
+      "payee": "382e3b28-b764-42c6-98a1-eebfbce46b9b",
+      "recipient_name": "Collins Omondi",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345605"
+      },
+      "amount_minor": "31200.00",
+      "fee_amount_minor": "624.00",
+      "category": "professional_business_services",
+      "external_reference": "STGPQAF5X2",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "c3e70151-eab1-4ed3-ad04-a1e641fc8f93",
+    "fields": {
+      "created_at": "2026-12-01T09:40:00Z",
+      "updated_at": "2026-12-19T07:48:32.382Z",
+      "batch": "8b709f91-faab-452c-9abe-e321f196c5f4",
+      "payee": "55e95f44-f28e-49dd-a0a6-da6cefca391f",
+      "recipient_name": "Home electricity",
+      "recipient_type": "PAYBILL",
+      "destination": {
+        "paybill_number": "888880",
+        "account_reference": "54301928374"
+      },
+      "amount_minor": "2500.00",
+      "fee_amount_minor": "50.00",
+      "category": "professional_business_services",
+      "external_reference": "SC1WP53HZ8",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "d2237d59-b446-4c50-91a6-3e60baaa6385",
+    "fields": {
+      "created_at": "2026-12-18T09:03:00Z",
+      "updated_at": "2026-12-19T07:48:31.652Z",
+      "batch": "f29c207d-57b7-4585-b345-cbb9ae072e07",
+      "payee": "6275c19f-802a-4bdd-aaf9-cae3989dc05b",
+      "recipient_name": "Esther Nyambura",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345604"
+      },
+      "amount_minor": "26000.00",
+      "fee_amount_minor": "520.00",
+      "category": "professional_business_services",
+      "external_reference": "",
+      "microservice_request_id": "",
+      "microservice_response": {},
+      "status": "PENDING",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "d65035e9-c618-49c4-ba18-c2a09255675e",
+    "fields": {
+      "created_at": "2026-11-27T09:02:00Z",
+      "updated_at": "2026-12-19T07:48:30.867Z",
+      "batch": "fab4802f-1297-4980-9ad9-10165d9dbfb1",
+      "payee": "0513b91e-69b1-4928-96c1-b2736d74753c",
+      "recipient_name": "Joseph Mutua",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345601"
+      },
+      "amount_minor": "32000.00",
+      "fee_amount_minor": "640.00",
+      "category": "professional_business_services",
+      "external_reference": "SD4N6BJ9P9",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "d6ee6f0b-607c-4672-b5cd-ecbcf7f32785",
+    "fields": {
+      "created_at": "2026-11-29T09:43:00Z",
+      "updated_at": "2026-12-19T07:48:31.649Z",
+      "batch": "976555bb-0a45-4d2f-8eca-c204fd0f3f8f",
+      "payee": "5f4cd98d-007f-45b9-8798-920ee5f140be",
+      "recipient_name": "Daniel Kiplagat",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345603"
+      },
+      "amount_minor": "30000.00",
+      "fee_amount_minor": "600.00",
+      "category": "professional_business_services",
+      "external_reference": "",
+      "microservice_request_id": "",
+      "microservice_response": {},
+      "status": "PENDING",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "f566d088-f4a8-4688-95e2-9e265b90d6d4",
+    "fields": {
+      "created_at": "2026-11-30T09:38:00Z",
+      "updated_at": "2026-12-19T07:48:32.037Z",
+      "batch": "64eb017b-a81c-48d2-a9cc-e995321c7ed0",
+      "payee": "8e6b0387-87bc-4dea-9fcc-4eb4f7f4fbef",
+      "recipient_name": "Esther Nyambura",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345604"
+      },
+      "amount_minor": "6500.00",
+      "fee_amount_minor": "130.00",
+      "category": "transport_parking",
+      "external_reference": "",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "FAILED"
+      },
+      "status": "FAILED",
+      "failure_reason": "Insufficient wallet balance."
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "f5a7b706-5b96-425a-b7b5-071235746a61",
+    "fields": {
+      "created_at": "2026-11-23T09:22:00Z",
+      "updated_at": "2026-12-19T07:48:31.783Z",
+      "batch": "f9ac5b9c-2922-45d7-b17b-5b5be0f6a703",
+      "payee": "902b1440-3985-4107-9d7e-62319a8a2e61",
+      "recipient_name": "Collins Omondi",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345605"
+      },
+      "amount_minor": "7200.00",
+      "fee_amount_minor": "144.00",
+      "category": "transport_parking",
+      "external_reference": "SSSEA2S2AD",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "f75cb3d9-cd26-4735-92ce-dcaf9381d6c1",
+    "fields": {
+      "created_at": "2026-12-18T09:03:00Z",
+      "updated_at": "2026-12-19T07:48:31.651Z",
+      "batch": "f29c207d-57b7-4585-b345-cbb9ae072e07",
+      "payee": "5f4cd98d-007f-45b9-8798-920ee5f140be",
+      "recipient_name": "Daniel Kiplagat",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345603"
+      },
+      "amount_minor": "41000.00",
+      "fee_amount_minor": "820.00",
+      "category": "professional_business_services",
+      "external_reference": "",
+      "microservice_request_id": "",
+      "microservice_response": {},
+      "status": "PENDING",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "f9934d04-158a-490f-bd77-74f1a33d57e9",
+    "fields": {
+      "created_at": "2026-12-18T09:03:00Z",
+      "updated_at": "2026-12-19T07:48:31.651Z",
+      "batch": "f29c207d-57b7-4585-b345-cbb9ae072e07",
+      "payee": "ed9a7174-23b1-49f5-9c5e-9b64ce19f0ab",
+      "recipient_name": "Lucy Wairimu",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345602"
+      },
+      "amount_minor": "28500.00",
+      "fee_amount_minor": "570.00",
+      "category": "professional_business_services",
+      "external_reference": "",
+      "microservice_request_id": "",
+      "microservice_response": {},
+      "status": "PENDING",
+      "failure_reason": ""
+    }
+  },
+  {
+    "model": "base.paymentinstruction",
+    "pk": "fe48e86f-2b5f-4897-84cd-8703f8ecc059",
+    "fields": {
+      "created_at": "2026-10-28T09:38:00Z",
+      "updated_at": "2026-12-19T07:48:30.453Z",
+      "batch": "ce384636-e70f-4388-8285-b4c119a5e809",
+      "payee": "ed9a7174-23b1-49f5-9c5e-9b64ce19f0ab",
+      "recipient_name": "Lucy Wairimu",
+      "recipient_type": "MOBILE",
+      "destination": {
+        "phone_number": "254712345602"
+      },
+      "amount_minor": "28500.00",
+      "fee_amount_minor": "570.00",
+      "category": "professional_business_services",
+      "external_reference": "S0K9N0AG0E",
+      "microservice_request_id": "",
+      "microservice_response": {
+        "status": "SUCCEEDED"
+      },
+      "status": "SUCCEEDED",
+      "failure_reason": ""
+    }
+  }
+]

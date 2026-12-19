@@ -1,0 +1,112 @@
+[
+  {
+    "model": "base.bankdirectory",
+    "pk": "09aef5a8-b0db-48bb-92ef-4c2b140f5420",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.214Z",
+      "updated_at": "2026-12-19T07:48:27.214Z",
+      "name": "NCBA Bank",
+      "code": "07",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bankdirectory",
+    "pk": "213050f1-9a35-4542-bd87-7693f65cdcd5",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.215Z",
+      "updated_at": "2026-12-19T07:48:27.215Z",
+      "name": "Stanbic Bank Kenya",
+      "code": "31",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bankdirectory",
+    "pk": "25e6fa9c-52ee-491b-a1e5-1f6ab08f3ced",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.213Z",
+      "updated_at": "2026-12-19T07:48:27.213Z",
+      "name": "Standard Chartered Kenya",
+      "code": "02",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bankdirectory",
+    "pk": "34e7e75d-3cd1-45a6-8689-cfd06e632063",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.213Z",
+      "updated_at": "2026-12-19T07:48:27.213Z",
+      "name": "Absa Bank Kenya",
+      "code": "03",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bankdirectory",
+    "pk": "5d807855-52dc-4ce3-813a-b8ee39ad296e",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.213Z",
+      "updated_at": "2026-12-19T07:48:27.213Z",
+      "name": "KCB Bank Kenya",
+      "code": "01",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bankdirectory",
+    "pk": "8c5be432-573e-442c-a293-af604438af5f",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.215Z",
+      "updated_at": "2026-12-19T07:48:27.215Z",
+      "name": "I&M Bank",
+      "code": "57",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bankdirectory",
+    "pk": "b6425658-1a16-4e4d-a360-7bf6d6863b3b",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.215Z",
+      "updated_at": "2026-12-19T07:48:27.215Z",
+      "name": "Diamond Trust Bank",
+      "code": "63",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bankdirectory",
+    "pk": "bdf4c7fe-0bc0-4a97-bf4e-e376ebed800f",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.216Z",
+      "updated_at": "2026-12-19T07:48:27.216Z",
+      "name": "Family Bank",
+      "code": "70",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bankdirectory",
+    "pk": "e4ce2130-65e5-494c-89f1-cfe915c0f7ab",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.214Z",
+      "updated_at": "2026-12-19T07:48:27.214Z",
+      "name": "Co-operative Bank of Kenya",
+      "code": "11",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bankdirectory",
+    "pk": "f03658d8-703d-4fe0-a631-20115cc7f59c",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.215Z",
+      "updated_at": "2026-12-19T07:48:27.215Z",
+      "name": "Equity Bank Kenya",
+      "code": "68",
+      "active": true
+    }
+  }
+]

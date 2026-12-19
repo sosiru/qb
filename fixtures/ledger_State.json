@@ -1,0 +1,42 @@
+[
+  {
+    "model": "ledger.state",
+    "pk": "22f8f3a5-d1c8-4016-8706-2f552f4266fa",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.162Z",
+      "updated_at": "2026-12-19T07:48:27.162Z",
+      "name": "Completed",
+      "description": "Completed state"
+    }
+  },
+  {
+    "model": "ledger.state",
+    "pk": "76e7173f-0e4f-4c9e-8d78-e3c772e62903",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.163Z",
+      "updated_at": "2026-12-19T07:48:27.163Z",
+      "name": "Disabled",
+      "description": "Disabled state"
+    }
+  },
+  {
+    "model": "ledger.state",
+    "pk": "f1af745b-d94a-46f7-b3a4-0dcf1ea40fed",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.162Z",
+      "updated_at": "2026-12-19T07:48:27.162Z",
+      "name": "Active",
+      "description": "Active state"
+    }
+  },
+  {
+    "model": "ledger.state",
+    "pk": "fe8f75a8-3cd0-4bbd-8e24-314824a01e0b",
+    "fields": {
+      "created_at": "2026-12-19T07:48:27.163Z",
+      "updated_at": "2026-12-19T07:48:27.163Z",
+      "name": "Failed",
+      "description": "Failed state"
+    }
+  }
+]
