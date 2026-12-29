@@ -14,6 +14,7 @@ from django.core.management.base import CommandError
 from django.http import HttpResponse
 from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 
+from base.fixtures import BASIC_FIXTURE, DEMO_FIXTURE
 from qb import environment as deployment
 from qb.private_network import PrivateNetworkMiddleware, client_ip, ip_allowed, is_exempt
 
@@ -356,3 +357,45 @@ class GoLiveCommandTests(TestCase):
         self.assertIn("all service URLs match the official production map", check())
         self.assertIn("QUICKBILLS_API_URL is overridden: https://qb.example/api/v1 (official: https://api-quickbills.tanzira.co.ke/api/v1)",
                       check(QUICKBILLS_API_URL="https://qb.example/api/v1"))
+
+
+class FixtureFileTests(TestCase):
+    """fixtures/basic_data.json and demo_data.json load into a freshly migrated database (see base/fixtures.py)."""
+
+    fixtures = [str(BASIC_FIXTURE)]
+
+    def test_basic_data_is_mandatory_data_only(self):
+        from base.fixtures import BASIC_MODELS, RUNTIME_EXCLUDES, read
+        from base.models import Bank, Organization, OrganizationMembership
+        from base.reference_data import DEFAULT_SUPERUSER_PHONE
+        from eusers.models import User
+        from notifications.models import NotificationTemplate
+
+        self.assertLessEqual({r["model"] for r in read(BASIC_FIXTURE)}, BASIC_MODELS)
+        self.assertFalse({r["model"] for r in read(DEMO_FIXTURE)} & set(RUNTIME_EXCLUDES))
+        admin = User.objects.get()
+        self.assertEqual((admin.phone_number, admin.account_type), (DEFAULT_SUPERUSER_PHONE, User.AccountType.SUPERADMIN))
+        self.assertTrue(admin.is_staff and admin.is_superuser)
+        self.assertEqual(OrganizationMembership.objects.get(user=admin).organization, Organization.objects.get())
+        self.assertGreater(Bank.objects.filter(paybill_verified=True).count(), 0)
+        # merged into the migration-seeded rows by natural key, not duplicated
+        self.assertEqual(NotificationTemplate.objects.count(), len({r["fields"]["code"] for r in read(BASIC_FIXTURE)
+                                                                    if r["model"] == "notifications.notificationtemplate"}))
+
+    def test_demo_data_loads_on_top_of_basic(self):
+        from base.models import Organization
+        from eusers.models import User
+
+        call_command("loaddata", str(DEMO_FIXTURE), stdout=StringIO())
+        self.assertEqual(User.objects.get(phone_number="254710956633").account_type, User.AccountType.SUPERADMIN)
+        self.assertEqual(User.objects.count(), 13)
+        self.assertEqual(Organization.objects.count(), 3)
+
+    def test_go_live_replaces_the_fixture_password_once(self):
+        from eusers.models import User
+
+        with patch.dict(os.environ, {"DEFAULT_SUPERUSER_PASSWORD": "Rotated-S3cret!"}):
+            out = StringIO()
+            call_command("go_live", stdout=out)
+        self.assertTrue(User.objects.get().check_password("Rotated-S3cret!"))
+        self.assertNotIn("Rotated-S3cret!", out.getvalue())

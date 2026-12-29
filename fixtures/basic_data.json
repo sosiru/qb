@@ -1,0 +1,2558 @@
+[
+  {
+    "model": "base.organization",
+    "pk": "4c12189d-d843-40b3-8f81-0aa6789b4323",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.683Z",
+      "updated_at": "2026-12-29T17:39:12.683Z",
+      "name": "Tanzira",
+      "slug": "tanzira",
+      "registration_number": "",
+      "tax_identification_document": "",
+      "business_registration_certificate": "",
+      "kyc_status": "VERIFIED",
+      "default_currency": "KES",
+      "push_notifications_enabled": true,
+      "sms_notifications_enabled": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "05302c20-6993-44af-8529-eb17340e7493",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.022Z",
+      "updated_at": "2026-12-29T17:39:12.022Z",
+      "label": "Zuku Fibre",
+      "payee_type": "PAYBILL",
+      "paybill_number": "320320",
+      "till_number": "",
+      "expense_category": "internet",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "14af0ea4-73b8-4a2a-a981-121b5a047141",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.021Z",
+      "updated_at": "2026-12-29T17:39:12.021Z",
+      "label": "KPLC Postpaid",
+      "payee_type": "PAYBILL",
+      "paybill_number": "888888",
+      "till_number": "",
+      "expense_category": "electricity",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "15878a67-8ac0-4368-b066-5661742de957",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.021Z",
+      "updated_at": "2026-12-29T17:39:12.021Z",
+      "label": "KPLC Prepaid Tokens",
+      "payee_type": "PAYBILL",
+      "paybill_number": "888880",
+      "till_number": "",
+      "expense_category": "electricity",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "7ab267f6-9641-461a-8acb-27cb30a5ce6c",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.022Z",
+      "updated_at": "2026-12-29T17:39:12.022Z",
+      "label": "Nairobi City Water",
+      "payee_type": "PAYBILL",
+      "paybill_number": "444400",
+      "till_number": "",
+      "expense_category": "water",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "8950bb3a-5f8e-4f51-8fe1-58ba14024ca3",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.024Z",
+      "updated_at": "2026-12-29T17:39:12.024Z",
+      "label": "Social Health Authority",
+      "payee_type": "PAYBILL",
+      "paybill_number": "200222",
+      "till_number": "",
+      "expense_category": "healthcare",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "8d9637ff-1be3-481d-922b-1be80a68b29f",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.023Z",
+      "updated_at": "2026-12-29T17:39:12.023Z",
+      "label": "Safaricom Home Fibre",
+      "payee_type": "PAYBILL",
+      "paybill_number": "150501",
+      "till_number": "",
+      "expense_category": "internet",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "ada24ab7-fd9d-4660-abfa-dd88095172a8",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.025Z",
+      "updated_at": "2026-12-29T17:39:12.025Z",
+      "label": "KRA iTax",
+      "payee_type": "PAYBILL",
+      "paybill_number": "572572",
+      "till_number": "",
+      "expense_category": "government_taxes",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "c3699d5e-9342-43aa-933a-2ce77a56eff6",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.024Z",
+      "updated_at": "2026-12-29T17:39:12.024Z",
+      "label": "GOtv Kenya",
+      "payee_type": "PAYBILL",
+      "paybill_number": "423655",
+      "till_number": "",
+      "expense_category": "tv_entertainment",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "dac974ee-bc1d-45a5-a26d-fe6275d7bd9c",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.025Z",
+      "updated_at": "2026-12-29T17:39:12.025Z",
+      "label": "Nairobi County Parking",
+      "payee_type": "PAYBILL",
+      "paybill_number": "647647",
+      "till_number": "",
+      "expense_category": "transport_parking",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "f63af1f6-e2be-4c06-a585-a07b5bd78186",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.023Z",
+      "updated_at": "2026-12-29T17:39:12.023Z",
+      "label": "DStv Kenya",
+      "payee_type": "PAYBILL",
+      "paybill_number": "444900",
+      "till_number": "",
+      "expense_category": "tv_entertainment",
+      "active": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "fields": {
+      "created_at": "2026-12-29T17:39:09.096Z",
+      "updated_at": "2026-12-29T17:39:12.017Z",
+      "name": "Government / Taxes",
+      "slug": "government_taxes",
+      "description": "Government services, taxes, licenses, and public-service payments.",
+      "category_type": "PAYMENT",
+      "icon": "building-2",
+      "display_order": 100,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "fields": {
+      "created_at": "2026-12-29T17:39:09.092Z",
+      "updated_at": "2026-12-29T17:39:12.014Z",
+      "name": "Internet",
+      "slug": "internet",
+      "description": "Home internet, business internet, and fiber providers.",
+      "category_type": "PAYMENT",
+      "icon": "wifi",
+      "display_order": 30,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "fields": {
+      "created_at": "2026-12-29T17:39:09.098Z",
+      "updated_at": "2026-12-29T17:39:12.019Z",
+      "name": "Transport / Parking",
+      "slug": "transport_parking",
+      "description": "Parking, transport services, and fleet-related recurring payments.",
+      "category_type": "PAYMENT",
+      "icon": "car",
+      "display_order": 140,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "fields": {
+      "created_at": "2026-12-29T17:39:09.094Z",
+      "updated_at": "2026-12-29T17:39:12.016Z",
+      "name": "Insurance",
+      "slug": "insurance",
+      "description": "Health, motor, life, and general insurance payments.",
+      "category_type": "PAYMENT",
+      "icon": "shield",
+      "display_order": 70,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "fields": {
+      "created_at": "2026-12-29T17:39:09.093Z",
+      "updated_at": "2026-12-29T17:39:12.015Z",
+      "name": "Rent / Property",
+      "slug": "rent_property",
+      "description": "Rent, landlords, property managers, and property service payments.",
+      "category_type": "PAYMENT",
+      "icon": "home",
+      "display_order": 60,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "fields": {
+      "created_at": "2026-12-29T17:39:09.097Z",
+      "updated_at": "2026-12-29T17:39:12.018Z",
+      "name": "Waste Management",
+      "slug": "waste_management",
+      "description": "Garbage collection, disposal, and environmental services.",
+      "category_type": "PAYMENT",
+      "icon": "trash-2",
+      "display_order": 120,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "fields": {
+      "created_at": "2026-12-29T17:39:09.090Z",
+      "updated_at": "2026-12-29T17:39:12.013Z",
+      "name": "Electricity",
+      "slug": "electricity",
+      "description": "Electricity providers and power bills.",
+      "category_type": "PAYMENT",
+      "icon": "bolt",
+      "display_order": 10,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "fields": {
+      "created_at": "2026-12-29T17:39:09.095Z",
+      "updated_at": "2026-12-29T17:39:12.017Z",
+      "name": "School / Education",
+      "slug": "education",
+      "description": "School fees, colleges, universities, and education payments.",
+      "category_type": "PAYMENT",
+      "icon": "graduation-cap",
+      "display_order": 90,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "fields": {
+      "created_at": "2026-12-29T17:39:09.093Z",
+      "updated_at": "2026-12-29T17:39:12.015Z",
+      "name": "TV / Entertainment",
+      "slug": "tv_entertainment",
+      "description": "Pay TV, streaming, and entertainment subscriptions.",
+      "category_type": "PAYMENT",
+      "icon": "tv",
+      "display_order": 50,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "fields": {
+      "created_at": "2026-12-29T17:39:09.097Z",
+      "updated_at": "2026-12-29T17:39:12.019Z",
+      "name": "Healthcare",
+      "slug": "healthcare",
+      "description": "Hospitals, clinics, medical facilities, and medical subscriptions.",
+      "category_type": "PAYMENT",
+      "icon": "heart-pulse",
+      "display_order": 130,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "fields": {
+      "created_at": "2026-12-29T17:39:09.092Z",
+      "updated_at": "2026-12-29T17:39:12.014Z",
+      "name": "Mobile / Telecommunications",
+      "slug": "mobile_telecommunications",
+      "description": "Airtime, mobile network, and telecommunications services.",
+      "category_type": "PAYMENT",
+      "icon": "smartphone",
+      "display_order": 40,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "fields": {
+      "created_at": "2026-12-29T17:39:09.098Z",
+      "updated_at": "2026-12-29T17:39:12.020Z",
+      "name": "Professional / Business Services",
+      "slug": "professional_business_services",
+      "description": "Accounting, legal, SaaS, and professional subscriptions.",
+      "category_type": "PAYMENT",
+      "icon": "briefcase-business",
+      "display_order": 150,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "fields": {
+      "created_at": "2026-12-29T17:39:09.094Z",
+      "updated_at": "2026-12-29T17:39:12.016Z",
+      "name": "Banking / Loans",
+      "slug": "banking_loans",
+      "description": "Bank repayments, loans, credit facilities, and financial institutions.",
+      "category_type": "PAYMENT",
+      "icon": "landmark",
+      "display_order": 80,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "fields": {
+      "created_at": "2026-12-29T17:39:09.096Z",
+      "updated_at": "2026-12-29T17:39:12.018Z",
+      "name": "Security Services",
+      "slug": "security_services",
+      "description": "Home security, business security, and alarm monitoring.",
+      "category_type": "PAYMENT",
+      "icon": "lock",
+      "display_order": 110,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "fields": {
+      "created_at": "2026-12-29T17:39:09.091Z",
+      "updated_at": "2026-12-29T17:39:12.013Z",
+      "name": "Water",
+      "slug": "water",
+      "description": "Water utilities and county water providers.",
+      "category_type": "PAYMENT",
+      "icon": "droplets",
+      "display_order": 20,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "006098cd-529c-4823-baf6-6220c47fe3ab",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.097Z",
+      "updated_at": "2026-12-29T17:39:12.097Z",
+      "name": "Credit Bank PLC",
+      "short_name": "Credit Bank",
+      "code": "25",
+      "paybill_number": "972700",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://creditbank.co.ke/salary-account/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "00991553-c8ba-4111-8697-221543a58d97",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.215Z",
+      "updated_at": "2026-12-29T17:39:12.215Z",
+      "name": "HFCB Limited",
+      "short_name": "HFCB",
+      "code": "61",
+      "paybill_number": "100400",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://hfcb.co.ke/hfcb-whizz",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "07881286-0796-48e5-8271-5f63170a74f8",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.043Z",
+      "updated_at": "2026-12-29T17:39:12.043Z",
+      "name": "Access Bank (Kenya) PLC",
+      "short_name": "Access Bank",
+      "code": "26",
+      "paybill_number": "862862",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://kenya.accessbankplc.com/access/media/documents/Products-Key-Fact.pdf?ext=.pdf",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "21aaee70-7fb3-4560-881d-72f3da56fcc8",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.157Z",
+      "updated_at": "2026-12-29T17:39:12.157Z",
+      "name": "Guardian Bank Limited",
+      "short_name": "Guardian Bank",
+      "code": "55",
+      "paybill_number": "344500",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://guardian-bank.com/wp-content/uploads/2026/05/TARIFF-GUIDE-MAY-2026.pdf",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "2bffbf85-5425-468c-8169-7b5842e3b0bc",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.359Z",
+      "updated_at": "2026-12-29T17:39:12.359Z",
+      "name": "Stanbic Bank Kenya Limited",
+      "short_name": "Stanbic",
+      "code": "31",
+      "paybill_number": "600100",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": 13,
+      "account_max_length": 13,
+      "source_url": "https://www.stanbicbank.co.ke/static_file/Kenya/Downloadable%20files/Downloads/newspaper-advert-motor-vehicles-for-sale.pdf",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "39f0d271-5298-41c4-abc1-ff2080ae5d56",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.068Z",
+      "updated_at": "2026-12-29T17:39:12.068Z",
+      "name": "Bank of India",
+      "short_name": "Bank of India",
+      "code": "05",
+      "paybill_number": "",
+      "paybill_verified": false,
+      "account_format": "",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.kba.co.ke/bank-branch-code/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "3c6548b0-e39f-4c39-88b3-e58822460fd8",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.290Z",
+      "updated_at": "2026-12-29T17:39:12.290Z",
+      "name": "NCBA Bank Kenya PLC",
+      "short_name": "NCBA",
+      "code": "07",
+      "paybill_number": "880100",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://ncbagroup.com/ke/for-business/payment-solutions/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "3d34040c-bbc6-4bf4-8309-d95e2af0b827",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.149Z",
+      "updated_at": "2026-12-29T17:39:12.149Z",
+      "name": "Guaranty Trust Bank (K) Ltd",
+      "short_name": "GTBank",
+      "code": "53",
+      "paybill_number": "910200",
+      "paybill_verified": true,
+      "account_format": "Full KES account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.gtbank.co.ke/personal-banking/services/e-banking/910200",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "40ff56d0-f69d-4f2a-8fe4-b0ca925603ac",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.338Z",
+      "updated_at": "2026-12-29T17:39:12.338Z",
+      "name": "SBM Bank Kenya Limited",
+      "short_name": "SBM Bank",
+      "code": "60",
+      "paybill_number": "552800",
+      "paybill_verified": true,
+      "account_format": "Bank account number (13 digits)",
+      "account_min_length": 13,
+      "account_max_length": 13,
+      "source_url": "https://www.sbmbank.co.ke/faqs/category/pebbleaccount",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "440411ad-502a-4d9c-8e7c-dd1a7bb4ac82",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.199Z",
+      "updated_at": "2026-12-29T17:39:12.199Z",
+      "name": "Gulf African Bank Limited",
+      "short_name": "Gulf African Bank",
+      "code": "72",
+      "paybill_number": "985050",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://gulfafricanbank.com/mpesa-paybill-number/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "4584a28e-bf78-4c9a-aacc-e43f0bdc326b",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.074Z",
+      "updated_at": "2026-12-29T17:39:12.074Z",
+      "name": "Citibank N.A Kenya",
+      "short_name": "Citibank",
+      "code": "16",
+      "paybill_number": "",
+      "paybill_verified": false,
+      "account_format": "",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.citigroup.com/rcs/citigpa/akpublic/storage/public/key_fact_statements_account_kenya.pdf",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "54ebe014-4536-496f-9651-48b70a5eb164",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.104Z",
+      "updated_at": "2026-12-29T17:39:12.104Z",
+      "name": "Development Bank of Kenya Limited",
+      "short_name": "DBK",
+      "code": "59",
+      "paybill_number": "",
+      "paybill_verified": false,
+      "account_format": "",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.devbank.com/service/mobile-banking",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "558471b0-ab0e-461f-b983-2fbc987b07f3",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.080Z",
+      "updated_at": "2026-12-29T17:39:12.080Z",
+      "name": "Co-operative Bank of Kenya Limited",
+      "short_name": "Co-op Bank",
+      "code": "11",
+      "paybill_number": "400200",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": 14,
+      "account_max_length": 14,
+      "source_url": "https://www.co-opbank.co.ke/ways_to_bank/paybill-400200/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "617d6bb0-1c1c-47c2-9cd7-6bbd6ae33f8f",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.386Z",
+      "updated_at": "2026-12-29T17:39:12.386Z",
+      "name": "Victoria Commercial Bank PLC",
+      "short_name": "Victoria Bank",
+      "code": "54",
+      "paybill_number": "842100",
+      "paybill_verified": true,
+      "account_format": "Account number to be credited",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://victoriabank.co.ke/FAQs",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "63399d05-4055-4ef8-88a9-e71edffe130e",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.345Z",
+      "updated_at": "2026-12-29T17:39:12.345Z",
+      "name": "Sidian Bank Limited",
+      "short_name": "Sidian Bank",
+      "code": "66",
+      "paybill_number": "111999",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://sidianbank.co.ke/faqs/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "6999a010-4ebe-4983-b468-0fdc349c30fc",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.127Z",
+      "updated_at": "2026-12-29T17:39:12.127Z",
+      "name": "Ecobank Kenya Limited",
+      "short_name": "Ecobank",
+      "code": "43",
+      "paybill_number": "700201",
+      "paybill_verified": false,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://paybillke.com/paybill/ecobank-kenya",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "6aadbc69-d65b-40fd-b824-f82f918a1902",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.062Z",
+      "updated_at": "2026-12-29T17:39:12.062Z",
+      "name": "Bank of Baroda (Kenya) Limited",
+      "short_name": "Bank of Baroda",
+      "code": "06",
+      "paybill_number": "902363",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.bankofbarodakenya.co.ke/digital-banking/mobile-banking",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "6c3f891e-f1e4-400e-9b70-03cf05192983",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.365Z",
+      "updated_at": "2026-12-29T17:39:12.365Z",
+      "name": "Standard Chartered Bank Kenya Limited",
+      "short_name": "Standard Chartered",
+      "code": "02",
+      "paybill_number": "329329",
+      "paybill_verified": true,
+      "account_format": "Bank account number (13 digits)",
+      "account_min_length": 13,
+      "account_max_length": 13,
+      "source_url": "https://www.sc.com/ke/faqs-ways-to-bank/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "6d49de09-054f-458f-ac4d-0bcc16da7e94",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.313Z",
+      "updated_at": "2026-12-29T17:39:12.313Z",
+      "name": "Premier Bank Kenya Limited",
+      "short_name": "Premier Bank",
+      "code": "74",
+      "paybill_number": "919700",
+      "paybill_verified": true,
+      "account_format": "Bank account number (10 digits)",
+      "account_min_length": 10,
+      "account_max_length": 10,
+      "source_url": "https://premierbank.ke/faq",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "717a1bc5-d3eb-46e6-94e8-c456e033c65d",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.372Z",
+      "updated_at": "2026-12-29T17:39:12.372Z",
+      "name": "UBA Kenya Bank Limited",
+      "short_name": "UBA Kenya",
+      "code": "76",
+      "paybill_number": "559900",
+      "paybill_verified": false,
+      "account_format": "Bank account number",
+      "account_min_length": 10,
+      "account_max_length": 10,
+      "source_url": "https://paybillke.com/paybill/uba-kenya",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "745725dc-b074-4a77-8927-2cf3baf5b075",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.328Z",
+      "updated_at": "2026-12-29T17:39:12.328Z",
+      "name": "Prime Bank Limited",
+      "short_name": "Prime Bank",
+      "code": "10",
+      "paybill_number": "982800",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://primebank.co.ke/cash-2-bank",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "775c5414-88b4-4fff-945e-dc026aa98a35",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.281Z",
+      "updated_at": "2026-12-29T17:39:12.281Z",
+      "name": "National Bank of Kenya Limited",
+      "short_name": "NBK",
+      "code": "12",
+      "paybill_number": "625625",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://nationalbank.co.ke/ways-of-banking/mobile-banking",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "796c7c9c-7df1-4161-94c2-e6c76f838877",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.246Z",
+      "updated_at": "2026-12-29T17:39:12.246Z",
+      "name": "M-Oriental Bank Limited",
+      "short_name": "M Oriental Bank",
+      "code": "14",
+      "paybill_number": "986500",
+      "paybill_verified": true,
+      "account_format": "Complete bank account number (13 digits)",
+      "account_min_length": 13,
+      "account_max_length": 13,
+      "source_url": "https://www.moriental.co.ke/personal-m-pesa-paybill/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "8f828037-3ca9-453f-a3a9-e5c908f3cc51",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.120Z",
+      "updated_at": "2026-12-29T17:39:12.120Z",
+      "name": "DIB Bank Kenya Limited",
+      "short_name": "DIB Bank",
+      "code": "75",
+      "paybill_number": "342342",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.dibkenya.co.ke/FAQs",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "90a0e453-3bbc-468e-bbe8-c85e07530971",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.112Z",
+      "updated_at": "2026-12-29T17:39:12.112Z",
+      "name": "Diamond Trust Bank Kenya Limited",
+      "short_name": "DTB",
+      "code": "63",
+      "paybill_number": "516600",
+      "paybill_verified": true,
+      "account_format": "Bank account number (10 digits)",
+      "account_min_length": 10,
+      "account_max_length": 10,
+      "source_url": "https://dtbk.dtbafrica.com/faqs",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "9119a065-d4ff-4120-8f22-964dd2b0c5d5",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.086Z",
+      "updated_at": "2026-12-29T17:39:12.086Z",
+      "name": "Commercial International Bank (CIB) Kenya Limited",
+      "short_name": "CIB Kenya",
+      "code": "65",
+      "paybill_number": "961610",
+      "paybill_verified": true,
+      "account_format": "Bank account number (10 digits, e.g. 0101010101)",
+      "account_min_length": 10,
+      "account_max_length": 10,
+      "source_url": "https://cibke.com/contact-us/ways-to-bank/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "a644fb2d-8a4d-4494-93b2-055245db053d",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.142Z",
+      "updated_at": "2026-12-29T17:39:12.142Z",
+      "name": "Family Bank Limited",
+      "short_name": "Family Bank",
+      "code": "70",
+      "paybill_number": "222111",
+      "paybill_verified": true,
+      "account_format": "Full bank account number (12 digits)",
+      "account_min_length": 12,
+      "account_max_length": 12,
+      "source_url": "https://familybank.co.ke/?ways-to-bank=m-pesa",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "b93f3b7a-69cf-4ece-afce-987a9b867854",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.230Z",
+      "updated_at": "2026-12-29T17:39:12.230Z",
+      "name": "KCB Bank Kenya Limited",
+      "short_name": "KCB",
+      "code": "01",
+      "paybill_number": "522522",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://ke.kcbgroup.com/products/kcb-mobi-chama",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "bcb39d4e-3c46-49d6-81f3-28e81b141c68",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.056Z",
+      "updated_at": "2026-12-29T17:39:12.056Z",
+      "name": "Bank of Africa Kenya Limited",
+      "short_name": "Bank of Africa",
+      "code": "19",
+      "paybill_number": "972900",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://boakenya.com/digital-banking/mobile-banking/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "bf50e549-5833-405d-98c5-35b39789cb84",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.238Z",
+      "updated_at": "2026-12-29T17:39:12.238Z",
+      "name": "Kingdom Bank Limited",
+      "short_name": "Kingdom Bank",
+      "code": "51",
+      "paybill_number": "529901",
+      "paybill_verified": false,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.kingdombankltd.co.ke/dubai-business-trip-2025/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "d86b7363-4d89-49f1-9ca9-e0230d7648ce",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.036Z",
+      "updated_at": "2026-12-29T17:39:12.036Z",
+      "name": "ABSA Bank Kenya PLC",
+      "short_name": "Absa",
+      "code": "03",
+      "paybill_number": "303030",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.absabank.co.ke/media-centre/press-releases/absa-bank-kenya-plc-statement-on-coronavirus/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "d9c68905-3c7f-458a-801c-ae6719154014",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.272Z",
+      "updated_at": "2026-12-29T17:39:12.272Z",
+      "name": "Middle East Bank (K) Limited",
+      "short_name": "Middle East Bank",
+      "code": "18",
+      "paybill_number": "839900",
+      "paybill_verified": false,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://biznakenya.com/m-pesa-paybill-numbers-for-banks-in-kenya/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "dda287e1-8b7a-4ac7-accf-b4ee896a8b20",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.223Z",
+      "updated_at": "2026-12-29T17:39:12.223Z",
+      "name": "I&M Bank Limited",
+      "short_name": "I&M Bank",
+      "code": "57",
+      "paybill_number": "542542",
+      "paybill_verified": true,
+      "account_format": "Bank account number (14 digits)",
+      "account_min_length": 14,
+      "account_max_length": 14,
+      "source_url": "https://www.imbankgroup.com/ke/funds-transfer/mpesa/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "e5616967-8afe-488d-93f2-9f4ff484e97d",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.353Z",
+      "updated_at": "2026-12-29T17:39:12.353Z",
+      "name": "Spire Bank Ltd",
+      "short_name": "Spire Bank",
+      "code": "49",
+      "paybill_number": "",
+      "paybill_verified": false,
+      "account_format": "",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.kba.co.ke/bank-branch-code/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "ebf4d747-7c3b-4b70-bca5-0673c2475f3d",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.208Z",
+      "updated_at": "2026-12-29T17:39:12.208Z",
+      "name": "Habib Bank A.G Zurich",
+      "short_name": "Habib Bank",
+      "code": "17",
+      "paybill_number": "570425",
+      "paybill_verified": true,
+      "account_format": "LAST SIX DIGITS of the bank account number (not the full number)",
+      "account_min_length": 6,
+      "account_max_length": 6,
+      "source_url": "https://habibbank.com/ke/blogs/a-guide-to-making-m-pesa-payments/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "ecc13bd6-4605-4daf-8a12-c881dc1cbfe5",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.299Z",
+      "updated_at": "2026-12-29T17:39:12.299Z",
+      "name": "Paramount Bank Limited",
+      "short_name": "Paramount Bank",
+      "code": "50",
+      "paybill_number": "907950",
+      "paybill_verified": true,
+      "account_format": "Bank account number (12 digits)",
+      "account_min_length": 12,
+      "account_max_length": 12,
+      "source_url": "https://paramountbank.co.ke/digital-banking/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "efe81ea3-bf74-4cde-adb6-5645c1c29d5a",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.050Z",
+      "updated_at": "2026-12-29T17:39:12.050Z",
+      "name": "African Banking Corporation Limited",
+      "short_name": "ABC Bank",
+      "code": "35",
+      "paybill_number": "111777",
+      "paybill_verified": false,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.abcthebank.com/account-to-mpesa-mpesa-to-account-transfers/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "f79dd9a2-9e90-4031-90c7-a99806b606f3",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.134Z",
+      "updated_at": "2026-12-29T17:39:12.134Z",
+      "name": "Equity Bank Kenya Limited",
+      "short_name": "Equity",
+      "code": "68",
+      "paybill_number": "247247",
+      "paybill_verified": true,
+      "account_format": "Official help centre says Equitel phone number; third parties say Equity bank account number also accepted",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://equity.custhelp.com/app/answers/detail/a_id/600",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "fed77fe6-245a-4946-aff2-fdc97ec12c7a",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.091Z",
+      "updated_at": "2026-12-29T17:39:12.091Z",
+      "name": "Consolidated Bank of Kenya Limited",
+      "short_name": "Consolidated Bank",
+      "code": "23",
+      "paybill_number": "508400",
+      "paybill_verified": true,
+      "account_format": "Destination account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://consolidated-bank.com/mobile-banking.php",
+      "active": true
+    }
+  },
+  {
+    "model": "eusers.user",
+    "pk": "c046d9be-98a9-4182-be80-3306233213e7",
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$PcRl91oSf49naeqR7tZO48$lLOSJ2aMYkuAhwCSuLTrS++D9rhj5jHxHlsBUJyjpTc=",
+      "last_login": null,
+      "is_superuser": true,
+      "created_at": "2026-12-29T17:39:12.595Z",
+      "updated_at": "2026-12-29T17:39:12.595Z",
+      "phone_number": "254700000000",
+      "email": "admin@tanzira.co.ke",
+      "full_name": "QuickBills Admin",
+      "account_type": "SUPERADMIN",
+      "default_payment_mode": "WALLET",
+      "sms_notifications_enabled": true,
+      "email_notifications_enabled": true,
+      "push_notifications_enabled": true,
+      "mfa_enabled": false,
+      "payouts_require_owner_approval": false,
+      "mpesa_withdrawal_phone": "",
+      "is_phone_verified": true,
+      "is_active": true,
+      "is_staff": true,
+      "date_joined": "2026-12-29T17:39:12.399Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.632Z",
+      "updated_at": "2026-12-29T17:39:10.632Z",
+      "code": "in_app_product_update",
+      "event_type": "PRODUCT_UPDATE",
+      "channel": "IN_APP",
+      "system": "qb",
+      "provider_template": "in_app_product_update",
+      "subject_template": "",
+      "description": "In-app announcement for major QuickBills updates.",
+      "default_context": {
+        "badge": "Product Update"
+      },
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.672Z",
+      "updated_at": "2026-12-29T17:39:10.672Z",
+      "code": "sms_t_minus_3",
+      "event_type": "T_MINUS_3",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_t_minus_3",
+      "subject_template": "",
+      "description": "Sms notification for T_MINUS_3.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.673Z",
+      "updated_at": "2026-12-29T17:39:10.673Z",
+      "code": "email_t_minus_3",
+      "event_type": "T_MINUS_3",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_t_minus_3",
+      "subject_template": "You have payments due in 3 days",
+      "description": "Email notification for T_MINUS_3.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.673Z",
+      "updated_at": "2026-12-29T17:39:10.673Z",
+      "code": "sms_due_today",
+      "event_type": "DUE_TODAY",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_due_today",
+      "subject_template": "",
+      "description": "Sms notification for DUE_TODAY.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.674Z",
+      "updated_at": "2026-12-29T17:39:10.674Z",
+      "code": "email_due_today",
+      "event_type": "DUE_TODAY",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_due_today",
+      "subject_template": "You have payments due today",
+      "description": "Email notification for DUE_TODAY.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.675Z",
+      "updated_at": "2026-12-29T17:39:10.675Z",
+      "code": "sms_payment_success",
+      "event_type": "PAYMENT_SUCCESS",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_payment_success",
+      "subject_template": "",
+      "description": "Sms notification for PAYMENT_SUCCESS.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.675Z",
+      "updated_at": "2026-12-29T17:39:10.675Z",
+      "code": "email_payment_success",
+      "event_type": "PAYMENT_SUCCESS",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_payment_success",
+      "subject_template": "Your payments were sent successfully",
+      "description": "Email notification for PAYMENT_SUCCESS.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.676Z",
+      "updated_at": "2026-12-29T17:39:10.676Z",
+      "code": "sms_payment_failure",
+      "event_type": "PAYMENT_FAILURE",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_payment_failure",
+      "subject_template": "",
+      "description": "Sms notification for PAYMENT_FAILURE.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.676Z",
+      "updated_at": "2026-12-29T17:39:10.676Z",
+      "code": "email_payment_failure",
+      "event_type": "PAYMENT_FAILURE",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_payment_failure",
+      "subject_template": "A payment needs your attention",
+      "description": "Email notification for PAYMENT_FAILURE.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.677Z",
+      "updated_at": "2026-12-29T17:39:10.677Z",
+      "code": "sms_approval_request",
+      "event_type": "APPROVAL_REQUEST",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_approval_request",
+      "subject_template": "",
+      "description": "Sms notification for APPROVAL_REQUEST.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.678Z",
+      "updated_at": "2026-12-29T17:39:10.678Z",
+      "code": "email_approval_request",
+      "event_type": "APPROVAL_REQUEST",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_approval_request",
+      "subject_template": "Payments are waiting for your approval",
+      "description": "Email notification for APPROVAL_REQUEST.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.678Z",
+      "updated_at": "2026-12-29T17:39:10.678Z",
+      "code": "sms_batch_approved",
+      "event_type": "BATCH_APPROVED",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_batch_approved",
+      "subject_template": "",
+      "description": "Sms notification for BATCH_APPROVED.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.679Z",
+      "updated_at": "2026-12-29T17:39:10.679Z",
+      "code": "email_batch_approved",
+      "event_type": "BATCH_APPROVED",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_batch_approved",
+      "subject_template": "Your payments were approved",
+      "description": "Email notification for BATCH_APPROVED.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.679Z",
+      "updated_at": "2026-12-29T17:39:10.680Z",
+      "code": "sms_batch_rejected",
+      "event_type": "BATCH_REJECTED",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_batch_rejected",
+      "subject_template": "",
+      "description": "Sms notification for BATCH_REJECTED.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.680Z",
+      "updated_at": "2026-12-29T17:39:10.680Z",
+      "code": "email_batch_rejected",
+      "event_type": "BATCH_REJECTED",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_batch_rejected",
+      "subject_template": "Your payments were not approved",
+      "description": "Email notification for BATCH_REJECTED.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.681Z",
+      "updated_at": "2026-12-29T17:39:10.681Z",
+      "code": "sms_self_onboarding",
+      "event_type": "SELF_ONBOARDING",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_self_onboarding",
+      "subject_template": "",
+      "description": "Sms notification for SELF_ONBOARDING.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.681Z",
+      "updated_at": "2026-12-29T17:39:10.681Z",
+      "code": "email_self_onboarding",
+      "event_type": "SELF_ONBOARDING",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_self_onboarding",
+      "subject_template": "Self Onboarding",
+      "description": "Email notification for SELF_ONBOARDING.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.682Z",
+      "updated_at": "2026-12-29T17:39:10.682Z",
+      "code": "sms_login_otp",
+      "event_type": "LOGIN_OTP",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_login_otp",
+      "subject_template": "",
+      "description": "Sms notification for LOGIN_OTP.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.682Z",
+      "updated_at": "2026-12-29T17:39:10.682Z",
+      "code": "email_login_otp",
+      "event_type": "LOGIN_OTP",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_login_otp",
+      "subject_template": "Login Otp",
+      "description": "Email notification for LOGIN_OTP.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.683Z",
+      "updated_at": "2026-12-29T17:39:10.683Z",
+      "code": "sms_login_success",
+      "event_type": "LOGIN_SUCCESS",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_login_success",
+      "subject_template": "",
+      "description": "Sms notification for LOGIN_SUCCESS.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.684Z",
+      "updated_at": "2026-12-29T17:39:10.684Z",
+      "code": "email_login_success",
+      "event_type": "LOGIN_SUCCESS",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_login_success",
+      "subject_template": "New sign-in to your QuickBills account",
+      "description": "Email notification for LOGIN_SUCCESS.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.684Z",
+      "updated_at": "2026-12-29T17:39:10.684Z",
+      "code": "sms_organization_invite",
+      "event_type": "ORGANIZATION_INVITE",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_organization_invite",
+      "subject_template": "",
+      "description": "Sms notification for ORGANIZATION_INVITE.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.685Z",
+      "updated_at": "2026-12-29T17:39:10.685Z",
+      "code": "email_organization_invite",
+      "event_type": "ORGANIZATION_INVITE",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_organization_invite",
+      "subject_template": "Organization Invite",
+      "description": "Email notification for ORGANIZATION_INVITE.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.685Z",
+      "updated_at": "2026-12-29T17:39:10.685Z",
+      "code": "sms_wallet_topup_requested",
+      "event_type": "WALLET_TOPUP_REQUESTED",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_wallet_topup_requested",
+      "subject_template": "",
+      "description": "Sms notification for WALLET_TOPUP_REQUESTED.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.686Z",
+      "updated_at": "2026-12-29T17:39:10.686Z",
+      "code": "email_wallet_topup_requested",
+      "event_type": "WALLET_TOPUP_REQUESTED",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_wallet_topup_requested",
+      "subject_template": "We are adding money to your wallet",
+      "description": "Email notification for WALLET_TOPUP_REQUESTED.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.686Z",
+      "updated_at": "2026-12-29T17:39:10.686Z",
+      "code": "sms_wallet_topup_completed",
+      "event_type": "WALLET_TOPUP_COMPLETED",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_wallet_topup_completed",
+      "subject_template": "",
+      "description": "Sms notification for WALLET_TOPUP_COMPLETED.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.687Z",
+      "updated_at": "2026-12-29T17:39:10.687Z",
+      "code": "email_wallet_topup_completed",
+      "event_type": "WALLET_TOPUP_COMPLETED",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_wallet_topup_completed",
+      "subject_template": "Money added to your wallet",
+      "description": "Email notification for WALLET_TOPUP_COMPLETED.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.688Z",
+      "updated_at": "2026-12-29T17:39:10.688Z",
+      "code": "sms_wallet_withdrawal_requested",
+      "event_type": "WALLET_WITHDRAWAL_REQUESTED",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_wallet_withdrawal_requested",
+      "subject_template": "",
+      "description": "Sms notification for WALLET_WITHDRAWAL_REQUESTED.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.688Z",
+      "updated_at": "2026-12-29T17:39:10.688Z",
+      "code": "email_wallet_withdrawal_requested",
+      "event_type": "WALLET_WITHDRAWAL_REQUESTED",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_wallet_withdrawal_requested",
+      "subject_template": "Your withdrawal is being processed",
+      "description": "Email notification for WALLET_WITHDRAWAL_REQUESTED.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.689Z",
+      "updated_at": "2026-12-29T17:39:10.689Z",
+      "code": "sms_wallet_low",
+      "event_type": "WALLET_LOW",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_wallet_low",
+      "subject_template": "",
+      "description": "Sms notification for WALLET_LOW.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.689Z",
+      "updated_at": "2026-12-29T17:39:10.689Z",
+      "code": "email_wallet_low",
+      "event_type": "WALLET_LOW",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_wallet_low",
+      "subject_template": "Add money for your upcoming payments",
+      "description": "Email notification for WALLET_LOW.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.690Z",
+      "updated_at": "2026-12-29T17:39:10.690Z",
+      "code": "sms_overdue_payment",
+      "event_type": "OVERDUE_PAYMENT",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_overdue_payment",
+      "subject_template": "",
+      "description": "Sms notification for OVERDUE_PAYMENT.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.690Z",
+      "updated_at": "2026-12-29T17:39:10.690Z",
+      "code": "email_overdue_payment",
+      "event_type": "OVERDUE_PAYMENT",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_overdue_payment",
+      "subject_template": "You have overdue payments",
+      "description": "Email notification for OVERDUE_PAYMENT.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.787Z",
+      "updated_at": "2026-12-29T17:39:10.787Z",
+      "code": "sms_password_reset",
+      "event_type": "PASSWORD_RESET",
+      "channel": "SMS",
+      "system": "qb",
+      "provider_template": "sms_default",
+      "subject_template": "",
+      "description": "Sms password reset code notification.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "notifications.notificationtemplate",
+    "fields": {
+      "created_at": "2026-12-29T17:39:10.788Z",
+      "updated_at": "2026-12-29T17:39:10.788Z",
+      "code": "email_password_reset",
+      "event_type": "PASSWORD_RESET",
+      "channel": "EMAIL",
+      "system": "qb",
+      "provider_template": "email_default",
+      "subject_template": "Reset your QuickBills password",
+      "description": "Email password reset code notification.",
+      "default_context": {},
+      "active": true
+    }
+  },
+  {
+    "model": "ledger.state",
+    "pk": "083131ea-f898-4eb5-9941-873ebf3f8083",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.963Z",
+      "updated_at": "2026-12-29T17:39:11.963Z",
+      "name": "Completed",
+      "description": "Completed state"
+    }
+  },
+  {
+    "model": "ledger.state",
+    "pk": "1cc621b2-a706-4035-af02-772dc96d3973",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.963Z",
+      "updated_at": "2026-12-29T17:39:11.963Z",
+      "name": "Failed",
+      "description": "Failed state"
+    }
+  },
+  {
+    "model": "ledger.state",
+    "pk": "62793c7f-e1bb-453f-b3dd-7e0c1a254e79",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.964Z",
+      "updated_at": "2026-12-29T17:39:11.964Z",
+      "name": "Disabled",
+      "description": "Disabled state"
+    }
+  },
+  {
+    "model": "ledger.state",
+    "pk": "dd115d88-ae92-4eac-8685-69912f284180",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.962Z",
+      "updated_at": "2026-12-29T17:39:11.962Z",
+      "name": "Active",
+      "description": "Active state"
+    }
+  },
+  {
+    "model": "ledger.accountfieldtype",
+    "pk": "39fa0be6-f59f-4c04-ab9f-58c074dd923a",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.965Z",
+      "updated_at": "2026-12-29T17:39:11.965Z",
+      "name": "Current",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.accountfieldtype",
+    "pk": "5028d185-43bc-4456-a5b6-b0b9e2c334d4",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.967Z",
+      "updated_at": "2026-12-29T17:39:11.967Z",
+      "name": "Charge",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.accountfieldtype",
+    "pk": "5432bf99-c01f-4fc1-b62b-2499e7873257",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.966Z",
+      "updated_at": "2026-12-29T17:39:11.966Z",
+      "name": "Reserved",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.accountfieldtype",
+    "pk": "a95cd466-ceb5-42ab-ba38-f9e8e2a62861",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.964Z",
+      "updated_at": "2026-12-29T17:39:11.964Z",
+      "name": "Available",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.accountfieldtype",
+    "pk": "fef80de8-97e2-40d8-8fa9-3a78a4f36aa9",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.967Z",
+      "updated_at": "2026-12-29T17:39:11.967Z",
+      "name": "Uncleared",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.paymentmethod",
+    "pk": "3ed65735-32bc-414f-81b9-55e996b9d084",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.971Z",
+      "updated_at": "2026-12-29T17:39:11.971Z",
+      "name": "Pay In",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.paymentmethod",
+    "pk": "b4af8b29-40c8-4cd0-88b6-30afdeda2066",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.970Z",
+      "updated_at": "2026-12-29T17:39:11.970Z",
+      "name": "STK Push",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.paymentmethod",
+    "pk": "bda7e811-db18-4469-b6cb-9d8ac26df432",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.970Z",
+      "updated_at": "2026-12-29T17:39:11.970Z",
+      "name": "Wallet",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.paymentmethod",
+    "pk": "d19e939b-32c2-428a-9251-7512bcc9970d",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.972Z",
+      "updated_at": "2026-12-29T17:39:11.972Z",
+      "name": "Sandbox",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.paymentmethod",
+    "pk": "ebff3f0a-73ad-4b94-93b8-636e2df50417",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.972Z",
+      "updated_at": "2026-12-29T17:39:11.972Z",
+      "name": "Payout",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.transactiontype",
+    "pk": "06bf06be-1e76-44f6-be49-c0060a170678",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.973Z",
+      "updated_at": "2026-12-29T17:39:11.973Z",
+      "name": "WalletTopup",
+      "simple_name": "Topup",
+      "description": "",
+      "is_viewable": true,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.transactiontype",
+    "pk": "521de566-0302-4eed-a680-8556a118cf81",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.975Z",
+      "updated_at": "2026-12-29T17:39:11.975Z",
+      "name": "WalletTransfer",
+      "simple_name": "Transfer",
+      "description": "",
+      "is_viewable": true,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.transactiontype",
+    "pk": "5cd08c44-8379-4797-bae8-173f42cb9ebd",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.975Z",
+      "updated_at": "2026-12-29T17:39:11.975Z",
+      "name": "BatchDisbursement",
+      "simple_name": "Disbursement",
+      "description": "",
+      "is_viewable": true,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.transactiontype",
+    "pk": "c812161e-2447-442f-b895-2cc7f7ca20a4",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.974Z",
+      "updated_at": "2026-12-29T17:39:11.974Z",
+      "name": "WalletWithdrawal",
+      "simple_name": "Withdrawal",
+      "description": "",
+      "is_viewable": true,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.transactiontype",
+    "pk": "f9ed476e-1fdd-46db-8411-abf807f3d79e",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.976Z",
+      "updated_at": "2026-12-29T17:39:11.976Z",
+      "name": "Adjustment",
+      "simple_name": "Adjustment",
+      "description": "",
+      "is_viewable": true,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.balanceentrytype",
+    "pk": "0f050dfc-eed6-4b7c-92a4-c62f0696d2d2",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.979Z",
+      "updated_at": "2026-12-29T17:39:11.979Z",
+      "name": "InitiatePayout",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.balanceentrytype",
+    "pk": "335f7157-231e-44da-9a60-66799ab83a8f",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.978Z",
+      "updated_at": "2026-12-29T17:39:11.978Z",
+      "name": "CompletePayIn",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.balanceentrytype",
+    "pk": "446017cb-fd70-4b8e-8411-adf2603bea20",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.981Z",
+      "updated_at": "2026-12-29T17:39:11.981Z",
+      "name": "WalletAdjustmentCredit",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.balanceentrytype",
+    "pk": "99e78329-9e40-423c-a257-478f61ba3799",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.978Z",
+      "updated_at": "2026-12-29T17:39:11.978Z",
+      "name": "ApprovePayIn",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.balanceentrytype",
+    "pk": "a3d2fcf5-1060-40ba-86e6-fba246bacf3f",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.977Z",
+      "updated_at": "2026-12-29T17:39:11.977Z",
+      "name": "InitiatePayIn",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.balanceentrytype",
+    "pk": "aa208311-bef7-4546-8e3d-875cf80a78bb",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.982Z",
+      "updated_at": "2026-12-29T17:39:11.982Z",
+      "name": "WalletAdjustmentDebit",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.balanceentrytype",
+    "pk": "d5d95be8-406c-46cc-9bda-dfe35e1ad9cd",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.980Z",
+      "updated_at": "2026-12-29T17:39:11.980Z",
+      "name": "ApprovePayout",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.balanceentrytype",
+    "pk": "eb150403-8adb-415f-a57a-4ef9d0aa5c0b",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.981Z",
+      "updated_at": "2026-12-29T17:39:11.981Z",
+      "name": "FailPayout",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.balanceentrytype",
+    "pk": "ed6bc89b-b6fd-48b6-90cc-6b3e47d7c584",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.980Z",
+      "updated_at": "2026-12-29T17:39:11.980Z",
+      "name": "CompleteUnreservedPayout",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.executionprofile",
+    "pk": "0aed97d0-7a90-4602-bfca-2dfdc1890889",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.003Z",
+      "updated_at": "2026-12-29T17:39:12.003Z",
+      "name": "FailPayout",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.executionprofile",
+    "pk": "1c2086fb-118c-435d-a7f5-e2e6af7a64d2",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.987Z",
+      "updated_at": "2026-12-29T17:39:11.987Z",
+      "name": "ApprovePayIn",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.executionprofile",
+    "pk": "2bd9df92-aec9-4167-bf0d-9df66668b319",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.996Z",
+      "updated_at": "2026-12-29T17:39:11.996Z",
+      "name": "ApprovePayout",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.executionprofile",
+    "pk": "413ff455-183f-4a29-bf24-2c3bfada2364",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.006Z",
+      "updated_at": "2026-12-29T17:39:12.006Z",
+      "name": "WalletAdjustmentCredit",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.executionprofile",
+    "pk": "47ee8f6d-4d03-48da-b49a-15a09a6d3d8c",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.990Z",
+      "updated_at": "2026-12-29T17:39:11.990Z",
+      "name": "CompletePayIn",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.executionprofile",
+    "pk": "5e17ab14-615c-41da-ac0d-4d3822183932",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.993Z",
+      "updated_at": "2026-12-29T17:39:11.993Z",
+      "name": "InitiatePayout",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.executionprofile",
+    "pk": "5fa5cb80-08cb-40b6-84f1-eb39b7327213",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.983Z",
+      "updated_at": "2026-12-29T17:39:11.983Z",
+      "name": "InitiatePayIn",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.executionprofile",
+    "pk": "b429259d-4572-4914-b8c4-fc3fcda6c882",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.009Z",
+      "updated_at": "2026-12-29T17:39:12.009Z",
+      "name": "WalletAdjustmentDebit",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.executionprofile",
+    "pk": "d1f07b27-bbeb-4906-b478-6dfb1253ee98",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.999Z",
+      "updated_at": "2026-12-29T17:39:11.999Z",
+      "name": "CompleteUnreservedPayout",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "112a3b5b-a4c2-422a-8a2c-c0ba44ee3c7a",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.987Z",
+      "updated_at": "2026-12-29T17:39:11.987Z",
+      "execution_profile": "1c2086fb-118c-435d-a7f5-e2e6af7a64d2",
+      "name": "ApprovePayIn",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "17346700-6e24-4d39-bcd4-b54c9b686770",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.994Z",
+      "updated_at": "2026-12-29T17:39:11.994Z",
+      "execution_profile": "5e17ab14-615c-41da-ac0d-4d3822183932",
+      "name": "InitiatePayout",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "29030821-0353-4a3d-a4c8-337495d21092",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.997Z",
+      "updated_at": "2026-12-29T17:39:11.997Z",
+      "execution_profile": "2bd9df92-aec9-4167-bf0d-9df66668b319",
+      "name": "ApprovePayout",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "378a3ed7-8e24-4d61-aa4c-3d3654a4da54",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.007Z",
+      "updated_at": "2026-12-29T17:39:12.007Z",
+      "execution_profile": "413ff455-183f-4a29-bf24-2c3bfada2364",
+      "name": "WalletAdjustmentCredit",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "48f87bf5-82c9-4e24-94de-aaa86ee0c2e0",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.000Z",
+      "updated_at": "2026-12-29T17:39:12.000Z",
+      "execution_profile": "d1f07b27-bbeb-4906-b478-6dfb1253ee98",
+      "name": "CompleteUnreservedPayout",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "6d372dbd-6a55-4de5-b587-66ef5fd074d5",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.010Z",
+      "updated_at": "2026-12-29T17:39:12.010Z",
+      "execution_profile": "b429259d-4572-4914-b8c4-fc3fcda6c882",
+      "name": "WalletAdjustmentDebit",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "897790dd-8742-4a9b-8f24-9fb231f94c07",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.991Z",
+      "updated_at": "2026-12-29T17:39:11.991Z",
+      "execution_profile": "47ee8f6d-4d03-48da-b49a-15a09a6d3d8c",
+      "name": "CompletePayIn",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "af64b448-407f-4999-8aab-52587ad7020a",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.984Z",
+      "updated_at": "2026-12-29T17:39:11.984Z",
+      "execution_profile": "5fa5cb80-08cb-40b6-84f1-eb39b7327213",
+      "name": "InitiatePayIn",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofile",
+    "pk": "d6db8c26-38a7-4349-b8e7-f368e5d06e0b",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.003Z",
+      "updated_at": "2026-12-29T17:39:12.003Z",
+      "execution_profile": "0aed97d0-7a90-4602-bfca-2dfdc1890889",
+      "name": "FailPayout",
+      "description": "",
+      "order": 1,
+      "sleep_seconds": 0,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "0a854dea-e994-49ba-a0c8-d5b286fb01ab",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.992Z",
+      "updated_at": "2026-12-29T17:39:11.992Z",
+      "rule_profile": "897790dd-8742-4a9b-8f24-9fb231f94c07",
+      "name": "credit_account_available",
+      "description": "",
+      "order": 2,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "225e620f-a736-4e7c-9bde-41a2a6f93535",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.009Z",
+      "updated_at": "2026-12-29T17:39:12.009Z",
+      "rule_profile": "378a3ed7-8e24-4d61-aa4c-3d3654a4da54",
+      "name": "credit_account_available",
+      "description": "",
+      "order": 2,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "29d38b4e-5e69-4146-8aaf-d2194ed2f988",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.005Z",
+      "updated_at": "2026-12-29T17:39:12.005Z",
+      "rule_profile": "d6db8c26-38a7-4349-b8e7-f368e5d06e0b",
+      "name": "credit_account_available",
+      "description": "",
+      "order": 2,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "3a920eed-e45f-4c9e-a9a4-026262916556",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.004Z",
+      "updated_at": "2026-12-29T17:39:12.004Z",
+      "rule_profile": "d6db8c26-38a7-4349-b8e7-f368e5d06e0b",
+      "name": "debit_account_reserved",
+      "description": "",
+      "order": 1,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "5ef9055b-156a-451d-9cc3-dd2d515b8a62",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.991Z",
+      "updated_at": "2026-12-29T17:39:11.991Z",
+      "rule_profile": "897790dd-8742-4a9b-8f24-9fb231f94c07",
+      "name": "credit_account_current",
+      "description": "",
+      "order": 1,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "629820f0-051e-4129-9d8a-0b81311dbef0",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.986Z",
+      "updated_at": "2026-12-29T17:39:11.986Z",
+      "rule_profile": "af64b448-407f-4999-8aab-52587ad7020a",
+      "name": "credit_account_current",
+      "description": "",
+      "order": 2,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "645e1114-b5c7-4c8a-ab58-f2a9a589e1c2",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.011Z",
+      "updated_at": "2026-12-29T17:39:12.011Z",
+      "rule_profile": "6d372dbd-6a55-4de5-b587-66ef5fd074d5",
+      "name": "debit_account_available",
+      "description": "",
+      "order": 1,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "6ec28f07-35e2-483a-8cf6-abf47b11d4e1",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.998Z",
+      "updated_at": "2026-12-29T17:39:11.998Z",
+      "rule_profile": "29030821-0353-4a3d-a4c8-337495d21092",
+      "name": "debit_account_current",
+      "description": "",
+      "order": 1,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "6fe306c5-c1f6-4dc1-b773-b62d4045571f",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.989Z",
+      "updated_at": "2026-12-29T17:39:11.989Z",
+      "rule_profile": "112a3b5b-a4c2-422a-8a2c-c0ba44ee3c7a",
+      "name": "credit_account_available",
+      "description": "",
+      "order": 2,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "82b3afe4-2b3e-4468-9f43-d8249a8e299a",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.001Z",
+      "updated_at": "2026-12-29T17:39:12.001Z",
+      "rule_profile": "48f87bf5-82c9-4e24-94de-aaa86ee0c2e0",
+      "name": "debit_account_available",
+      "description": "",
+      "order": 1,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "9a368f52-65b6-44d4-8158-ba0258477e11",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.012Z",
+      "updated_at": "2026-12-29T17:39:12.012Z",
+      "rule_profile": "6d372dbd-6a55-4de5-b587-66ef5fd074d5",
+      "name": "debit_account_current",
+      "description": "",
+      "order": 2,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "a66b6b7d-f045-473a-9f8d-828a6912cd9f",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.995Z",
+      "updated_at": "2026-12-29T17:39:11.995Z",
+      "rule_profile": "17346700-6e24-4d39-bcd4-b54c9b686770",
+      "name": "debit_account_available",
+      "description": "",
+      "order": 1,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "b118a68a-8dfb-42b3-92a0-ab39683ba599",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.008Z",
+      "updated_at": "2026-12-29T17:39:12.008Z",
+      "rule_profile": "378a3ed7-8e24-4d61-aa4c-3d3654a4da54",
+      "name": "credit_account_current",
+      "description": "",
+      "order": 1,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "e3d45c71-beca-4575-a25e-786aabf2e5d7",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.996Z",
+      "updated_at": "2026-12-29T17:39:11.996Z",
+      "rule_profile": "17346700-6e24-4d39-bcd4-b54c9b686770",
+      "name": "credit_account_reserved",
+      "description": "",
+      "order": 2,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "eaff0b3c-c994-455c-ab98-b0a202e11365",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.002Z",
+      "updated_at": "2026-12-29T17:39:12.002Z",
+      "rule_profile": "48f87bf5-82c9-4e24-94de-aaa86ee0c2e0",
+      "name": "debit_account_current",
+      "description": "",
+      "order": 2,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "ec3fa98f-cac3-4eb4-8511-da00ca3d138f",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.999Z",
+      "updated_at": "2026-12-29T17:39:11.999Z",
+      "rule_profile": "29030821-0353-4a3d-a4c8-337495d21092",
+      "name": "debit_account_reserved",
+      "description": "",
+      "order": 2,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "f5d0e604-ddf5-4852-96a2-0ae9bb4696eb",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.985Z",
+      "updated_at": "2026-12-29T17:39:11.985Z",
+      "rule_profile": "af64b448-407f-4999-8aab-52587ad7020a",
+      "name": "credit_account_uncleared",
+      "description": "",
+      "order": 1,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.ruleprofilecommand",
+    "pk": "fc62c325-b2c7-4db9-b8bd-019d4992b84f",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.988Z",
+      "updated_at": "2026-12-29T17:39:11.988Z",
+      "rule_profile": "112a3b5b-a4c2-422a-8a2c-c0ba44ee3c7a",
+      "name": "debit_account_uncleared",
+      "description": "",
+      "order": 1,
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.entrytype",
+    "pk": "079a8a00-1f3d-4b32-8fce-df78bd7e70db",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.969Z",
+      "updated_at": "2026-12-29T17:39:11.969Z",
+      "name": "Cr",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.entrytype",
+    "pk": "607f75b4-bb92-43ea-bf8d-a1557aa2a539",
+    "fields": {
+      "created_at": "2026-12-29T17:39:11.968Z",
+      "updated_at": "2026-12-29T17:39:11.968Z",
+      "name": "Dr",
+      "description": "",
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.account",
+    "pk": "665f21c4-3116-4b1b-a6c7-d34150566e05",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.638Z",
+      "updated_at": "2026-12-29T17:39:12.638Z",
+      "owner_type": "USER",
+      "account_kind": "PRIMARY",
+      "account_number": "1044249924",
+      "user": [
+        "254700000000"
+      ],
+      "organization": null,
+      "name": "QuickBills Admin",
+      "currency": "KES",
+      "status": "ACTIVE",
+      "current_balance_minor": "0.00",
+      "reserved_balance_minor": "0.00",
+      "available_balance_minor": "0.00",
+      "uncleared_balance_minor": "0.00",
+      "charge_balance_minor": "0.00",
+      "metadata": {},
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.account",
+    "pk": "8592d2fb-a8b5-4ca3-83c0-7c4277ac3656",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.673Z",
+      "updated_at": "2026-12-29T17:39:12.673Z",
+      "owner_type": "USER",
+      "account_kind": "VAULT",
+      "account_number": "1046214960",
+      "user": [
+        "254700000000"
+      ],
+      "organization": null,
+      "name": "QuickBills Admin",
+      "currency": "KES",
+      "status": "ACTIVE",
+      "current_balance_minor": "0.00",
+      "reserved_balance_minor": "0.00",
+      "available_balance_minor": "0.00",
+      "uncleared_balance_minor": "0.00",
+      "charge_balance_minor": "0.00",
+      "metadata": {},
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "ledger.account",
+    "pk": "e7be4465-0bc4-44b3-9f49-4cb0d2949a12",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.717Z",
+      "updated_at": "2026-12-29T17:39:12.717Z",
+      "owner_type": "ORGANIZATION",
+      "account_kind": "PRIMARY",
+      "account_number": "1004270166",
+      "user": null,
+      "organization": "4c12189d-d843-40b3-8f81-0aa6789b4323",
+      "name": "Tanzira",
+      "currency": "KES",
+      "status": "ACTIVE",
+      "current_balance_minor": "0.00",
+      "reserved_balance_minor": "0.00",
+      "available_balance_minor": "0.00",
+      "uncleared_balance_minor": "0.00",
+      "charge_balance_minor": "0.00",
+      "metadata": {},
+      "state": "dd115d88-ae92-4eac-8685-69912f284180"
+    }
+  },
+  {
+    "model": "base.organizationmembership",
+    "pk": "82372027-ed7d-4049-a818-a51e5b5b6140",
+    "fields": {
+      "created_at": "2026-12-29T17:39:12.683Z",
+      "updated_at": "2026-12-29T17:39:12.683Z",
+      "user": [
+        "254700000000"
+      ],
+      "organization": "4c12189d-d843-40b3-8f81-0aa6789b4323",
+      "role": "ADMIN",
+      "is_active": true
+    }
+  }
+]

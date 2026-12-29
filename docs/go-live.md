@@ -75,23 +75,66 @@ above is listed as an override, so a typo in a deploy variable is visible before
 
 ```sh
 python manage.py migrate
-python manage.py collectstatic --noinput      # the Dockerfile already does this at build time
-python manage.py go_live --check              # config report; non-zero exit if a required variable is missing
-python manage.py go_live                      # reference data + optional first super admin (idempotent)
-python manage.py createsuperuser              # optional, if SUPERADMIN_* were not used
+python manage.py loaddata fixtures/basic_data.json   # new database only: mandatory data (see below)
+python manage.py collectstatic --noinput             # the Dockerfile already does this at build time
+python manage.py go_live --check                     # config report; non-zero exit if a required variable is missing
+DEFAULT_SUPERUSER_PASSWORD=… python manage.py go_live  # tops up reference data, replaces the default admin's fixture password
 ```
 
-`go_live` loads only reference data — ledger defaults, predefined expense categories, any missing notification
-templates, and the bank list (`load_banks`, when `base/data/kenya_banks.json` exists) — never demo users,
-organisations or transactions. With `SUPERADMIN_PHONE` + `SUPERADMIN_PASSWORD` (optional `SUPERADMIN_EMAIL`,
-`SUPERADMIN_NAME`) it creates the first SUPERADMIN account once; an existing user is never changed and the
-password is never printed. On stage, `go_live --with-demo` also runs `seed_demo_data`; it is refused in production.
+## Fixtures: basic_data.json and demo_data.json
 
-With docker compose: `docker compose exec qb python manage.py go_live` (pass `-e SUPERADMIN_PHONE=… -e SUPERADMIN_PASSWORD=…`
-for the first run, then drop them).
+Two files in `fixtures/`, always loaded into a freshly migrated database in this order:
 
-Demo commands (`seed_demo_data`, `load_demo_fixtures`, `export_demo_fixtures`) refuse to run unless
-`DEMO_DATA_ENABLED` is on, and never in production.
+| File | Contents | Where |
+|---|---|---|
+| `basic_data.json` | Mandatory data only: ledger reference data (states, entry/transaction/balance-entry types, payment methods, execution and rule profiles), the 15 expense categories, notification templates, the bank directory (39 banks), 10 bill presets, the default super admin and the default organisation with their empty wallets | every environment |
+| `demo_data.json` | The demo dataset (12 demo users incl. the demo super admin 254710956633, 2 organisations, payees, schedules, batches with real ledger postings, departments, policies, notifications, reports). Only records that are new or changed relative to `basic_data.json` | development/stage only |
+
+```sh
+python manage.py loaddata fixtures/basic_data.json
+python manage.py loaddata fixtures/demo_data.json   # or: python manage.py load_demo_fixtures (loads basic first if needed)
+```
+
+Neither file contains content types, permissions, sessions, access tokens, OTPs, idempotency records,
+circuit-breaker state, outbox events, payment-gateway requests or the activity log; integration API keys exist only
+in the demo file and only as sha256 hashes. Expense categories and notification templates (which migrations already
+create with random ids) carry no pk and are matched by slug/code; foreign keys use natural keys
+(`--natural-foreign`), so the files load into any freshly migrated database.
+
+**Default super admin.** `basic_data.json` creates `254700000000` "QuickBills Admin" (admin@tanzira.co.ke), a
+SUPERADMIN with `is_staff`/`is_superuser`, admin of the default organisation "Tanzira". Its password was set when
+the fixture was built (from `DEFAULT_SUPERUSER_PASSWORD`, else the local, never-committed
+`../.dev/quickbills-superuser-password`); only the hash is in the file. **Production and stage must replace it:**
+run `go_live` with `DEFAULT_SUPERUSER_PASSWORD` set. While the fixture password is still in place, `go_live` warns
+and `go_live --check` fails outside development. Login needs the OTP as well (fixed at `00000` on development/stage).
+
+**Rebuilding.** Both files are generated, never hand-edited:
+
+```sh
+python manage.py build_fixtures                # both files; scratch SQLite databases, the configured DB is untouched
+python manage.py build_fixtures --basic-only
+```
+
+It migrates a scratch database, runs `go_live` + the default super admin/organisation, and dumps it with
+`dumpdata --exclude=admin --exclude=contenttypes --exclude=auth.permission --exclude=sessions [runtime/secret
+excludes] --natural-foreign --indent=2`; then loads that into a second scratch database, runs `seed_demo_data` and
+`seed_corporate_demo`, dumps it the same way and keeps only the records not identical in `basic_data.json`; finally
+it loads both files into a third database and checks they reproduce the demo database exactly. Rules and exclude
+lists: `base/fixtures.py`. `export_demo_fixtures` is an alias. Demo dates are relative to the build day, so rebuild
+when the demo starts to look stale.
+
+`go_live` loads only reference data — ledger defaults, predefined expense categories, bill presets, any missing
+notification templates, and the bank list (`load_banks`, when `base/data/kenya_banks.json` exists) — never demo
+users, organisations or transactions. With `SUPERADMIN_PHONE` + `SUPERADMIN_PASSWORD` (optional `SUPERADMIN_EMAIL`,
+`SUPERADMIN_NAME`) it also creates an extra SUPERADMIN account once; an existing user is never changed and
+passwords are never printed. On stage, `go_live --with-demo` loads `basic_data.json` + `demo_data.json` into a
+database without users (skipped otherwise); it is refused in production.
+
+With docker compose: `docker compose exec qb python manage.py go_live` (pass `-e DEFAULT_SUPERUSER_PASSWORD=…`
+for the first run, then drop it).
+
+Demo commands (`load_demo_fixtures`, `build_fixtures`/`export_demo_fixtures`, `seed_demo_data`,
+`seed_corporate_demo`) refuse to run unless `DEMO_DATA_ENABLED` is on, and never in production.
 
 ## Stage is private
 

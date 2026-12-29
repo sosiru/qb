@@ -163,6 +163,11 @@ class PayeePreset(TimestampedModel):
     active = models.BooleanField(default=True)
 
 
+class ExpenseCategoryManager(models.Manager):
+    def get_by_natural_key(self, slug):
+        return self.get(slug=slug)
+
+
 class ExpenseCategory(TimestampedModel):
     id = models.UUIDField(primary_key=True, default=generate_uuid, editable=False)
     name = models.CharField(max_length=64, unique=True)
@@ -174,11 +179,17 @@ class ExpenseCategory(TimestampedModel):
     active = models.BooleanField(default=True)
     is_system_defined = models.BooleanField(default=True)
 
+    # Migrations seed these rows with random ids, so fixtures refer to them by slug (see base/fixtures.py).
+    objects = ExpenseCategoryManager()
+
     class Meta:
         ordering = ["display_order", "name", "created_at"]
 
     def __str__(self):
         return self.name
+
+    def natural_key(self):
+        return (self.slug,)
 
     def save(self, *args, **kwargs):
         if not self.slug:
