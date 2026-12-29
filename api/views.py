@@ -15,6 +15,7 @@ from django.http import Http404, HttpResponse, JsonResponse
 from django.utils import timezone
 
 from audit.models import AuditLog
+from base.banks import bank_available
 from base.models import (
     ExpenseCategory,
     IdempotencyRecord,
@@ -82,7 +83,8 @@ from eusers.utils import normalize_phone_number
 from notifications.models import NotificationEvent
 from notifications.services import queue_product_update_notifications, serialize_in_app_notification
 
-from .auth import api_view, get_request_data, json_error, require_auth
+from .auth import api_view, get_request_data, is_platform_admin, json_error, require_auth
+from corporate.services import assign_payee_department, payee_department_fields, resolve_payee_department
 from .services import issue_integration_api_key, list_integration_api_keys, revoke_integration_api_key
 
 logger = logging.getLogger(__name__)
@@ -225,6 +227,7 @@ def _serialize_user(user):
         "payouts_require_owner_approval": user.payouts_require_owner_approval,
         "mpesa_withdrawal_phone": user.mpesa_withdrawal_phone,
         "is_phone_verified": user.is_phone_verified,
+        "is_platform_admin": is_platform_admin(user),
     }
 
 
@@ -273,6 +276,7 @@ def _serialize_payee(payee):
         "status": "ACTIVE" if payee.active else "INACTIVE",
         "destination_label": destination_label,
         "organization_id": str(payee.organization_id) if payee.organization_id else None,
+        **payee_department_fields(payee),
     }
 
 
@@ -309,7 +313,13 @@ def _serialize_bank(bank):
         "id": str(bank.id),
         "name": bank.name,
         "code": bank.code,
+        "short_name": bank.short_name,
         "active": bank.active,
+        "paybill_number": bank.paybill_number,
+        "available": bank_available(bank),
+        "account_format": bank.account_format,
+        "account_min_length": bank.account_min_length,
+        "account_max_length": bank.account_max_length,
     }
 
 
@@ -653,7 +663,7 @@ def password_reset_confirm_view(request):
 def me_view(request):
     try:
         if request.method == "GET":
-            return JsonResponse({"user": _serialize_user(request.api_user)})
+            return JsonResponse({"user": _serialize_user(request.api_user), "view_as": getattr(request, "view_as", None)})
         if request.method == "PATCH":
             data = get_request_data(request)
             payload = data
@@ -689,7 +699,8 @@ def dashboard_view(request):
 def account_contexts_view(request):
     user = request.api_user
     contexts = []
-    if user.account_type in {User.AccountType.INDIVIDUAL, User.AccountType.SUPERADMIN}:
+    if user.account_type in {User.AccountType.INDIVIDUAL, User.AccountType.SUPERADMIN, User.AccountType.CORPORATE}:
+        # Corporate users keep a personal wallet/payees workspace next to their organisations.
         contexts.append(
             {
                 "id": f"user:{user.id}",
@@ -964,7 +975,15 @@ def payees_view(request):
         if request.method == "POST":
             data = get_request_data(request)
             payload = data
-            payee = create_payee(request.api_user, payload)
+            with transaction.atomic():
+                department = (
+                    resolve_payee_department(request.api_user, payload.get("organization_id"), payload.get("department_id"))
+                    if "department_id" in payload
+                    else None
+                )
+                payee = create_payee(request.api_user, payload)
+                if "department_id" in payload:
+                    assign_payee_department(payee, department)
             return JsonResponse({"payee": _serialize_payee(payee)}, status=201)
         return json_error("Method not allowed.", status=405)
     except DomainError as exc:
@@ -981,7 +1000,11 @@ def payee_detail_view(request, payee_id):
         if request.method == "PATCH":
             data = get_request_data(request)
             payload = data
-            payee = update_payee(request.api_user, payee_id, payload)
+            with transaction.atomic():
+                payee = update_payee(request.api_user, payee_id, payload)
+                if "department_id" in payload:
+                    department = resolve_payee_department(request.api_user, payee.organization_id, payload.get("department_id"))
+                    assign_payee_department(payee, department)
             return JsonResponse({"payee": _serialize_payee(payee)})
         if request.method == "DELETE":
             delete_payee(request.api_user, payee_id)
@@ -1159,8 +1182,13 @@ def payment_webhook_view(request):
     if request.method != "POST":
         return json_error("Method not allowed.", status=405)
     webhook_secret = getattr(settings, "PESAWAY_WEBHOOK_SECRET", "")
+    if not webhook_secret and getattr(settings, "ENV", "development") != "development":
+        # Outside local development an unsigned webhook could credit wallets: refuse until the secret is set.
+        logger.error("payment.webhook.rejected reason=PESAWAY_WEBHOOK_SECRET not configured")
+        return json_error("Payment webhooks are not configured.", status=503)
     if webhook_secret:
-        supplied_signature = request.headers.get("X-Webhook-Signature", "").strip()
+        # Hex HMAC-SHA256 of the raw body, keyed with this system's webhook secret in the gateway.
+        supplied_signature = request.headers.get("X-Webhook-Signature", "").strip().lower()
         expected_signature = hmac.new(
             webhook_secret.encode("utf-8"),
             request.body,
@@ -1181,6 +1209,28 @@ def payment_webhook_view(request):
             "transaction_id": str(payment_request.transaction_id),
         }
     )
+
+
+@api_view
+def notification_webhook_view(request):
+    """Delivery status from the Notification Bus. Its webhooks are unsigned, so the URL carries a secret
+    `?token=` (NOTIFY_WEBHOOK_TOKEN) and the body is only ever recorded as status information."""
+    if request.method != "POST":
+        return json_error("Method not allowed.", status=405)
+    expected = getattr(settings, "NOTIFY_WEBHOOK_TOKEN", "")
+    if not expected:
+        return json_error("Notification webhooks are not configured.", status=503)
+    if not hmac.compare_digest(str(request.GET.get("token", "")), expected):
+        return json_error("Invalid webhook token.", status=401)
+    try:
+        payload = get_request_data(request)
+    except Exception:
+        return json_error("Invalid JSON body.", status=400)
+    from notifications.services import record_notification_delivery_status
+
+    event = record_notification_delivery_status(payload)
+    # Always acknowledge known-format callbacks so the bus stops retrying; unknown ids are just logged.
+    return JsonResponse({"recorded": bool(event), "event_id": str(event.id) if event else None})
 
 
 @api_view

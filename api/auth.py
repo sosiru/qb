@@ -1,6 +1,8 @@
+import copy
 import hashlib
 import json
 import logging
+import uuid
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 from functools import wraps
@@ -173,6 +175,83 @@ def api_view(view_func):
     return wrapped
 
 
+def is_platform_admin(user):
+    """Platform super admin: account_type SUPERADMIN or a Django superuser."""
+    return bool(user and user.is_active and (getattr(user, "account_type", "") == "SUPERADMIN" or user.is_superuser))
+
+
+VIEW_AS_HEADER = "X-View-As"
+VIEW_AS_SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
+
+
+def view_as_exempt(view_func):
+    """The view handles X-View-As itself (only /admin/view-as/exit/)."""
+    view_func.view_as_exempt = True
+    return view_func
+
+
+def view_as_forbidden(view_func):
+    """The view refuses any request that carries X-View-As (the admin endpoints)."""
+    view_func.view_as_forbidden = True
+    return view_func
+
+
+def _apply_view_as(request, user, view_func):
+    """Resolve `X-View-As: org:<uuid>` / `user:<uuid>` for platform admins. Returns an error response or None.
+
+    While viewing, every non-GET request is refused, so an admin can look but never act as someone else.
+    """
+    raw = (request.headers.get(VIEW_AS_HEADER) or "").strip()
+    request.view_as = None
+    request.view_as_actor = None
+    if not raw or getattr(view_func, "view_as_exempt", False):
+        return None
+    if not is_platform_admin(user):
+        logger.warning("auth.view_as.denied path=%s user_id=%s", request.path, user.id)
+        return json_error("Only platform admins can view as another account.", status=403, extra={"code": "VIEW_AS_FORBIDDEN"})
+    if getattr(view_func, "view_as_forbidden", False):
+        return json_error("Exit view-as mode to use the admin console.", status=403, extra={"code": "VIEW_AS_NOT_ALLOWED_HERE"})
+    if request.method.upper() not in VIEW_AS_SAFE_METHODS:
+        return json_error("Read-only while viewing as another account.", status=403, extra={"code": "VIEW_AS_READ_ONLY"})
+
+    kind, _, target_id = raw.partition(":")
+    kind = kind.strip().lower()
+    try:
+        target_uuid = uuid.UUID(target_id.strip())
+    except ValueError:
+        return json_error("X-View-As must be org:<uuid> or user:<uuid>.", status=400, extra={"code": "VIEW_AS_INVALID"})
+
+    if kind == "user":
+        from eusers.models import User
+
+        target = User.objects.filter(id=target_uuid, is_active=True).first()
+        if not target:
+            return json_error("The account you are viewing no longer exists.", status=404, extra={"code": "VIEW_AS_INVALID"})
+        if target.id != user.id and is_platform_admin(target):
+            return json_error("You cannot view as another platform admin.", status=403, extra={"code": "VIEW_AS_FORBIDDEN"})
+        request.api_user = target
+        request.view_as = {"kind": "USER", "id": str(target.id)}
+    elif kind == "org":
+        from base.models import Organization
+
+        if not Organization.objects.filter(id=target_uuid).exists():
+            return json_error("The organisation you are viewing no longer exists.", status=404, extra={"code": "VIEW_AS_INVALID"})
+        requested_org = request.GET.get("organization_id")
+        if requested_org and requested_org.strip() != str(target_uuid):
+            return json_error("organization_id does not match the organisation you are viewing.", status=403, extra={"code": "VIEW_AS_SCOPE"})
+        if user.account_type not in {"SUPERADMIN", "SERVICE_PROVIDER"}:
+            # A superuser without the SUPERADMIN account type gets support (read) access for this request only.
+            viewer = copy.copy(user)
+            viewer.account_type = "SUPERADMIN"
+            request.api_user = viewer
+        request.view_as = {"kind": "ORGANIZATION", "id": str(target_uuid)}
+    else:
+        return json_error("X-View-As must be org:<uuid> or user:<uuid>.", status=400, extra={"code": "VIEW_AS_INVALID"})
+    request.view_as_actor = user
+    logger.info("auth.view_as path=%s admin_id=%s target=%s", request.path, user.id, raw)
+    return None
+
+
 def require_auth(view_func):
     @wraps(view_func)
     def wrapped(request, *args, **kwargs):
@@ -183,6 +262,9 @@ def require_auth(view_func):
         request.api_user = user
         if not hasattr(request, "integration_api_key"):
             request.integration_api_key = None
+        view_as_error = _apply_view_as(request, user, view_func)
+        if view_as_error is not None:
+            return view_as_error
         return view_func(request, *args, **kwargs)
 
     return wrapped

@@ -231,11 +231,22 @@ class LedgerServiceTests(TestCase):
         payment_request.transaction.refresh_from_db()
         self.assertEqual(payment_request.transaction.request_id, "IN-STK-001")
 
+        # CAPTURED is not "collected" on the gateway: only SETTLED credits the wallet.
         PaymentService().handle_webhook(
             {
                 "event": "inbound_payment.captured",
                 "inbound_payment_id": "IN-STK-001",
                 "status": "CAPTURED",
+                "external_reference": payment_request.originator_ref,
+            }
+        )
+        payment_request.refresh_from_db()
+        self.assertEqual(payment_request.status, PaymentRequest.Status.PROCESSING)
+        PaymentService().handle_webhook(
+            {
+                "event": "inbound_payment.settled",
+                "inbound_payment_id": "IN-STK-001",
+                "status": "SETTLED",
                 "external_reference": payment_request.originator_ref,
                 "provider_transaction_id": "MPESA-RECEIPT-001",
             }
@@ -493,10 +504,7 @@ class LedgerServiceTests(TestCase):
     def test_pesaway_requests_use_api_key_header_without_bearer_auth(self):
         class FakeResponse:
             status_code = 200
-            text = '{"success":true,"data":{"status":"QUEUED"}}'
-
-            def raise_for_status(self):
-                return None
+            headers = {}
 
             def json(self):
                 return {"success": True, "data": {"status": "QUEUED"}}
@@ -506,10 +514,7 @@ class LedgerServiceTests(TestCase):
             base_url="https://payments.lipasync.com/api/v1/core",
             api_key="pesaway-api-key",
         )
-        with (
-            patch("ledger.services.requests.get", return_value=FakeResponse()) as get,
-            patch("ledger.services.requests.post", return_value=FakeResponse()) as post,
-        ):
+        with patch("ledger.services.requests.request", return_value=FakeResponse()) as request:
             interface._get("/outbound-transfers/00000000-0000-0000-0000-000000000000/status/")
             interface._post(
                 "/inbound-payments/qb/collection/initiate/",
@@ -521,9 +526,10 @@ class LedgerServiceTests(TestCase):
                 },
             )
 
-        for call in (get.call_args, post.call_args):
+        self.assertEqual([call.args[0] for call in request.call_args_list], ["GET", "POST"])
+        for call in request.call_args_list:
             headers = call.kwargs["headers"]
-            self.assertEqual(headers["X-API-KEY"], "pesaway-api-key")
+            self.assertEqual(headers["X-Api-Key"], "pesaway-api-key")
             self.assertNotIn("Authorization", headers)
 
     @override_settings(
@@ -1046,7 +1052,7 @@ class LedgerServiceTests(TestCase):
 
         self.assertEqual(processed, 1)
         get.assert_called_once_with(
-            f"/inbound-transfers/{payment_request.request_id}/status/"
+            f"/inbound-payments/{payment_request.request_id}/status/"
         )
         payment_request.refresh_from_db()
         tx.refresh_from_db()

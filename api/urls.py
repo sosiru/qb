@@ -30,6 +30,7 @@ from .views import (
     organization_members_view,
     pay_all_view,
     payment_webhook_view,
+    notification_webhook_view,
     quick_pay_view,
     payee_detail_view,
     payee_presets_view,
@@ -87,6 +88,7 @@ urlpatterns = [
     path("wallets/withdrawals/", wallet_withdrawal_view, name="wallet-withdrawals"),
     path("payments/pay-all/", pay_all_view, name="pay-all"),
     path("payments/webhook/", payment_webhook_view, name="payment-webhook"),
+    path("notifications/webhook/", notification_webhook_view, name="notification-webhook"),
     path("payments/quick-pay/", quick_pay_view, name="quick-pay"),
     path("corporate/batches/upload/", corporate_batch_upload_view, name="corporate-batch-upload"),
     path("corporate/batches/<uuid:batch_id>/submit/", corporate_batch_submit_view, name="corporate-batch-submit"),
@@ -105,3 +107,67 @@ urlpatterns = [
     path("notifications/announcements/", notification_announcement_view, name="notification-announcements"),
     path("notifications/<uuid:notification_id>/read/", notification_read_view, name="notification-read"),
 ]
+
+# --- Admin console, dashboard insights and corporate controls -------------------------------------
+from .views_admin import (  # noqa: E402
+    admin_audit_logs_view,
+    admin_organizations_view,
+    admin_users_view,
+    admin_view_as_exit_view,
+    admin_view_as_view,
+    demo_accounts_view,
+)
+from .views_corporate import (  # noqa: E402
+    approval_policies_view,
+    approval_policy_detail_view,
+    approvals_view as policy_approvals_view,
+    corporate_batch_approve_view as policy_batch_approve_view,
+    department_detail_view,
+    departments_view,
+    organization_audit_logs_view,
+    reconciliation_exception_resolve_view,
+    reconciliation_exceptions_view,
+    report_summary_csv_view,
+    report_summary_view,
+    scheduled_report_detail_view,
+    scheduled_reports_view,
+)
+from .views_insights import dashboard_insights_view, transaction_insights_view, wallet_insights_view  # noqa: E402
+
+# Prepended so the policy-aware approve/approvals views take precedence over the originals above.
+urlpatterns = [
+    path("corporate/batches/<uuid:batch_id>/approve/", policy_batch_approve_view, name="corporate-batch-approve"),
+    path("approvals/", policy_approvals_view, name="approvals"),
+    path("auth/demo-accounts/", demo_accounts_view, name="demo-accounts"),
+    path("dashboard/insights/", dashboard_insights_view, name="dashboard-insights"),
+    path("wallets/insights/", wallet_insights_view, name="wallet-insights"),
+    path("reports/transactions/insights/", transaction_insights_view, name="transaction-insights"),
+    path("admin/organizations/", admin_organizations_view, name="admin-organizations"),
+    path("admin/users/", admin_users_view, name="admin-users"),
+    path("admin/view-as/", admin_view_as_view, name="admin-view-as"),
+    path("admin/view-as/exit/", admin_view_as_exit_view, name="admin-view-as-exit"),
+    path("admin/audit-logs/", admin_audit_logs_view, name="admin-audit-logs"),
+    path("organizations/<uuid:organization_id>/departments/", departments_view, name="organization-departments"),
+    path(
+        "organizations/<uuid:organization_id>/departments/<uuid:department_id>/",
+        department_detail_view,
+        name="organization-department-detail",
+    ),
+    path("organizations/<uuid:organization_id>/approval-policies/", approval_policies_view, name="organization-approval-policies"),
+    path(
+        "organizations/<uuid:organization_id>/approval-policies/<uuid:policy_id>/",
+        approval_policy_detail_view,
+        name="organization-approval-policy-detail",
+    ),
+    path("organizations/<uuid:organization_id>/audit-logs/", organization_audit_logs_view, name="organization-audit-logs"),
+    path("reconciliation/exceptions/", reconciliation_exceptions_view, name="reconciliation-exceptions"),
+    path(
+        "reconciliation/exceptions/<uuid:exception_id>/resolve/",
+        reconciliation_exception_resolve_view,
+        name="reconciliation-exception-resolve",
+    ),
+    path("reports/summary/", report_summary_view, name="report-summary"),
+    path("reports/summary.csv", report_summary_csv_view, name="report-summary-csv"),
+    path("reports/schedules/", scheduled_reports_view, name="report-schedules"),
+    path("reports/schedules/<uuid:report_id>/", scheduled_report_detail_view, name="report-schedule-detail"),
+] + urlpatterns

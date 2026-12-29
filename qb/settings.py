@@ -1,8 +1,12 @@
 import os
+import warnings
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from corsheaders.defaults import default_headers, default_methods
+from django.core.exceptions import ImproperlyConfigured
+
+from qb import environment as deployment
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -45,18 +49,51 @@ def _origin_from_url(url):
     return f"{parsed.scheme}://{parsed.netloc}"
 
 
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-secret-key")
+# --------------------------------------------------------------------------- deployment environment
+# ENV / DOMAIN / service URLs / demo + private-network switches: see qb/environment.py and docs/go-live.md.
+_deployment = deployment.resolve()
+deployment.emit_warnings(_deployment)
+
+ENV = _deployment.name
+DOMAIN = _deployment.domain
+IS_PRODUCTION = _deployment.is_production
+TANZIRA_SITE_URL = _deployment["TANZIRA_SITE_URL"]
+RENTWAVE_URL = _deployment["RENTWAVE_URL"]
+QUICKBILLS_URL = _deployment["QUICKBILLS_URL"]
+RENTWAVE_API_URL = _deployment["RENTWAVE_API_URL"]
+QUICKBILLS_API_URL = _deployment["QUICKBILLS_API_URL"]
+PAYMENT_SERVICE_URL = _deployment["PAYMENT_SERVICE_URL"]
+NOTIFY_SERVICE_URL = _deployment["NOTIFY_SERVICE_URL"]
+STORAGE_URL = _deployment["STORAGE_URL"]
+DEMO_DATA_ENABLED = _deployment.demo_data_enabled
+PRIVATE_NETWORK_ONLY = _deployment.private_network_only
+PRIVATE_NETWORK_CIDRS = list(_deployment.private_network_cidrs)
+PRIVATE_NETWORK_EXEMPT_PATHS = list(deployment.HEALTH_CHECK_PATHS)
+TRUST_PROXY_HEADERS = _deployment.trust_proxy_headers
+
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or ("dev-only-secret-key" if ENV == deployment.DEVELOPMENT else "")
+if not SECRET_KEY:
+    raise ImproperlyConfigured(f"DJANGO_SECRET_KEY must be set when ENV={ENV}.")
 JWT_SESSION_SECRET = os.environ.get("JWT_SESSION_SECRET", SECRET_KEY)
 ACCESS_TOKEN_IDLE_TIMEOUT_SECONDS = int(os.environ.get("ACCESS_TOKEN_IDLE_TIMEOUT_SECONDS", "300"))
 ACCESS_TOKEN_ABSOLUTE_TIMEOUT_SECONDS = int(os.environ.get("ACCESS_TOKEN_ABSOLUTE_TIMEOUT_SECONDS", str(30 * 24 * 60 * 60)))
-DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
-FRONTEND_BASE_URL = os.environ.get("FRONTEND_BASE_URL", "http://localhost:4200")
-CSRF_ALLOWED_HOSTS = _env_list(
-    "CSRF_ALLOWED_HOSTS",
-    [
-        "*",
-    ],
-)
+if ENV == deployment.DEVELOPMENT:
+    DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
+else:
+    # DEBUG is never on in stage/production, whatever DJANGO_DEBUG says.
+    if _env_bool("DJANGO_DEBUG", False):
+        warnings.warn(f"DJANGO_DEBUG is ignored when ENV={ENV}: DEBUG is always off there.", RuntimeWarning)
+    DEBUG = False
+# The QuickBills app (links in emails/SMS). Legacy FRONTEND_BASE_URL wins when set.
+FRONTEND_BASE_URL = deployment.first_env(os.environ, "FRONTEND_BASE_URL") or QUICKBILLS_URL
+if ENV == deployment.DEVELOPMENT:
+    _default_hosts = ["*"]
+else:
+    _default_hosts = deployment.unique(
+        [deployment.hostname(QUICKBILLS_URL), deployment.hostname(QUICKBILLS_API_URL), "localhost", "127.0.0.1"]
+        + _env_list("EXTRA_ALLOWED_HOSTS", [])
+    )
+CSRF_ALLOWED_HOSTS = _env_list("CSRF_ALLOWED_HOSTS", _default_hosts)
 ALLOWED_HOSTS = _env_list("DJANGO_ALLOWED_HOSTS", CSRF_ALLOWED_HOSTS)
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -76,9 +113,12 @@ INSTALLED_APPS = [
     "reports",
     "ledger.apps.LedgerConfig",
     "activity.apps.ActivityConfig",
+    "corporate.apps.CorporateConfig",
 ]
 
 MIDDLEWARE = [
+    # First: refused private-network requests never reach the activity log or the database (see qb/private_network.py).
+    "qb.private_network.PrivateNetworkMiddleware",
     "activity.middleware.ActivityLogMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -92,27 +132,36 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-DEFAULT_CORS_ALLOWED_ORIGINS = [
-    "http://localhost:4200",
-    "http://127.0.0.1:4200",
-    "https://qb-ui.lipasync.com",
-    "https://qb.lipasync.com",
-]
-frontend_origin = _origin_from_url(FRONTEND_BASE_URL)
-if frontend_origin and frontend_origin not in DEFAULT_CORS_ALLOWED_ORIGINS:
-    DEFAULT_CORS_ALLOWED_ORIGINS.append(frontend_origin)
+# Browsers call this API from the QuickBills app only (the Tanzira site reads /_activity/ server-side).
+if ENV == deployment.DEVELOPMENT:
+    DEFAULT_CORS_ALLOWED_ORIGINS = [
+        "http://localhost:4200",
+        "http://127.0.0.1:4200",
+        "https://qb-ui.lipasync.com",
+        "https://qb.lipasync.com",
+    ]
+    DEFAULT_CORS_ALLOWED_ORIGIN_REGEXES = [
+        r"^https://[-a-zA-Z0-9]+\.ngrok-free\.dev$",
+        r"^https://[-a-zA-Z0-9]+\.lipasync\.com$",
+    ]
+else:
+    DEFAULT_CORS_ALLOWED_ORIGINS = [_origin_from_url(QUICKBILLS_URL)] + _env_list("EXTRA_CORS_ALLOWED_ORIGINS", [])
+    DEFAULT_CORS_ALLOWED_ORIGIN_REGEXES = []
+for _origin in (_origin_from_url(FRONTEND_BASE_URL), _origin_from_url(QUICKBILLS_URL)):
+    if _origin and _origin not in DEFAULT_CORS_ALLOWED_ORIGINS:
+        DEFAULT_CORS_ALLOWED_ORIGINS.append(_origin)
 
 CORS_ALLOW_ALL_ORIGINS = _env_bool("CORS_ALLOW_ALL_ORIGINS", False)
+if CORS_ALLOW_ALL_ORIGINS and ENV != deployment.DEVELOPMENT:
+    warnings.warn("CORS_ALLOW_ALL_ORIGINS is ignored outside development; list origins in CORS_ALLOWED_ORIGINS.", RuntimeWarning)
+    CORS_ALLOW_ALL_ORIGINS = False
 CORS_ALLOWED_ORIGINS = _env_list(
     "CORS_ALLOWED_ORIGINS",
     DEFAULT_CORS_ALLOWED_ORIGINS,
 )
 CORS_ALLOWED_ORIGIN_REGEXES = _env_list(
     "CORS_ALLOWED_ORIGIN_REGEXES",
-    [
-        r"^https://[-a-zA-Z0-9]+\.ngrok-free\.dev$",
-        r"^https://[-a-zA-Z0-9]+\.lipasync\.com$",
-    ],
+    DEFAULT_CORS_ALLOWED_ORIGIN_REGEXES,
 )
 CORS_ALLOW_CREDENTIALS = _env_bool("CORS_ALLOW_CREDENTIALS", True)
 CORS_ALLOW_METHODS = list(default_methods)
@@ -127,9 +176,8 @@ CORS_EXPOSE_HEADERS = [
     "content-disposition",
 ]
 
-CSRF_TRUSTED_ORIGINS = _env_list(
-    "CSRF_TRUSTED_ORIGINS",
-    [
+if ENV == deployment.DEVELOPMENT:
+    DEFAULT_CSRF_TRUSTED_ORIGINS = [
         "http://localhost:4200",
         "http://127.0.0.1:4200",
         "https://*.ngrok-free.dev",
@@ -143,8 +191,13 @@ CSRF_TRUSTED_ORIGINS = _env_list(
         "https://qb.lipasync.com",
         "https://qb-ui.lipasync.com",
         "https://*.lipasync.com",
-    ],
-)
+    ]
+else:
+    DEFAULT_CSRF_TRUSTED_ORIGINS = deployment.unique(
+        [_origin_from_url(QUICKBILLS_URL), _origin_from_url(QUICKBILLS_API_URL), _origin_from_url(FRONTEND_BASE_URL)]
+        + _env_list("EXTRA_CSRF_TRUSTED_ORIGINS", [])
+    )
+CSRF_TRUSTED_ORIGINS = _env_list("CSRF_TRUSTED_ORIGINS", DEFAULT_CSRF_TRUSTED_ORIGINS)
 ROOT_URLCONF = "qb.urls"
 
 TEMPLATES = [
@@ -179,6 +232,7 @@ ACTIVITY_LOG_API_TOKEN = os.environ.get("ACTIVITY_LOG_API_TOKEN", "")
 ACTIVITY_LOG_MAX_BODY = int(os.environ.get("ACTIVITY_LOG_MAX_BODY", 64 * 1024))
 ACTIVITY_LOG_RETENTION_DAYS = int(os.environ.get("ACTIVITY_LOG_RETENTION_DAYS", 90))
 ACTIVITY_LOG_TRUST_FORWARDED = _env_bool("ACTIVITY_LOG_TRUST_FORWARDED", True)
+ACTIVITY_LOG_EXCLUDED_PREFIXES = ("/_activity/", "/static/", "/media/", "/favicon.ico", "/healthz")
 
 DATABASES = {
     "default": {
@@ -211,20 +265,24 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 AUTH_USER_MODEL = "eusers.User"
 
-# SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-# SESSION_COOKIE_SECURE = not DEBUG
-# CSRF_COOKIE_SECURE = not DEBUG
+# HTTPS/cookie hardening in stage/production; SECURE_PROXY_SSL_HEADER whenever proxy headers are trusted.
+globals().update(deployment.security_settings(_deployment))
 
 BACKGROUND_COMMANDS_ENABLED = os.environ.get("BACKGROUND_COMMANDS_ENABLED", "1") == "1"
 
-PAYMENT_MICROSERVICE_URL = os.environ.get("PAYMENT_MICROSERVICE_URL") or os.environ.get("PESAWAY_BASE_URL", "")
+# Payment microservice: legacy PAYMENT_MICROSERVICE_URL / PESAWAY_BASE_URL win, else PAYMENT_SERVICE_URL
+# (empty in development, which keeps local top-ups simulated). A bare host gets the gateway's /api/v1/core
+# path appended at call time (ledger.services.gateway_base_url).
+PAYMENT_MICROSERVICE_URL = deployment.first_env(os.environ, "PAYMENT_MICROSERVICE_URL", "PESAWAY_BASE_URL") or PAYMENT_SERVICE_URL
 PAYMENT_MICROSERVICE_API_KEY = os.environ.get("PAYMENT_MICROSERVICE_API_KEY") or os.environ.get("PESAWAY_API_KEY", "")
 PAYMENT_MICROSERVICE_SANDBOX = _env_bool("PAYMENT_MICROSERVICE_SANDBOX", False)
+if IS_PRODUCTION and PAYMENT_MICROSERVICE_SANDBOX:
+    warnings.warn("PAYMENT_MICROSERVICE_SANDBOX is ignored in production: payments are never simulated there.", RuntimeWarning)
+    PAYMENT_MICROSERVICE_SANDBOX = False
 PAYMENT_MICROSERVICE_TIMEOUT_SECONDS = float(os.environ.get("PAYMENT_MICROSERVICE_TIMEOUT_SECONDS", "8"))
 PAYMENT_MICROSERVICE_INLINE_DISPATCH = _env_bool("PAYMENT_MICROSERVICE_INLINE_DISPATCH", False)
-PAYMENT_CALLBACK_URL = os.environ.get(
-    "PAYMENT_CALLBACK_URL",
-    "https://qb.lipasync.com/api/v1/payments/webhook/",
+PAYMENT_CALLBACK_URL = (
+    deployment.first_env(os.environ, "PAYMENT_CALLBACK_URL") or f"{QUICKBILLS_API_URL}/payments/webhook/"
 ).strip()
 PESAWAY_WEBHOOK_SECRET = (
     os.environ.get("PESAWAY_WEBHOOK_SECRET")
@@ -235,10 +293,18 @@ PESAWAY_COLLECTION_EVENT_SLUG = os.environ.get("PESAWAY_COLLECTION_EVENT_SLUG", 
 PESAWAY_B2C_EVENT_SLUG = os.environ.get("PESAWAY_B2C_EVENT_SLUG", "b2c")
 PESAWAY_B2B_EVENT_SLUG = os.environ.get("PESAWAY_B2B_EVENT_SLUG", "b2b")
 PESAWAY_BANK_EVENT_SLUG = os.environ.get("PESAWAY_BANK_EVENT_SLUG", "bank-transfer")
+# Bank payouts via the bank's M-PESA paybill + account number as reference. OFF: the gateway's B2B paybill
+# payload has no account-reference field yet, so bank payouts use the bank-transfer event instead.
+PESAWAY_BANK_VIA_PAYBILL = _env_bool("PESAWAY_BANK_VIA_PAYBILL", False)
 
-NOTIFY_URL = os.environ.get("NOTIFY", "")
+# Notifications service send endpoint: legacy NOTIFY (full URL) or NOTIFY_URL win, else derived from NOTIFY_SERVICE_URL.
+NOTIFY_URL = deployment.first_env(os.environ, "NOTIFY", "NOTIFY_URL") or (
+    f"{NOTIFY_SERVICE_URL}/api/core/send-notification/" if NOTIFY_SERVICE_URL else ""
+)
 NOTIFY_API_KEY = os.environ.get("NOTIFY_API_KEY") or os.environ.get("X-API-KEY", "")
 NOTIFY_SYSTEM = os.environ.get("NOTIFY_SYSTEM", "quickbills")
+# Secret ?token= on the (unsigned) delivery-status webhook: {QUICKBILLS_API_URL}/notifications/webhook/?token=…
+NOTIFY_WEBHOOK_TOKEN = os.environ.get("NOTIFY_WEBHOOK_TOKEN", "").strip()
 NOTIFY_TIMEOUT_SECONDS = float(os.environ.get("NOTIFY_TIMEOUT_SECONDS", "8"))
 NOTIFY_LOW_WALLET_THRESHOLD_MINOR = int(os.environ.get("NOTIFY_LOW_WALLET_THRESHOLD_MINOR", "0"))
 NOTIFY_SMS_TEMPLATE = os.environ.get("NOTIFY_SMS_TEMPLATE", "sms_default")

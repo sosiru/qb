@@ -1,0 +1,560 @@
+[
+  {
+    "name": "ABSA Bank Kenya PLC",
+    "short_name": "Absa",
+    "cbk_code": "03",
+    "paybill": "303030",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://www.absabank.co.ke/media-centre/press-releases/absa-bank-kenya-plc-statement-on-coronavirus/",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Official source is a 2020 press release ('deposit up to Kes150,000 per day through our pay bill number 303030'); no current absabank.co.ke page states the number (2026 tariff guide lists M-PESA deposit to account as FREE without a number). Third parties (paybillke, businessradar) agree on 303030. Other official paybills: 303069 prepaid card top-up (16-digit card no as account), 300067 Timiza. Third-party: 300068 Timiza loans. Recommend a test transaction."
+  },
+  {
+    "name": "Access Bank (Kenya) PLC",
+    "short_name": "Access Bank",
+    "cbk_code": "26",
+    "paybill": "862862",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://kenya.accessbankplc.com/access/media/documents/Products-Key-Fact.pdf?ext=.pdf",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Official Products Key Facts PDF: 'Deposit & Withdrawal: available at all Access Bank Kenya Branches, Paybill 862 862, USSD code *862#'. Account length 13 per third party only. Site intermittently returns 403 to scripts."
+  },
+  {
+    "name": "African Banking Corporation Limited",
+    "short_name": "ABC Bank",
+    "cbk_code": "35",
+    "paybill": "111777",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": false,
+    "source_urls": [
+      "https://www.abcthebank.com/account-to-mpesa-mpesa-to-account-transfers/",
+      "https://hapakenya.com",
+      "https://businessradar.co.ke",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Official site blocked automated access (bot verification); value rests on a search-engine snippet of the official page ('Enter Business no - 111777 (this is ABC Bank's pay bill number)... customers ABC Bank account number') plus third-party lists. Confirm manually before use. Source note: https://www.abcthebank.com/account-to-mpesa-mpesa-to-account-transfers/ (blocked by bot check - not read) Source note: https://hapakenya.com (2016 list)"
+  },
+  {
+    "name": "Bank of Africa Kenya Limited",
+    "short_name": "Bank of Africa",
+    "cbk_code": "19",
+    "paybill": "972900",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://boakenya.com/digital-banking/mobile-banking/",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'Using the Paybill number 972900 you are able to deposit funds into any Bank of Africa Account from Mpesa'. 972901 is a business-collections paybill with merchant-specific account codes - not for plain deposits."
+  },
+  {
+    "name": "Bank of Baroda (Kenya) Limited",
+    "short_name": "Bank of Baroda",
+    "cbk_code": "06",
+    "paybill": "902363",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://www.bankofbarodakenya.co.ke/digital-banking/mobile-banking",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'How to Deposit? Enter M-Pesa Pay Bill No. 902363 / Enter Bank Account Number'. Conflict: paybillke lists 990303 (self-described as old); official site says 902363."
+  },
+  {
+    "name": "Bank of India",
+    "short_name": "Bank of India",
+    "cbk_code": "05",
+    "paybill": null,
+    "account_reference_format": null,
+    "account_length": null,
+    "verified": false,
+    "source_urls": [
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "No paybill found. boikenya.com returned 403; parent investor deck mentions M-PESA services for Kenya with no number; businessradar says 'Not published'. Do not route via M-PESA paybill."
+  },
+  {
+    "name": "Citibank N.A Kenya",
+    "short_name": "Citibank",
+    "cbk_code": "16",
+    "paybill": null,
+    "account_reference_format": null,
+    "account_length": null,
+    "verified": false,
+    "source_urls": [
+      "https://www.citigroup.com/rcs/citigpa/akpublic/storage/public/key_fact_statements_account_kenya.pdf",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Institutional bank; official key-facts lists 'Incoming MPESA via Paybill' fee but no public number. Third-party hapakenya (2016) lists 100229 - unverified/stale, not used."
+  },
+  {
+    "name": "Co-operative Bank of Kenya Limited",
+    "short_name": "Co-op Bank",
+    "cbk_code": "11",
+    "paybill": "400200",
+    "account_reference_format": "Bank account number",
+    "account_length": 14,
+    "verified": true,
+    "source_urls": [
+      "https://www.co-opbank.co.ke/ways_to_bank/paybill-400200/",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'Send money into any Co-op Bank account via M-Pesa Paybill 400200 ... Enter Account number: the Co-opBank account you wish to deposit to'. 14-digit length (starting 011) from a search snippet of the official FAQ (page 404 when fetched) - treat length as unconfirmed. 400222 is MCollection (business code + '#'), not for plain deposits."
+  },
+  {
+    "name": "Commercial International Bank (CIB) Kenya Limited",
+    "short_name": "CIB Kenya",
+    "cbk_code": "65",
+    "paybill": "961610",
+    "account_reference_format": "Bank account number (10 digits, e.g. 0101010101)",
+    "account_length": 10,
+    "verified": true,
+    "source_urls": [
+      "https://cibke.com/contact-us/ways-to-bank/",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Formerly Mayfair CIB Bank (KBA list still names it 'Mayfair CIB Bank', code 65). 'Enter business no. 961610 ... CIB Kenya 10-digit account number'."
+  },
+  {
+    "name": "Consolidated Bank of Kenya Limited",
+    "short_name": "Consolidated Bank",
+    "cbk_code": "23",
+    "paybill": "508400",
+    "account_reference_format": "Destination account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://consolidated-bank.com/mobile-banking.php",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'To transfer funds from Mpesa to Account ... Enter Business Number (508400) / Enter the destination account number'. One directory wrongly lists 508400 under SBM."
+  },
+  {
+    "name": "Credit Bank PLC",
+    "short_name": "Credit Bank",
+    "cbk_code": "25",
+    "paybill": "972700",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://creditbank.co.ke/salary-account/",
+      "https://creditbank.co.ke/current-account/",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Product pages: 'direct deposits to account via Safaricom PayBill No. 972700 then your account number'. Tariff guide (Feb 2025): M-pesa to account transfer - Free."
+  },
+  {
+    "name": "Development Bank of Kenya Limited",
+    "short_name": "DBK",
+    "cbk_code": "59",
+    "paybill": null,
+    "account_reference_format": null,
+    "account_length": null,
+    "verified": false,
+    "source_urls": [
+      "https://www.devbank.com/service/mobile-banking",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Official page lists 'Mpesa to Account (via DBK Paybill No) - Free' (limit 75,000/txn, 150,000/day) but publishes no number. biznakenya lists 400222, which is Co-op Bank's MCollection paybill - do NOT use."
+  },
+  {
+    "name": "Diamond Trust Bank Kenya Limited",
+    "short_name": "DTB",
+    "cbk_code": "63",
+    "paybill": "516600",
+    "account_reference_format": "Bank account number (10 digits)",
+    "account_length": 10,
+    "verified": true,
+    "source_urls": [
+      "https://dtbk.dtbafrica.com/faqs",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'Select Paybill - Enter 516600 as the business no. Enter your 10-digit DTB account number.' Other official paybills: 584429 credit card repayment (mobile no + last 4 card digits), 505151 prepaid card top-up."
+  },
+  {
+    "name": "DIB Bank Kenya Limited",
+    "short_name": "DIB Bank",
+    "cbk_code": "75",
+    "paybill": "342342",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://www.dibkenya.co.ke/FAQs",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'Fund your DIB Bank account via MPESA using PayBill 342342'. Site's TLS certificate expired at time of fetch. 15-digit length per third party only."
+  },
+  {
+    "name": "Ecobank Kenya Limited",
+    "short_name": "Ecobank",
+    "cbk_code": "43",
+    "paybill": "700201",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": false,
+    "source_urls": [
+      "https://paybillke.com/paybill/ecobank-kenya",
+      "https://www.jitimu.com",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Third-party only (paybillke, jitimu). ecobank.com/ke mobile-money and FAQ pages do not mention a paybill; businessradar notes it is not published officially. Confirm before use."
+  },
+  {
+    "name": "Equity Bank Kenya Limited",
+    "short_name": "Equity",
+    "cbk_code": "68",
+    "paybill": "247247",
+    "account_reference_format": "Official help centre says Equitel phone number; third parties say Equity bank account number also accepted",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://equity.custhelp.com/app/answers/detail/a_id/600",
+      "https://equitygroupholdings.com/ke/pay-send-money/personal/payment-services/pay-with-equity/",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Official: 'Enter Business no. 247247 > Enter Account no. (Equitel Phone Number)'. Account-number reference (13 digits) only on third-party sites - test before relying on it for payouts. 247247 also used for merchant till payments. Third-party: 247263 Eazzy loan repayment."
+  },
+  {
+    "name": "Family Bank Limited",
+    "short_name": "Family Bank",
+    "cbk_code": "70",
+    "paybill": "222111",
+    "account_reference_format": "Full bank account number (12 digits)",
+    "account_length": 12,
+    "verified": true,
+    "source_urls": [
+      "https://familybank.co.ke/?ways-to-bank=m-pesa",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'Input Family Bank paybill number 222111 / Input customers full Family Bank account number (12 digits)'. Third-party: 222169 prepaid card."
+  },
+  {
+    "name": "Guaranty Trust Bank (K) Ltd",
+    "short_name": "GTBank",
+    "cbk_code": "53",
+    "paybill": "910200",
+    "account_reference_format": "Full KES account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://www.gtbank.co.ke/personal-banking/services/e-banking/910200",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'Input Paybill no 910200 / Input your full KES account number'. Page blocks curl (403); read via headless Chrome."
+  },
+  {
+    "name": "Guardian Bank Limited",
+    "short_name": "Guardian Bank",
+    "cbk_code": "55",
+    "paybill": "344500",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://guardian-bank.com/wp-content/uploads/2026/05/TARIFF-GUIDE-MAY-2026.pdf",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Tariff guide May 2026: 'M-PESA TO BANK - Paybill 344500 or USSD Code *356# Kshs. 35.80' (bank charges the depositor). Conflict: paybillke says Safaricom list shows 344501; official doc says 344500."
+  },
+  {
+    "name": "Gulf African Bank Limited",
+    "short_name": "Gulf African Bank",
+    "cbk_code": "72",
+    "paybill": "985050",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://gulfafricanbank.com/mpesa-paybill-number/",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'deposit money to any GAB account ... Enter GAB business No. 985050 / Enter GAB account no.' One directory lists 552800 (that is SBM's) - error."
+  },
+  {
+    "name": "Habib Bank A.G Zurich",
+    "short_name": "Habib Bank",
+    "cbk_code": "17",
+    "paybill": "570425",
+    "account_reference_format": "LAST SIX DIGITS of the bank account number (not the full number)",
+    "account_length": 6,
+    "verified": true,
+    "source_urls": [
+      "https://habibbank.com/ke/blogs/a-guide-to-making-m-pesa-payments/",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'key in 570425 - this is the official Paybill number for Habib Bank AG Zurich. In the account number field, input the last six digits of your bank account number'. Unusual format - payout code must truncate. Not on some third-party lists."
+  },
+  {
+    "name": "HFCB Limited",
+    "short_name": "HFCB",
+    "cbk_code": "61",
+    "paybill": "100400",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://hfcb.co.ke/hfcb-whizz",
+      "https://hfcb.co.ke/move-money/for-individuals/money-transfer-solutions",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Mortgage finance institution (not a commercial bank) per CBK directory; KBA lists 'Housing Finance Bank' code 61. Official: 'Deposit money, transfer funds ... Paybill: 100400'. Account-reference wording not stated officially (third party: HFC account number or mortgage ref)."
+  },
+  {
+    "name": "I&M Bank Limited",
+    "short_name": "I&M Bank",
+    "cbk_code": "57",
+    "paybill": "542542",
+    "account_reference_format": "Bank account number (14 digits)",
+    "account_length": 14,
+    "verified": true,
+    "source_urls": [
+      "https://www.imbankgroup.com/ke/funds-transfer/mpesa/",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'Pay Bill number 542 542 / Enter the I&M Bank Account No. (14 digits)'. Same paybill used for Lipa na I&M merchant codes (shortcode#ref). Site blocks curl; read via headless Chrome."
+  },
+  {
+    "name": "KCB Bank Kenya Limited",
+    "short_name": "KCB",
+    "cbk_code": "01",
+    "paybill": "522522",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://ke.kcbgroup.com/products/kcb-mobi-chama",
+      "https://ke.kcbgroup.com/for-your-biashara/open-an-account/for-my-chama/tuungane-current-account",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Official pages use 522522 for account deposits on specific products ('Enter the KCB Business Number 522522. Enter your Chama Account Number'; Tuungane: 'Access to mobile banking through PayBill 522522'); no official page found spelling out the generic personal-account flow, which third parties describe as account no = KCB account number. 522533 = Lipa na KCB till (official); 522559 loan repayment (third-party)."
+  },
+  {
+    "name": "Kingdom Bank Limited",
+    "short_name": "Kingdom Bank",
+    "cbk_code": "51",
+    "paybill": "529901",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": false,
+    "source_urls": [
+      "https://www.kingdombankltd.co.ke/dubai-business-trip-2025/",
+      "https://paybillke.com",
+      "https://businessradar.co.ke",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "529901 appears on the bank's own site (kingdombankltd.co.ke) as its 'MPESA Paybill Business Number' but only with a collection reference ('Account Number: 1010'); no official page states it for customer-account deposits. Third parties say account no = Kingdom account number (legacy Jamii Bora paybill). Marked unverified for account-deposit use."
+  },
+  {
+    "name": "M-Oriental Bank Limited",
+    "short_name": "M Oriental Bank",
+    "cbk_code": "14",
+    "paybill": "986500",
+    "account_reference_format": "Complete bank account number (13 digits)",
+    "account_length": 13,
+    "verified": true,
+    "source_urls": [
+      "https://www.moriental.co.ke/personal-m-pesa-paybill/",
+      "http://web.archive.org/web/20261206231033/https://www.moriental.co.ke/personal-m-pesa-paybill/",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Live site refused connections; confirmed from Wayback snapshot (6 Dec 2026) of the official page: 'Enter M Oriental Bank PayBill Number 986500 / Input the complete Customer Bank Account number (13 digits)'. biznakenya agrees."
+  },
+  {
+    "name": "Middle East Bank (K) Limited",
+    "short_name": "Middle East Bank",
+    "cbk_code": "18",
+    "paybill": "839900",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": false,
+    "source_urls": [
+      "https://biznakenya.com/m-pesa-paybill-numbers-for-banks-in-kenya/",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Single third-party source only; mebkenya.com shows no paybill and businessradar lists it as not confirmed. Do not use without confirming with the bank."
+  },
+  {
+    "name": "National Bank of Kenya Limited",
+    "short_name": "NBK",
+    "cbk_code": "12",
+    "paybill": "625625",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://nationalbank.co.ke/ways-of-banking/mobile-banking",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Official: 'deposit from M-Pesa via PayBill numbers 625625 or 547700'. Both official; 625625 chosen (also used for Airtel). Third-party conflict: biznakenya lists 547700; paybillke calls 625625 a school-fees paybill."
+  },
+  {
+    "name": "NCBA Bank Kenya PLC",
+    "short_name": "NCBA",
+    "cbk_code": "07",
+    "paybill": "880100",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://ncbagroup.com/ke/for-business/payment-solutions/",
+      "https://ncbagroup.com/ke/faqs/",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'channel M-Pesa payments directly into your preferred NCBA account ... Paybill number: 880100'. Official FAQ shows the account field for NCBA Till short codes; 'account no = NCBA account number' from third parties. Old paybill 488488 reportedly retired after core-banking upgrade (search snippet, unconfirmed)."
+  },
+  {
+    "name": "Paramount Bank Limited",
+    "short_name": "Paramount Bank",
+    "cbk_code": "50",
+    "paybill": "907950",
+    "account_reference_format": "Bank account number (12 digits)",
+    "account_length": 12,
+    "verified": true,
+    "source_urls": [
+      "https://paramountbank.co.ke/digital-banking/",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'Enter our PAYBILL Number: 907950. Enter your 12-Digit Paramount Bank Account Number.'"
+  },
+  {
+    "name": "Premier Bank Kenya Limited",
+    "short_name": "Premier Bank",
+    "cbk_code": "74",
+    "paybill": "919700",
+    "account_reference_format": "Bank account number (10 digits)",
+    "account_length": 10,
+    "verified": true,
+    "source_urls": [
+      "https://premierbank.ke/faq",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'send money to your account using the Premier Bank PAYBILL 919700 and capturing your 10 digit account number'. (Formerly First Community Bank.)"
+  },
+  {
+    "name": "Prime Bank Limited",
+    "short_name": "Prime Bank",
+    "cbk_code": "10",
+    "paybill": "982800",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://primebank.co.ke/cash-2-bank",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'send money from your registered Safaricom number to any registered Prime Bank Account using the Prime Bank PayBill number 982800'. Business accounts may use an alias code instead of the account number."
+  },
+  {
+    "name": "SBM Bank Kenya Limited",
+    "short_name": "SBM Bank",
+    "cbk_code": "60",
+    "paybill": "552800",
+    "account_reference_format": "Bank account number (13 digits)",
+    "account_length": 13,
+    "verified": true,
+    "source_urls": [
+      "https://www.sbmbank.co.ke/faqs/category/pebbleaccount",
+      "https://www.sbmbank.co.ke/for-your-business/investment/merchant-short-code",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'Input 552800 > Select Account Number > Enter your 13 digit Account Number'. KBA lists it as 'State Bank of Mauritius Kenya'. Third-party: 552883 prepaid card."
+  },
+  {
+    "name": "Sidian Bank Limited",
+    "short_name": "Sidian Bank",
+    "cbk_code": "66",
+    "paybill": "111999",
+    "account_reference_format": "Bank account number",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://sidianbank.co.ke/faqs/",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'Enter Paybill number 111999 / Enter the Sidian Bank account number you are transferring money to'. 990832 = credit card load (card number as account)."
+  },
+  {
+    "name": "Spire Bank Ltd",
+    "short_name": "Spire Bank",
+    "cbk_code": "49",
+    "paybill": null,
+    "account_reference_format": null,
+    "account_length": null,
+    "verified": false,
+    "source_urls": [
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "No paybill found. spirebank.co.ke serves a broken WordPress setup page. Third-party values (100100, 832001, 517800) are unreliable - paybillke reports 100100/832001 resolve to unrelated businesses. Do not route via M-PESA paybill."
+  },
+  {
+    "name": "Stanbic Bank Kenya Limited",
+    "short_name": "Stanbic",
+    "cbk_code": "31",
+    "paybill": "600100",
+    "account_reference_format": "Bank account number",
+    "account_length": 13,
+    "verified": true,
+    "source_urls": [
+      "https://www.stanbicbank.co.ke/static_file/Kenya/Downloadable%20files/Downloads/newspaper-advert-motor-vehicles-for-sale.pdf",
+      "https://www.stanbicbank.co.ke/static_file/Kenya/filedownload/Chama/Chama%20App%20New%20FAQs.pdf",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Confirmed only in official Stanbic documents, not a general deposit page: asset-disposal advert gives 'Acc. No: 0100013440527 ... Mpesa: Paybill 600100' (13-digit account as reference); Chama app FAQ uses 600100 with '555'+phone for Chama wallets only. Third parties (paybillke, businessradar) give 600100 with Stanbic account number."
+  },
+  {
+    "name": "Standard Chartered Bank Kenya Limited",
+    "short_name": "Standard Chartered",
+    "cbk_code": "02",
+    "paybill": "329329",
+    "account_reference_format": "Bank account number (13 digits)",
+    "account_length": 13,
+    "verified": true,
+    "source_urls": [
+      "https://www.sc.com/ke/faqs-ways-to-bank/",
+      "https://sc.com/ke/help/how-to-move-money-from-mpesa-to-bank-account",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'Enter the Standard Chartered Bank Mpesa Pay bill number, 329329. Enter your 13 digit Standard Chartered Bank Account number'."
+  },
+  {
+    "name": "UBA Kenya Bank Limited",
+    "short_name": "UBA Kenya",
+    "cbk_code": "76",
+    "paybill": "559900",
+    "account_reference_format": "Bank account number",
+    "account_length": 10,
+    "verified": false,
+    "source_urls": [
+      "https://paybillke.com/paybill/uba-kenya",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "Third-party only (paybillke, says 10-digit account). ubakenya.com and its Key Facts PDF show 'MPESA to Bank Account -' with no number. Confirm before use."
+  },
+  {
+    "name": "Victoria Commercial Bank PLC",
+    "short_name": "Victoria Bank",
+    "cbk_code": "54",
+    "paybill": "842100",
+    "account_reference_format": "Account number to be credited",
+    "account_length": null,
+    "verified": true,
+    "source_urls": [
+      "https://victoriabank.co.ke/FAQs",
+      "https://www.kba.co.ke/bank-branch-code/"
+    ],
+    "notes": "'VCB's M-pesa Paybill 842100 which can be utilized for all incoming payments by specifying the account number for the credit'."
+  }
+]

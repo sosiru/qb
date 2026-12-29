@@ -18,9 +18,12 @@ from django.core import serializers
 from django.core.management.base import BaseCommand, CommandError
 from django.db import connection, transaction
 
+from qb.environment import demo_data_command
+
 REPLACED_MODELS = ("notifications.notificationtemplate", "base.expensecategory")
 
 
+@demo_data_command
 class Command(BaseCommand):
     help = "Load demo data from fixtures/ into a fresh database."
 
