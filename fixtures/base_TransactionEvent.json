@@ -1,88 +1,16 @@
 [
   {
     "model": "base.transactionevent",
-    "pk": "0168abea-b37f-4204-87ba-a20071c97792",
+    "pk": "02405ab1-4671-4541-b8de-f84ee4b0a8cd",
     "fields": {
-      "created_at": "2026-12-19T07:48:32.305Z",
-      "updated_at": "2026-12-19T07:48:32.305Z",
+      "created_at": "2026-12-29T12:06:39.227Z",
+      "updated_at": "2026-12-29T12:06:39.227Z",
       "aggregate_type": "payment_batch",
-      "aggregate_id": "64eb017b-a81c-48d2-a9cc-e995321c7ed0",
-      "event_type": "batch.settled",
-      "from_status": "",
-      "to_status": "FAILED",
-      "actor": "969a49cb-7ac2-41b6-9f18-31268d22a396",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "Driver allowances — week 48"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "13af810f-dd56-4ef2-b467-03938ded8e7b",
-    "fields": {
-      "created_at": "2026-12-19T07:48:30.835Z",
-      "updated_at": "2026-12-19T07:48:30.835Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "ce384636-e70f-4388-8285-b4c119a5e809",
+      "aggregate_id": "0a490906-9e17-4713-b2d6-1822cef181cc",
       "event_type": "batch.submitted",
       "from_status": "",
       "to_status": "PENDING_APPROVAL",
-      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "October staff wages"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "1914f86d-0562-4d07-ba3b-c8385e2d5d9a",
-    "fields": {
-      "created_at": "2026-12-19T07:48:32.873Z",
-      "updated_at": "2026-12-19T07:48:32.873Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "2638167d-6e00-451d-88af-316dd4ece87f",
-      "event_type": "batch.approved",
-      "from_status": "",
-      "to_status": "APPROVED",
-      "actor": "452e2736-a8ac-40a0-94f7-4c48a4c3dfb5",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "November school fees"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "25fdddb9-c784-45a7-8cbc-0443a513700d",
-    "fields": {
-      "created_at": "2026-12-19T07:48:32.652Z",
-      "updated_at": "2026-12-19T07:48:32.652Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "8b709f91-faab-452c-9abe-e321f196c5f4",
-      "event_type": "batch.submitted",
-      "from_status": "",
-      "to_status": "PENDING_APPROVAL",
-      "actor": "eb16b7b6-7a42-4144-9964-248fecb06afb",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "November bills"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "2f0a0ec6-8c2d-4a9f-8dc1-3e79acd997ef",
-    "fields": {
-      "created_at": "2026-12-19T07:48:32.009Z",
-      "updated_at": "2026-12-19T07:48:32.009Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "f9ac5b9c-2922-45d7-b17b-5b5be0f6a703",
-      "event_type": "batch.submitted",
-      "from_status": "",
-      "to_status": "PENDING_APPROVAL",
-      "actor": "713f3ff7-c0ab-405b-b45c-cf1943500a4d",
+      "actor": "3742cde4-5f0f-42a0-ae63-ed1a1a4cefed",
       "microservice_request_id": "",
       "payload": {
         "description": "Driver allowances — week 47"
@@ -91,34 +19,16 @@
   },
   {
     "model": "base.transactionevent",
-    "pk": "39147a1a-9e08-4e33-b361-cadebc45596e",
+    "pk": "07e8d391-359d-4c56-ad8e-ab67d348fb80",
     "fields": {
-      "created_at": "2026-12-19T07:48:32.873Z",
-      "updated_at": "2026-12-19T07:48:32.873Z",
+      "created_at": "2026-12-29T12:06:38.050Z",
+      "updated_at": "2026-12-29T12:06:38.050Z",
       "aggregate_type": "payment_batch",
-      "aggregate_id": "2638167d-6e00-451d-88af-316dd4ece87f",
-      "event_type": "batch.submitted",
-      "from_status": "",
-      "to_status": "PENDING_APPROVAL",
-      "actor": "452e2736-a8ac-40a0-94f7-4c48a4c3dfb5",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "November school fees"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "43befd87-b06e-458a-98b9-e0f615d2c203",
-    "fields": {
-      "created_at": "2026-12-19T07:48:30.835Z",
-      "updated_at": "2026-12-19T07:48:30.835Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "ce384636-e70f-4388-8285-b4c119a5e809",
+      "aggregate_id": "a6b72de3-b552-48c7-b1b0-7d6e77cd3703",
       "event_type": "batch.approved",
       "from_status": "",
       "to_status": "APPROVED",
-      "actor": "8c008d13-2d9a-4a7d-9813-2e91c629816e",
+      "actor": "0b93073d-1148-4e58-ac27-f41ea804abf8",
       "microservice_request_id": "",
       "payload": {
         "description": "October staff wages"
@@ -127,270 +37,16 @@
   },
   {
     "model": "base.transactionevent",
-    "pk": "5620072a-a591-4df8-8c2e-8e14d0105612",
+    "pk": "0b04f85f-fa5c-4ee1-b5fb-11b66c3f0a9d",
     "fields": {
-      "created_at": "2026-12-19T07:48:32.009Z",
-      "updated_at": "2026-12-19T07:48:32.009Z",
+      "created_at": "2026-12-29T12:06:38.907Z",
+      "updated_at": "2026-12-29T12:06:38.907Z",
       "aggregate_type": "payment_batch",
-      "aggregate_id": "f9ac5b9c-2922-45d7-b17b-5b5be0f6a703",
-      "event_type": "batch.approved",
-      "from_status": "",
-      "to_status": "APPROVED",
-      "actor": "969a49cb-7ac2-41b6-9f18-31268d22a396",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "Driver allowances — week 47"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "5982ffc9-f4ea-4f81-ae1b-622078bd5a62",
-    "fields": {
-      "created_at": "2026-12-19T07:48:31.650Z",
-      "updated_at": "2026-12-19T07:48:31.650Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "976555bb-0a45-4d2f-8eca-c204fd0f3f8f",
-      "event_type": "batch.rejected",
-      "from_status": "",
-      "to_status": "REJECTED",
-      "actor": "8c008d13-2d9a-4a7d-9813-2e91c629816e",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "Duplicate wages upload",
-        "reason": "Duplicate of the November wages batch."
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "5d9440f0-acb1-4018-8e4d-09b7901aa798",
-    "fields": {
-      "created_at": "2026-12-19T07:48:32.875Z",
-      "updated_at": "2026-12-19T07:48:32.875Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "873362e3-e7f3-452e-9087-4b409711bc89",
-      "event_type": "batch.approved",
-      "from_status": "",
-      "to_status": "APPROVED",
-      "actor": "5204160b-1b11-435a-bdff-3d65c64f607d",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "Groceries"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "67e034eb-880c-4af8-bb4d-585ef337e5be",
-    "fields": {
-      "created_at": "2026-12-19T07:48:32.873Z",
-      "updated_at": "2026-12-19T07:48:32.873Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "2638167d-6e00-451d-88af-316dd4ece87f",
-      "event_type": "batch.settled",
-      "from_status": "",
-      "to_status": "SUCCEEDED",
-      "actor": "452e2736-a8ac-40a0-94f7-4c48a4c3dfb5",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "November school fees"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "7cff2cb3-5380-442e-8679-b089b097bffe",
-    "fields": {
-      "created_at": "2026-12-19T07:48:31.650Z",
-      "updated_at": "2026-12-19T07:48:31.650Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "976555bb-0a45-4d2f-8eca-c204fd0f3f8f",
-      "event_type": "batch.submitted",
-      "from_status": "",
-      "to_status": "PENDING_APPROVAL",
-      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "Duplicate wages upload",
-        "reason": "Duplicate of the November wages batch."
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "7d5f85ca-85bc-495a-afca-7229ebe5dfea",
-    "fields": {
-      "created_at": "2026-12-19T07:48:32.652Z",
-      "updated_at": "2026-12-19T07:48:32.652Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "8b709f91-faab-452c-9abe-e321f196c5f4",
-      "event_type": "batch.approved",
-      "from_status": "",
-      "to_status": "APPROVED",
-      "actor": "eb16b7b6-7a42-4144-9964-248fecb06afb",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "November bills"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "7deac996-1363-4912-8995-6a03e21f88a4",
-    "fields": {
-      "created_at": "2026-12-19T07:48:32.652Z",
-      "updated_at": "2026-12-19T07:48:32.652Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "8b709f91-faab-452c-9abe-e321f196c5f4",
-      "event_type": "batch.settled",
-      "from_status": "",
-      "to_status": "SUCCEEDED",
-      "actor": "eb16b7b6-7a42-4144-9964-248fecb06afb",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "November bills"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "7e088cea-7f51-43e3-810c-d5860a3407e7",
-    "fields": {
-      "created_at": "2026-12-19T07:48:32.876Z",
-      "updated_at": "2026-12-19T07:48:32.876Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "d7a4e621-2473-42e9-ac60-3793f781c3cd",
-      "event_type": "batch.approved",
-      "from_status": "",
-      "to_status": "APPROVED",
-      "actor": "5204160b-1b11-435a-bdff-3d65c64f607d",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "DStv renewal"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "7e5c7869-ccd3-451e-af31-6e701f67ed08",
-    "fields": {
-      "created_at": "2026-12-19T07:48:32.874Z",
-      "updated_at": "2026-12-19T07:48:32.874Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "873362e3-e7f3-452e-9087-4b409711bc89",
-      "event_type": "batch.submitted",
-      "from_status": "",
-      "to_status": "PENDING_APPROVAL",
-      "actor": "5204160b-1b11-435a-bdff-3d65c64f607d",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "Groceries"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "880cc8af-4d95-4052-b4fc-7241b2bd5f52",
-    "fields": {
-      "created_at": "2026-12-19T07:48:32.305Z",
-      "updated_at": "2026-12-19T07:48:32.305Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "64eb017b-a81c-48d2-a9cc-e995321c7ed0",
-      "event_type": "batch.approved",
-      "from_status": "",
-      "to_status": "APPROVED",
-      "actor": "969a49cb-7ac2-41b6-9f18-31268d22a396",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "Driver allowances — week 48"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "891fceaf-f2bc-4402-917d-68e9d536831f",
-    "fields": {
-      "created_at": "2026-12-19T07:48:31.329Z",
-      "updated_at": "2026-12-19T07:48:31.329Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "fab4802f-1297-4980-9ad9-10165d9dbfb1",
-      "event_type": "batch.settled",
-      "from_status": "",
-      "to_status": "SUCCEEDED",
-      "actor": "8c008d13-2d9a-4a7d-9813-2e91c629816e",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "November staff wages"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "90bdbeb2-ee4c-4dea-a2d7-641378d0a585",
-    "fields": {
-      "created_at": "2026-12-19T07:48:30.835Z",
-      "updated_at": "2026-12-19T07:48:30.835Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "ce384636-e70f-4388-8285-b4c119a5e809",
-      "event_type": "batch.settled",
-      "from_status": "",
-      "to_status": "SUCCEEDED",
-      "actor": "8c008d13-2d9a-4a7d-9813-2e91c629816e",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "October staff wages"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "91378ba5-642b-4eba-8616-c9e66a05935b",
-    "fields": {
-      "created_at": "2026-12-19T07:48:32.876Z",
-      "updated_at": "2026-12-19T07:48:32.876Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "d7a4e621-2473-42e9-ac60-3793f781c3cd",
-      "event_type": "batch.submitted",
-      "from_status": "",
-      "to_status": "PENDING_APPROVAL",
-      "actor": "5204160b-1b11-435a-bdff-3d65c64f607d",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "DStv renewal"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "b3379d03-2c40-4477-8595-2920828c66bf",
-    "fields": {
-      "created_at": "2026-12-19T07:48:32.305Z",
-      "updated_at": "2026-12-19T07:48:32.305Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "64eb017b-a81c-48d2-a9cc-e995321c7ed0",
-      "event_type": "batch.submitted",
-      "from_status": "",
-      "to_status": "PENDING_APPROVAL",
-      "actor": "713f3ff7-c0ab-405b-b45c-cf1943500a4d",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "Driver allowances — week 48"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "b3e51527-8bae-4c9f-a8cd-06316a50aff0",
-    "fields": {
-      "created_at": "2026-12-19T07:48:31.648Z",
-      "updated_at": "2026-12-19T07:48:31.648Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "58689859-65c1-4efd-8173-5ba3c5697a08",
+      "aggregate_id": "f5c32324-a877-4a98-aa61-217d88463f9d",
       "event_type": "batch.settled",
       "from_status": "",
       "to_status": "PARTIAL",
-      "actor": "8c008d13-2d9a-4a7d-9813-2e91c629816e",
+      "actor": "0b93073d-1148-4e58-ac27-f41ea804abf8",
       "microservice_request_id": "",
       "payload": {
         "description": "Supplier payments — November"
@@ -399,70 +55,53 @@
   },
   {
     "model": "base.transactionevent",
-    "pk": "bafe9a63-6b0b-40a0-9eee-970f4c12dbcd",
+    "pk": "0b91a5a9-889d-4a84-8203-ca304a7fc49e",
     "fields": {
-      "created_at": "2026-12-19T07:48:31.328Z",
-      "updated_at": "2026-12-19T07:48:31.328Z",
+      "created_at": "2026-12-29T12:06:38.909Z",
+      "updated_at": "2026-12-29T12:06:38.909Z",
       "aggregate_type": "payment_batch",
-      "aggregate_id": "fab4802f-1297-4980-9ad9-10165d9dbfb1",
+      "aggregate_id": "cf22f76f-ad5b-418a-a109-0de6cbe0d359",
+      "event_type": "batch.rejected",
+      "from_status": "",
+      "to_status": "REJECTED",
+      "actor": "0b93073d-1148-4e58-ac27-f41ea804abf8",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "Duplicate wages upload",
+        "reason": "Duplicate of the November wages batch."
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "0cab6eac-a60e-42a1-9501-4655767a3cf0",
+    "fields": {
+      "created_at": "2026-12-29T12:06:40.148Z",
+      "updated_at": "2026-12-29T12:06:40.148Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "f6abbe2c-b2f0-498a-a1f8-8804ef0e2cde",
       "event_type": "batch.submitted",
       "from_status": "",
       "to_status": "PENDING_APPROVAL",
-      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "actor": "978406df-40fa-4f60-9704-d00ff9ddf285",
       "microservice_request_id": "",
       "payload": {
-        "description": "November staff wages"
+        "description": "November school fees"
       }
     }
   },
   {
     "model": "base.transactionevent",
-    "pk": "bfbd5447-668a-468d-80e6-860880af3847",
+    "pk": "11ef0130-e169-4705-b768-ba8607611f3a",
     "fields": {
-      "created_at": "2026-12-19T07:48:32.876Z",
-      "updated_at": "2026-12-19T07:48:32.876Z",
+      "created_at": "2026-12-29T12:06:40.150Z",
+      "updated_at": "2026-12-29T12:06:40.150Z",
       "aggregate_type": "payment_batch",
-      "aggregate_id": "d7a4e621-2473-42e9-ac60-3793f781c3cd",
-      "event_type": "batch.settled",
+      "aggregate_id": "1bdc4e12-0764-4bb3-9e9c-5daaf75fe430",
+      "event_type": "batch.submitted",
       "from_status": "",
-      "to_status": "FAILED",
-      "actor": "5204160b-1b11-435a-bdff-3d65c64f607d",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "DStv renewal"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "c714e68a-5e68-49b8-8a74-192c386f4c5f",
-    "fields": {
-      "created_at": "2026-12-19T07:48:31.329Z",
-      "updated_at": "2026-12-19T07:48:31.329Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "fab4802f-1297-4980-9ad9-10165d9dbfb1",
-      "event_type": "batch.approved",
-      "from_status": "",
-      "to_status": "APPROVED",
-      "actor": "8c008d13-2d9a-4a7d-9813-2e91c629816e",
-      "microservice_request_id": "",
-      "payload": {
-        "description": "November staff wages"
-      }
-    }
-  },
-  {
-    "model": "base.transactionevent",
-    "pk": "d491cf23-6ed2-46cc-adfe-2220797727df",
-    "fields": {
-      "created_at": "2026-12-19T07:48:32.875Z",
-      "updated_at": "2026-12-19T07:48:32.875Z",
-      "aggregate_type": "payment_batch",
-      "aggregate_id": "873362e3-e7f3-452e-9087-4b409711bc89",
-      "event_type": "batch.settled",
-      "from_status": "",
-      "to_status": "SUCCEEDED",
-      "actor": "5204160b-1b11-435a-bdff-3d65c64f607d",
+      "to_status": "PENDING_APPROVAL",
+      "actor": "83e94ca9-8e48-4169-bb29-6e4d10ce6310",
       "microservice_request_id": "",
       "payload": {
         "description": "Groceries"
@@ -471,34 +110,52 @@
   },
   {
     "model": "base.transactionevent",
-    "pk": "e298a61a-7328-49fe-865d-219c3ddbc28b",
+    "pk": "2d6e0a03-f4a0-4bb6-94e6-a5294dc7d11e",
     "fields": {
-      "created_at": "2026-12-19T07:48:32.010Z",
-      "updated_at": "2026-12-19T07:48:32.010Z",
+      "created_at": "2026-12-29T12:06:39.924Z",
+      "updated_at": "2026-12-29T12:06:39.924Z",
       "aggregate_type": "payment_batch",
-      "aggregate_id": "f9ac5b9c-2922-45d7-b17b-5b5be0f6a703",
-      "event_type": "batch.settled",
+      "aggregate_id": "aef1f5d7-571e-400e-b093-b766c6a0371b",
+      "event_type": "batch.submitted",
       "from_status": "",
-      "to_status": "SUCCEEDED",
-      "actor": "969a49cb-7ac2-41b6-9f18-31268d22a396",
+      "to_status": "PENDING_APPROVAL",
+      "actor": "0fd55377-8c75-48e6-997a-87da2480b571",
       "microservice_request_id": "",
       "payload": {
-        "description": "Driver allowances — week 47"
+        "description": "November bills"
       }
     }
   },
   {
     "model": "base.transactionevent",
-    "pk": "e7d057f6-d9b5-47f4-86d7-f5881495bd91",
+    "pk": "30890d51-f67d-498f-8c05-20099395f739",
     "fields": {
-      "created_at": "2026-12-19T07:48:31.647Z",
-      "updated_at": "2026-12-19T07:48:31.647Z",
+      "created_at": "2026-12-29T12:06:39.924Z",
+      "updated_at": "2026-12-29T12:06:39.924Z",
       "aggregate_type": "payment_batch",
-      "aggregate_id": "58689859-65c1-4efd-8173-5ba3c5697a08",
-      "event_type": "batch.submitted",
+      "aggregate_id": "aef1f5d7-571e-400e-b093-b766c6a0371b",
+      "event_type": "batch.settled",
       "from_status": "",
-      "to_status": "PENDING_APPROVAL",
-      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "to_status": "SUCCEEDED",
+      "actor": "0fd55377-8c75-48e6-997a-87da2480b571",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "November bills"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "340469e4-aa6f-47fb-9aa0-9db962271c0b",
+    "fields": {
+      "created_at": "2026-12-29T12:06:38.907Z",
+      "updated_at": "2026-12-29T12:06:38.907Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "f5c32324-a877-4a98-aa61-217d88463f9d",
+      "event_type": "batch.approved",
+      "from_status": "",
+      "to_status": "APPROVED",
+      "actor": "0b93073d-1148-4e58-ac27-f41ea804abf8",
       "microservice_request_id": "",
       "payload": {
         "description": "Supplier payments — November"
@@ -507,16 +164,359 @@
   },
   {
     "model": "base.transactionevent",
-    "pk": "f990a4dc-7332-412c-a0f6-953c9eefdff2",
+    "pk": "356e2bc8-43d9-49a7-8f56-e1334c8ec507",
     "fields": {
-      "created_at": "2026-12-19T07:48:31.653Z",
-      "updated_at": "2026-12-19T07:48:31.653Z",
+      "created_at": "2026-12-29T12:06:39.228Z",
+      "updated_at": "2026-12-29T12:06:39.228Z",
       "aggregate_type": "payment_batch",
-      "aggregate_id": "f29c207d-57b7-4585-b345-cbb9ae072e07",
+      "aggregate_id": "0a490906-9e17-4713-b2d6-1822cef181cc",
+      "event_type": "batch.settled",
+      "from_status": "",
+      "to_status": "SUCCEEDED",
+      "actor": "afc67255-dd8b-44cf-ba5c-338f604edcbf",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "Driver allowances — week 47"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "3a2ea516-8b12-4ce7-92c2-916b005f82ed",
+    "fields": {
+      "created_at": "2026-12-29T12:06:38.569Z",
+      "updated_at": "2026-12-29T12:06:38.569Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "828ec94f-6b38-4fb8-a94a-7ddc670eb683",
+      "event_type": "batch.settled",
+      "from_status": "",
+      "to_status": "SUCCEEDED",
+      "actor": "0b93073d-1148-4e58-ac27-f41ea804abf8",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "November staff wages"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "3e605df8-5acd-42d5-9067-fd8025a14732",
+    "fields": {
+      "created_at": "2026-12-29T12:06:40.150Z",
+      "updated_at": "2026-12-29T12:06:40.150Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "1bdc4e12-0764-4bb3-9e9c-5daaf75fe430",
+      "event_type": "batch.approved",
+      "from_status": "",
+      "to_status": "APPROVED",
+      "actor": "83e94ca9-8e48-4169-bb29-6e4d10ce6310",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "Groceries"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "49aaed04-2060-4561-801b-8fb2b38024aa",
+    "fields": {
+      "created_at": "2026-12-29T12:06:39.535Z",
+      "updated_at": "2026-12-29T12:06:39.535Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "5e48e48d-136c-4f13-88a2-855924b31ac5",
+      "event_type": "batch.approved",
+      "from_status": "",
+      "to_status": "APPROVED",
+      "actor": "afc67255-dd8b-44cf-ba5c-338f604edcbf",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "Driver allowances — week 48"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "4dee7f26-ed3b-4b0b-8c20-6a7b21f95fb5",
+    "fields": {
+      "created_at": "2026-12-29T12:06:38.568Z",
+      "updated_at": "2026-12-29T12:06:38.568Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "828ec94f-6b38-4fb8-a94a-7ddc670eb683",
       "event_type": "batch.submitted",
       "from_status": "",
       "to_status": "PENDING_APPROVAL",
-      "actor": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "actor": "e0902ec3-adb7-4a2d-8955-63eb4f790006",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "November staff wages"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "5618908e-7a01-408d-899e-54d7010f510b",
+    "fields": {
+      "created_at": "2026-12-29T12:06:40.152Z",
+      "updated_at": "2026-12-29T12:06:40.152Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "e2ac7ed5-bbe4-45ac-8fba-9d73220d1d63",
+      "event_type": "batch.settled",
+      "from_status": "",
+      "to_status": "FAILED",
+      "actor": "83e94ca9-8e48-4169-bb29-6e4d10ce6310",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "DStv renewal"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "6b64e028-b75a-434d-b64f-d3e9b5c25299",
+    "fields": {
+      "created_at": "2026-12-29T12:06:40.148Z",
+      "updated_at": "2026-12-29T12:06:40.148Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "f6abbe2c-b2f0-498a-a1f8-8804ef0e2cde",
+      "event_type": "batch.approved",
+      "from_status": "",
+      "to_status": "APPROVED",
+      "actor": "978406df-40fa-4f60-9704-d00ff9ddf285",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "November school fees"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "7d4602cb-9600-497f-9581-969bb1153009",
+    "fields": {
+      "created_at": "2026-12-29T12:06:40.150Z",
+      "updated_at": "2026-12-29T12:06:40.150Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "1bdc4e12-0764-4bb3-9e9c-5daaf75fe430",
+      "event_type": "batch.settled",
+      "from_status": "",
+      "to_status": "SUCCEEDED",
+      "actor": "83e94ca9-8e48-4169-bb29-6e4d10ce6310",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "Groceries"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "7e2fc929-ebee-413d-ac73-760565b9daff",
+    "fields": {
+      "created_at": "2026-12-29T12:06:39.535Z",
+      "updated_at": "2026-12-29T12:06:39.535Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "5e48e48d-136c-4f13-88a2-855924b31ac5",
+      "event_type": "batch.submitted",
+      "from_status": "",
+      "to_status": "PENDING_APPROVAL",
+      "actor": "3742cde4-5f0f-42a0-ae63-ed1a1a4cefed",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "Driver allowances — week 48"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "873001f4-f28b-4171-8192-6b381f6a970f",
+    "fields": {
+      "created_at": "2026-12-29T12:06:39.535Z",
+      "updated_at": "2026-12-29T12:06:39.535Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "5e48e48d-136c-4f13-88a2-855924b31ac5",
+      "event_type": "batch.settled",
+      "from_status": "",
+      "to_status": "FAILED",
+      "actor": "afc67255-dd8b-44cf-ba5c-338f604edcbf",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "Driver allowances — week 48"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "97d37926-01b7-4c61-82c9-aa1e869d77f0",
+    "fields": {
+      "created_at": "2026-12-29T12:06:38.907Z",
+      "updated_at": "2026-12-29T12:06:38.907Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "f5c32324-a877-4a98-aa61-217d88463f9d",
+      "event_type": "batch.submitted",
+      "from_status": "",
+      "to_status": "PENDING_APPROVAL",
+      "actor": "e0902ec3-adb7-4a2d-8955-63eb4f790006",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "Supplier payments — November"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "9da72339-33d1-463d-abb3-6f11681ef035",
+    "fields": {
+      "created_at": "2026-12-29T12:06:38.909Z",
+      "updated_at": "2026-12-29T12:06:38.909Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "cf22f76f-ad5b-418a-a109-0de6cbe0d359",
+      "event_type": "batch.submitted",
+      "from_status": "",
+      "to_status": "PENDING_APPROVAL",
+      "actor": "e0902ec3-adb7-4a2d-8955-63eb4f790006",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "Duplicate wages upload",
+        "reason": "Duplicate of the November wages batch."
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "9e9c63b8-a280-4b0b-9967-483dae308824",
+    "fields": {
+      "created_at": "2026-12-29T12:06:40.151Z",
+      "updated_at": "2026-12-29T12:06:40.151Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "e2ac7ed5-bbe4-45ac-8fba-9d73220d1d63",
+      "event_type": "batch.submitted",
+      "from_status": "",
+      "to_status": "PENDING_APPROVAL",
+      "actor": "83e94ca9-8e48-4169-bb29-6e4d10ce6310",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "DStv renewal"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "a1860379-6ddc-45a8-87cb-be0b31cfab0c",
+    "fields": {
+      "created_at": "2026-12-29T12:06:38.569Z",
+      "updated_at": "2026-12-29T12:06:38.569Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "828ec94f-6b38-4fb8-a94a-7ddc670eb683",
+      "event_type": "batch.approved",
+      "from_status": "",
+      "to_status": "APPROVED",
+      "actor": "0b93073d-1148-4e58-ac27-f41ea804abf8",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "November staff wages"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "baf1d19c-a6ef-4e9b-ab3d-00484596526b",
+    "fields": {
+      "created_at": "2026-12-29T12:06:40.152Z",
+      "updated_at": "2026-12-29T12:06:40.152Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "e2ac7ed5-bbe4-45ac-8fba-9d73220d1d63",
+      "event_type": "batch.approved",
+      "from_status": "",
+      "to_status": "APPROVED",
+      "actor": "83e94ca9-8e48-4169-bb29-6e4d10ce6310",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "DStv renewal"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "cc6f756c-f4f5-4775-884b-bb68918cfe85",
+    "fields": {
+      "created_at": "2026-12-29T12:06:39.227Z",
+      "updated_at": "2026-12-29T12:06:39.227Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "0a490906-9e17-4713-b2d6-1822cef181cc",
+      "event_type": "batch.approved",
+      "from_status": "",
+      "to_status": "APPROVED",
+      "actor": "afc67255-dd8b-44cf-ba5c-338f604edcbf",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "Driver allowances — week 47"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "ce680fbd-df3c-4015-be44-22e8b06ac6d8",
+    "fields": {
+      "created_at": "2026-12-29T12:06:39.924Z",
+      "updated_at": "2026-12-29T12:06:39.924Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "aef1f5d7-571e-400e-b093-b766c6a0371b",
+      "event_type": "batch.approved",
+      "from_status": "",
+      "to_status": "APPROVED",
+      "actor": "0fd55377-8c75-48e6-997a-87da2480b571",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "November bills"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "dc62672d-2e6b-435b-8e5d-eae91548cb9b",
+    "fields": {
+      "created_at": "2026-12-29T12:06:38.050Z",
+      "updated_at": "2026-12-29T12:06:38.050Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "a6b72de3-b552-48c7-b1b0-7d6e77cd3703",
+      "event_type": "batch.submitted",
+      "from_status": "",
+      "to_status": "PENDING_APPROVAL",
+      "actor": "e0902ec3-adb7-4a2d-8955-63eb4f790006",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "October staff wages"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "dde05e88-b820-4f39-9bbc-127f048f0077",
+    "fields": {
+      "created_at": "2026-12-29T12:06:38.050Z",
+      "updated_at": "2026-12-29T12:06:38.050Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "a6b72de3-b552-48c7-b1b0-7d6e77cd3703",
+      "event_type": "batch.settled",
+      "from_status": "",
+      "to_status": "SUCCEEDED",
+      "actor": "0b93073d-1148-4e58-ac27-f41ea804abf8",
+      "microservice_request_id": "",
+      "payload": {
+        "description": "October staff wages"
+      }
+    }
+  },
+  {
+    "model": "base.transactionevent",
+    "pk": "f6d5842f-0836-404a-92a4-24ebdc047bad",
+    "fields": {
+      "created_at": "2026-12-29T12:06:38.911Z",
+      "updated_at": "2026-12-29T12:06:38.911Z",
+      "aggregate_type": "payment_batch",
+      "aggregate_id": "690514fc-8a5e-457c-8b6d-c7e3ce4d1059",
+      "event_type": "batch.submitted",
+      "from_status": "",
+      "to_status": "PENDING_APPROVAL",
+      "actor": "e0902ec3-adb7-4a2d-8955-63eb4f790006",
       "microservice_request_id": "",
       "payload": {
         "description": "December staff wages"
@@ -525,19 +525,19 @@
   },
   {
     "model": "base.transactionevent",
-    "pk": "ffae3cb5-b014-4498-81a2-22ba90eb527e",
+    "pk": "fa5dccb5-a254-4385-b513-fdab8edee263",
     "fields": {
-      "created_at": "2026-12-19T07:48:31.647Z",
-      "updated_at": "2026-12-19T07:48:31.647Z",
+      "created_at": "2026-12-29T12:06:40.148Z",
+      "updated_at": "2026-12-29T12:06:40.148Z",
       "aggregate_type": "payment_batch",
-      "aggregate_id": "58689859-65c1-4efd-8173-5ba3c5697a08",
-      "event_type": "batch.approved",
+      "aggregate_id": "f6abbe2c-b2f0-498a-a1f8-8804ef0e2cde",
+      "event_type": "batch.settled",
       "from_status": "",
-      "to_status": "APPROVED",
-      "actor": "8c008d13-2d9a-4a7d-9813-2e91c629816e",
+      "to_status": "SUCCEEDED",
+      "actor": "978406df-40fa-4f60-9704-d00ff9ddf285",
       "microservice_request_id": "",
       "payload": {
-        "description": "Supplier payments — November"
+        "description": "November school fees"
       }
     }
   }

@@ -1,16 +1,16 @@
 [
   {
     "model": "base.organization",
-    "pk": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba",
+    "pk": "0783b6ae-7345-4826-bca8-3cee95c65958",
     "fields": {
-      "created_at": "2026-12-19T07:48:29.450Z",
-      "updated_at": "2026-12-19T07:48:29.450Z",
-      "name": "Kilimani Heights Management",
-      "slug": "kilimani-heights-management",
-      "registration_number": "PVT-2019-KH8812",
+      "created_at": "2026-12-29T12:06:36.582Z",
+      "updated_at": "2026-12-29T12:06:36.582Z",
+      "name": "Savannah Logistics Ltd",
+      "slug": "savannah-logistics-ltd",
+      "registration_number": "PVT-2021-SL4410",
       "tax_identification_document": "",
       "business_registration_certificate": "",
-      "kyc_status": "VERIFIED",
+      "kyc_status": "PENDING",
       "default_currency": "KES",
       "push_notifications_enabled": true,
       "sms_notifications_enabled": true
@@ -18,16 +18,16 @@
   },
   {
     "model": "base.organization",
-    "pk": "d01b6bac-0955-4662-b6e6-a68f5b808c4d",
+    "pk": "160f393f-3dcd-415a-b808-eb3b71181580",
     "fields": {
-      "created_at": "2026-12-19T07:48:29.480Z",
-      "updated_at": "2026-12-19T07:48:29.480Z",
-      "name": "Savannah Logistics Ltd",
-      "slug": "savannah-logistics-ltd",
-      "registration_number": "PVT-2021-SL4410",
+      "created_at": "2026-12-29T12:06:36.550Z",
+      "updated_at": "2026-12-29T12:06:36.550Z",
+      "name": "Kilimani Heights Management",
+      "slug": "kilimani-heights-management",
+      "registration_number": "PVT-2019-KH8812",
       "tax_identification_document": "",
       "business_registration_certificate": "",
-      "kyc_status": "PENDING",
+      "kyc_status": "VERIFIED",
       "default_currency": "KES",
       "push_notifications_enabled": true,
       "sms_notifications_enabled": true

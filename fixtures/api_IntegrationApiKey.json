@@ -1,45 +1,45 @@
 [
   {
     "model": "api.integrationapikey",
-    "pk": "15dc064d-264c-4aba-8647-aa96da36c168",
+    "pk": "81f446bf-ca2e-4ea9-aa60-83acc283d929",
     "fields": {
-      "created_at": "2026-12-19T07:48:32.885Z",
-      "updated_at": "2026-12-19T07:48:32.885Z",
-      "user": "969a49cb-7ac2-41b6-9f18-31268d22a396",
-      "organization": "d01b6bac-0955-4662-b6e6-a68f5b808c4d",
-      "created_by": "969a49cb-7ac2-41b6-9f18-31268d22a396",
-      "name": "Savannah Logistics Ltd ERP sync",
-      "key_prefix": "rtk_t8DjxSJ5",
-      "key_hash": "f58d56237461871db1c070cba85a8a6e75714fe596d151cfb76b6f278df83d77",
+      "created_at": "2026-12-29T12:06:40.161Z",
+      "updated_at": "2026-12-29T12:06:40.161Z",
+      "user": "52156294-a6e7-4ccf-82a7-47b1cda7572f",
+      "organization": "160f393f-3dcd-415a-b808-eb3b71181580",
+      "created_by": "52156294-a6e7-4ccf-82a7-47b1cda7572f",
+      "name": "Kilimani Heights Management ERP sync",
+      "key_prefix": "rtk_G3bN8tJV",
+      "key_hash": "87cfcf6ec288f8ed0de46c1ecf98a2dc560949445717b20ffa23c85977348c06",
       "scopes": [
         "payees:read",
         "batches:write"
       ],
       "is_active": true,
       "last_used_at": null,
-      "expires_at": "2027-12-19T07:48:32.884Z",
+      "expires_at": "2027-12-29T12:06:40.160Z",
       "revoked_at": null
     }
   },
   {
     "model": "api.integrationapikey",
-    "pk": "c2bcaf9d-c8b4-4bde-80e8-160aa9ba914b",
+    "pk": "c30fd94e-8ba3-4a43-8d4e-3372f60be1e5",
     "fields": {
-      "created_at": "2026-12-19T07:48:32.884Z",
-      "updated_at": "2026-12-19T07:48:32.884Z",
-      "user": "0e004bf2-7294-48d7-8040-45891b513ba9",
-      "organization": "7b28595d-6da8-4e35-9058-0cd2f63cf7ba",
-      "created_by": "0e004bf2-7294-48d7-8040-45891b513ba9",
-      "name": "Kilimani Heights Management ERP sync",
-      "key_prefix": "rtk_OzEfbalS",
-      "key_hash": "f58e22b8aef272d5702e457bf740e18f173198712353caa29df38654af59b1a3",
+      "created_at": "2026-12-29T12:06:40.161Z",
+      "updated_at": "2026-12-29T12:06:40.161Z",
+      "user": "afc67255-dd8b-44cf-ba5c-338f604edcbf",
+      "organization": "0783b6ae-7345-4826-bca8-3cee95c65958",
+      "created_by": "afc67255-dd8b-44cf-ba5c-338f604edcbf",
+      "name": "Savannah Logistics Ltd ERP sync",
+      "key_prefix": "rtk_vBPUoBys",
+      "key_hash": "0d4f27ba5485ab58c74b5d36178ec2548f42446941de5d111d5833a43853bee9",
       "scopes": [
         "payees:read",
         "batches:write"
       ],
       "is_active": true,
       "last_used_at": null,
-      "expires_at": "2027-12-19T07:48:32.884Z",
+      "expires_at": "2027-12-29T12:06:40.161Z",
       "revoked_at": null
     }
   }

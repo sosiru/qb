@@ -1,10 +1,10 @@
 [
   {
     "model": "base.expensecategory",
-    "pk": "00f062f2-3d77-4cfb-962b-7e70c97de074",
+    "pk": "142fe732-8078-4bce-8e5e-760780e955f0",
     "fields": {
-      "created_at": "2026-12-18T06:36:32.630Z",
-      "updated_at": "2026-12-19T07:48:32.349Z",
+      "created_at": "2026-12-29T12:06:30.570Z",
+      "updated_at": "2026-12-29T12:06:39.584Z",
       "name": "Government / Taxes",
       "slug": "government_taxes",
       "description": "Government services, taxes, licenses, and public-service payments.",
@@ -17,26 +17,10 @@
   },
   {
     "model": "base.expensecategory",
-    "pk": "236f9636-2f8c-4e03-b141-75707edfe3ad",
+    "pk": "26dc95ae-6e39-4325-b4ba-5f270c381f3c",
     "fields": {
-      "created_at": "2026-12-18T06:36:32.626Z",
-      "updated_at": "2026-12-19T07:48:32.349Z",
-      "name": "Banking / Loans",
-      "slug": "banking_loans",
-      "description": "Bank repayments, loans, credit facilities, and financial institutions.",
-      "category_type": "PAYMENT",
-      "icon": "landmark",
-      "display_order": 80,
-      "active": true,
-      "is_system_defined": true
-    }
-  },
-  {
-    "model": "base.expensecategory",
-    "pk": "70026eb8-b59b-4f95-b01a-f0ae00e0781a",
-    "fields": {
-      "created_at": "2026-12-18T06:36:32.621Z",
-      "updated_at": "2026-12-19T07:48:32.347Z",
+      "created_at": "2026-12-29T12:06:30.567Z",
+      "updated_at": "2026-12-29T12:06:39.581Z",
       "name": "Mobile / Telecommunications",
       "slug": "mobile_telecommunications",
       "description": "Airtime, mobile network, and telecommunications services.",
@@ -49,58 +33,26 @@
   },
   {
     "model": "base.expensecategory",
-    "pk": "9e0c33c0-bf2b-4752-a745-5ec6cb598d9f",
+    "pk": "2a6c9eeb-08d0-4d9c-9950-b4561332463f",
     "fields": {
-      "created_at": "2026-12-18T06:36:32.636Z",
-      "updated_at": "2026-12-19T07:48:32.351Z",
-      "name": "Transport / Parking",
-      "slug": "transport_parking",
-      "description": "Parking, transport services, and fleet-related recurring payments.",
+      "created_at": "2026-12-29T12:06:30.569Z",
+      "updated_at": "2026-12-29T12:06:39.583Z",
+      "name": "Banking / Loans",
+      "slug": "banking_loans",
+      "description": "Bank repayments, loans, credit facilities, and financial institutions.",
       "category_type": "PAYMENT",
-      "icon": "car",
-      "display_order": 140,
+      "icon": "landmark",
+      "display_order": 80,
       "active": true,
       "is_system_defined": true
     }
   },
   {
     "model": "base.expensecategory",
-    "pk": "b16da216-3c88-4884-adba-9ec37c5bae3c",
+    "pk": "383cffdd-464d-4fc6-bf26-465c5d13f864",
     "fields": {
-      "created_at": "2026-12-18T06:36:32.623Z",
-      "updated_at": "2026-12-19T07:48:32.348Z",
-      "name": "Rent / Property",
-      "slug": "rent_property",
-      "description": "Rent, landlords, property managers, and property service payments.",
-      "category_type": "PAYMENT",
-      "icon": "home",
-      "display_order": 60,
-      "active": true,
-      "is_system_defined": true
-    }
-  },
-  {
-    "model": "base.expensecategory",
-    "pk": "b482743d-3b4b-41d4-b332-c2b808ee860f",
-    "fields": {
-      "created_at": "2026-12-18T06:36:32.638Z",
-      "updated_at": "2026-12-19T07:48:32.351Z",
-      "name": "Professional / Business Services",
-      "slug": "professional_business_services",
-      "description": "Accounting, legal, SaaS, and professional subscriptions.",
-      "category_type": "PAYMENT",
-      "icon": "briefcase-business",
-      "display_order": 150,
-      "active": true,
-      "is_system_defined": true
-    }
-  },
-  {
-    "model": "base.expensecategory",
-    "pk": "b982ceca-4938-433c-926a-845afa9e412d",
-    "fields": {
-      "created_at": "2026-12-18T06:36:32.635Z",
-      "updated_at": "2026-12-19T07:48:32.350Z",
+      "created_at": "2026-12-29T12:06:30.571Z",
+      "updated_at": "2026-12-29T12:06:39.585Z",
       "name": "Healthcare",
       "slug": "healthcare",
       "description": "Hospitals, clinics, medical facilities, and medical subscriptions.",
@@ -113,74 +65,10 @@
   },
   {
     "model": "base.expensecategory",
-    "pk": "bbb6771b-aa96-4266-8047-f31b6b7e7ce8",
+    "pk": "4d7bc02f-9d79-4938-a5d9-8a388e59a857",
     "fields": {
-      "created_at": "2026-12-18T06:36:32.622Z",
-      "updated_at": "2026-12-19T07:48:32.347Z",
-      "name": "TV / Entertainment",
-      "slug": "tv_entertainment",
-      "description": "Pay TV, streaming, and entertainment subscriptions.",
-      "category_type": "PAYMENT",
-      "icon": "tv",
-      "display_order": 50,
-      "active": true,
-      "is_system_defined": true
-    }
-  },
-  {
-    "model": "base.expensecategory",
-    "pk": "c89dadf4-d006-499a-9573-5a3483395282",
-    "fields": {
-      "created_at": "2026-12-18T06:36:32.619Z",
-      "updated_at": "2026-12-19T07:48:32.347Z",
-      "name": "Internet",
-      "slug": "internet",
-      "description": "Home internet, business internet, and fiber providers.",
-      "category_type": "PAYMENT",
-      "icon": "wifi",
-      "display_order": 30,
-      "active": true,
-      "is_system_defined": true
-    }
-  },
-  {
-    "model": "base.expensecategory",
-    "pk": "cbfc0ce3-c061-4b5b-ae00-dc779421b24c",
-    "fields": {
-      "created_at": "2026-12-18T06:36:32.625Z",
-      "updated_at": "2026-12-19T07:48:32.348Z",
-      "name": "Insurance",
-      "slug": "insurance",
-      "description": "Health, motor, life, and general insurance payments.",
-      "category_type": "PAYMENT",
-      "icon": "shield",
-      "display_order": 70,
-      "active": true,
-      "is_system_defined": true
-    }
-  },
-  {
-    "model": "base.expensecategory",
-    "pk": "cfe55d6c-dac0-42a5-9cb8-a0cb1ceb2acc",
-    "fields": {
-      "created_at": "2026-12-18T06:36:32.628Z",
-      "updated_at": "2026-12-19T07:48:32.349Z",
-      "name": "School / Education",
-      "slug": "education",
-      "description": "School fees, colleges, universities, and education payments.",
-      "category_type": "PAYMENT",
-      "icon": "graduation-cap",
-      "display_order": 90,
-      "active": true,
-      "is_system_defined": true
-    }
-  },
-  {
-    "model": "base.expensecategory",
-    "pk": "d036a52d-6b2e-4bb2-9af8-fe5f6adff78d",
-    "fields": {
-      "created_at": "2026-12-18T06:36:32.616Z",
-      "updated_at": "2026-12-19T07:48:32.346Z",
+      "created_at": "2026-12-29T12:06:30.565Z",
+      "updated_at": "2026-12-29T12:06:39.580Z",
       "name": "Electricity",
       "slug": "electricity",
       "description": "Electricity providers and power bills.",
@@ -193,26 +81,74 @@
   },
   {
     "model": "base.expensecategory",
-    "pk": "d6408921-2549-4cab-bf53-c1512ed0d0b3",
+    "pk": "4fb1ec11-9513-413a-bd52-71d0f6edf3c3",
     "fields": {
-      "created_at": "2026-12-18T06:36:32.631Z",
-      "updated_at": "2026-12-19T07:48:32.350Z",
-      "name": "Security Services",
-      "slug": "security_services",
-      "description": "Home security, business security, and alarm monitoring.",
+      "created_at": "2026-12-29T12:06:30.568Z",
+      "updated_at": "2026-12-29T12:06:39.583Z",
+      "name": "Insurance",
+      "slug": "insurance",
+      "description": "Health, motor, life, and general insurance payments.",
       "category_type": "PAYMENT",
-      "icon": "lock",
-      "display_order": 110,
+      "icon": "shield",
+      "display_order": 70,
       "active": true,
       "is_system_defined": true
     }
   },
   {
     "model": "base.expensecategory",
-    "pk": "e5040004-418e-45e6-ac62-943496fa9249",
+    "pk": "778e41d2-2534-4afd-90f5-e66918e8a665",
     "fields": {
-      "created_at": "2026-12-18T06:36:32.633Z",
-      "updated_at": "2026-12-19T07:48:32.350Z",
+      "created_at": "2026-12-29T12:06:30.567Z",
+      "updated_at": "2026-12-29T12:06:39.582Z",
+      "name": "TV / Entertainment",
+      "slug": "tv_entertainment",
+      "description": "Pay TV, streaming, and entertainment subscriptions.",
+      "category_type": "PAYMENT",
+      "icon": "tv",
+      "display_order": 50,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "pk": "a6f9ae0e-c1de-45ca-98e4-0e1ef2150ff9",
+    "fields": {
+      "created_at": "2026-12-29T12:06:30.569Z",
+      "updated_at": "2026-12-29T12:06:39.583Z",
+      "name": "School / Education",
+      "slug": "education",
+      "description": "School fees, colleges, universities, and education payments.",
+      "category_type": "PAYMENT",
+      "icon": "graduation-cap",
+      "display_order": 90,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "pk": "b19c374a-c9b8-483a-b523-9270210c9d9c",
+    "fields": {
+      "created_at": "2026-12-29T12:06:30.568Z",
+      "updated_at": "2026-12-29T12:06:39.582Z",
+      "name": "Rent / Property",
+      "slug": "rent_property",
+      "description": "Rent, landlords, property managers, and property service payments.",
+      "category_type": "PAYMENT",
+      "icon": "home",
+      "display_order": 60,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "pk": "b84219bc-03b8-4810-bda8-54cca23d4fbd",
+    "fields": {
+      "created_at": "2026-12-29T12:06:30.571Z",
+      "updated_at": "2026-12-29T12:06:39.585Z",
       "name": "Waste Management",
       "slug": "waste_management",
       "description": "Garbage collection, disposal, and environmental services.",
@@ -225,16 +161,80 @@
   },
   {
     "model": "base.expensecategory",
-    "pk": "f73a9c9f-ee91-4651-be93-aa163e00ce24",
+    "pk": "c3cd087a-bffe-43dc-8d47-a1079b562bd2",
     "fields": {
-      "created_at": "2026-12-18T06:36:32.618Z",
-      "updated_at": "2026-12-19T07:48:32.346Z",
+      "created_at": "2026-12-29T12:06:30.566Z",
+      "updated_at": "2026-12-29T12:06:39.581Z",
       "name": "Water",
       "slug": "water",
       "description": "Water utilities and county water providers.",
       "category_type": "PAYMENT",
       "icon": "droplets",
       "display_order": 20,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "pk": "c542cd9d-fdfd-44f8-b319-a0159c8f4bf7",
+    "fields": {
+      "created_at": "2026-12-29T12:06:30.570Z",
+      "updated_at": "2026-12-29T12:06:39.584Z",
+      "name": "Security Services",
+      "slug": "security_services",
+      "description": "Home security, business security, and alarm monitoring.",
+      "category_type": "PAYMENT",
+      "icon": "lock",
+      "display_order": 110,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "pk": "e1e9319e-b582-4f7b-bb17-b95df63802b4",
+    "fields": {
+      "created_at": "2026-12-29T12:06:30.573Z",
+      "updated_at": "2026-12-29T12:06:39.586Z",
+      "name": "Professional / Business Services",
+      "slug": "professional_business_services",
+      "description": "Accounting, legal, SaaS, and professional subscriptions.",
+      "category_type": "PAYMENT",
+      "icon": "briefcase-business",
+      "display_order": 150,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "pk": "f86086b5-8288-4afc-b498-32e94ebbcfdf",
+    "fields": {
+      "created_at": "2026-12-29T12:06:30.566Z",
+      "updated_at": "2026-12-29T12:06:39.581Z",
+      "name": "Internet",
+      "slug": "internet",
+      "description": "Home internet, business internet, and fiber providers.",
+      "category_type": "PAYMENT",
+      "icon": "wifi",
+      "display_order": 30,
+      "active": true,
+      "is_system_defined": true
+    }
+  },
+  {
+    "model": "base.expensecategory",
+    "pk": "faf04c83-dbfb-4ab0-8cfb-c80177ada52d",
+    "fields": {
+      "created_at": "2026-12-29T12:06:30.572Z",
+      "updated_at": "2026-12-29T12:06:39.585Z",
+      "name": "Transport / Parking",
+      "slug": "transport_parking",
+      "description": "Parking, transport services, and fleet-related recurring payments.",
+      "category_type": "PAYMENT",
+      "icon": "car",
+      "display_order": 140,
       "active": true,
       "is_system_defined": true
     }

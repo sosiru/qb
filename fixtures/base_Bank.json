@@ -1,0 +1,704 @@
+[
+  {
+    "model": "base.bank",
+    "pk": "1a1ce4d8-9c5f-475e-9c29-d8371a00637e",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.206Z",
+      "updated_at": "2026-12-29T12:06:33.854Z",
+      "name": "Stanbic Bank Kenya Limited",
+      "short_name": "Stanbic",
+      "code": "31",
+      "paybill_number": "600100",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": 13,
+      "account_max_length": 13,
+      "source_url": "https://www.stanbicbank.co.ke/static_file/Kenya/Downloadable%20files/Downloads/newspaper-advert-motor-vehicles-for-sale.pdf",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "1fbb3c97-2a75-475b-b261-b77181c98361",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.027Z",
+      "updated_at": "2026-12-29T12:06:33.843Z",
+      "name": "Development Bank of Kenya Limited",
+      "short_name": "DBK",
+      "code": "59",
+      "paybill_number": "",
+      "paybill_verified": false,
+      "account_format": "",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.devbank.com/service/mobile-banking",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "26aa692a-dd24-468b-bf63-e6445509a348",
+    "fields": {
+      "created_at": "2026-12-29T12:06:32.979Z",
+      "updated_at": "2026-12-29T12:06:33.839Z",
+      "name": "Bank of Baroda (Kenya) Limited",
+      "short_name": "Bank of Baroda",
+      "code": "06",
+      "paybill_number": "902363",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.bankofbarodakenya.co.ke/digital-banking/mobile-banking",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "280d4a8e-2752-41f4-b9cb-0da739f0806c",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.232Z",
+      "updated_at": "2026-12-29T12:06:33.856Z",
+      "name": "Victoria Commercial Bank PLC",
+      "short_name": "Victoria Bank",
+      "code": "54",
+      "paybill_number": "842100",
+      "paybill_verified": true,
+      "account_format": "Account number to be credited",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://victoriabank.co.ke/FAQs",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "2812778a-07a7-4a3c-8a7c-b14ebaf73b78",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.153Z",
+      "updated_at": "2026-12-29T12:06:33.850Z",
+      "name": "NCBA Bank Kenya PLC",
+      "short_name": "NCBA",
+      "code": "07",
+      "paybill_number": "880100",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://ncbagroup.com/ke/for-business/payment-solutions/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "2bd0cd0a-bdf5-40fa-9dd7-1b5ed8107124",
+    "fields": {
+      "created_at": "2026-12-29T12:06:32.994Z",
+      "updated_at": "2026-12-29T12:06:33.840Z",
+      "name": "Citibank N.A Kenya",
+      "short_name": "Citibank",
+      "code": "16",
+      "paybill_number": "",
+      "paybill_verified": false,
+      "account_format": "",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.citigroup.com/rcs/citigpa/akpublic/storage/public/key_fact_statements_account_kenya.pdf",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "2fe1ad14-1a19-4cc2-b489-a215591e2fe6",
+    "fields": {
+      "created_at": "2026-12-29T12:06:32.950Z",
+      "updated_at": "2026-12-29T12:06:33.837Z",
+      "name": "ABSA Bank Kenya PLC",
+      "short_name": "Absa",
+      "code": "03",
+      "paybill_number": "303030",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.absabank.co.ke/media-centre/press-releases/absa-bank-kenya-plc-statement-on-coronavirus/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "34966187-7244-42e0-912f-9b4502afa0d0",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.133Z",
+      "updated_at": "2026-12-29T12:06:33.849Z",
+      "name": "M-Oriental Bank Limited",
+      "short_name": "M Oriental Bank",
+      "code": "14",
+      "paybill_number": "986500",
+      "paybill_verified": true,
+      "account_format": "Complete bank account number (13 digits)",
+      "account_min_length": 13,
+      "account_max_length": 13,
+      "source_url": "https://www.moriental.co.ke/personal-m-pesa-paybill/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "38827afc-d28b-4a13-aa6e-10a977a752a2",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.119Z",
+      "updated_at": "2026-12-29T12:06:33.848Z",
+      "name": "KCB Bank Kenya Limited",
+      "short_name": "KCB",
+      "code": "01",
+      "paybill_number": "522522",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://ke.kcbgroup.com/products/kcb-mobi-chama",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "3f4f7d8e-650a-49d5-9669-e00e9865ff44",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.097Z",
+      "updated_at": "2026-12-29T12:06:33.847Z",
+      "name": "Habib Bank A.G Zurich",
+      "short_name": "Habib Bank",
+      "code": "17",
+      "paybill_number": "570425",
+      "paybill_verified": true,
+      "account_format": "LAST SIX DIGITS of the bank account number (not the full number)",
+      "account_min_length": 6,
+      "account_max_length": 6,
+      "source_url": "https://habibbank.com/ke/blogs/a-guide-to-making-m-pesa-payments/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "4b0a1659-67d7-46d9-a9e7-2078a6340190",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.050Z",
+      "updated_at": "2026-12-29T12:06:33.844Z",
+      "name": "Ecobank Kenya Limited",
+      "short_name": "Ecobank",
+      "code": "43",
+      "paybill_number": "700201",
+      "paybill_verified": false,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://paybillke.com/paybill/ecobank-kenya",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "57336117-c991-46df-98a9-be58f61f09cf",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.075Z",
+      "updated_at": "2026-12-29T12:06:33.845Z",
+      "name": "Guaranty Trust Bank (K) Ltd",
+      "short_name": "GTBank",
+      "code": "53",
+      "paybill_number": "910200",
+      "paybill_verified": true,
+      "account_format": "Full KES account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.gtbank.co.ke/personal-banking/services/e-banking/910200",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "5b43072e-3267-4813-bf81-0dca8c4debca",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.140Z",
+      "updated_at": "2026-12-29T12:06:33.850Z",
+      "name": "Middle East Bank (K) Limited",
+      "short_name": "Middle East Bank",
+      "code": "18",
+      "paybill_number": "839900",
+      "paybill_verified": false,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://biznakenya.com/m-pesa-paybill-numbers-for-banks-in-kenya/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "5d7591c5-d79e-47d6-800c-aada9e952d51",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.167Z",
+      "updated_at": "2026-12-29T12:06:33.851Z",
+      "name": "Premier Bank Kenya Limited",
+      "short_name": "Premier Bank",
+      "code": "74",
+      "paybill_number": "919700",
+      "paybill_verified": true,
+      "account_format": "Bank account number (10 digits)",
+      "account_min_length": 10,
+      "account_max_length": 10,
+      "source_url": "https://premierbank.ke/faq",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "5e6e50a1-9a1e-4d8b-8893-50910487ff9a",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.175Z",
+      "updated_at": "2026-12-29T12:06:33.852Z",
+      "name": "Prime Bank Limited",
+      "short_name": "Prime Bank",
+      "code": "10",
+      "paybill_number": "982800",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://primebank.co.ke/cash-2-bank",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "602d2d7b-4c22-4b0c-a6e7-0ad3035a8349",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.059Z",
+      "updated_at": "2026-12-29T12:06:33.844Z",
+      "name": "Equity Bank Kenya Limited",
+      "short_name": "Equity",
+      "code": "68",
+      "paybill_number": "247247",
+      "paybill_verified": true,
+      "account_format": "Official help centre says Equitel phone number; third parties say Equity bank account number also accepted",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://equity.custhelp.com/app/answers/detail/a_id/600",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "6076f3f8-5fe0-4fb8-9d65-df366f1e8428",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.013Z",
+      "updated_at": "2026-12-29T12:06:33.842Z",
+      "name": "Consolidated Bank of Kenya Limited",
+      "short_name": "Consolidated Bank",
+      "code": "23",
+      "paybill_number": "508400",
+      "paybill_verified": true,
+      "account_format": "Destination account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://consolidated-bank.com/mobile-banking.php",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "74da2bb3-0f49-4936-b20c-a3d39e3e6f73",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.159Z",
+      "updated_at": "2026-12-29T12:06:33.851Z",
+      "name": "Paramount Bank Limited",
+      "short_name": "Paramount Bank",
+      "code": "50",
+      "paybill_number": "907950",
+      "paybill_verified": true,
+      "account_format": "Bank account number (12 digits)",
+      "account_min_length": 12,
+      "account_max_length": 12,
+      "source_url": "https://paramountbank.co.ke/digital-banking/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "7d0fecad-8f44-4318-8c84-9d07883f1f9d",
+    "fields": {
+      "created_at": "2026-12-29T12:06:32.957Z",
+      "updated_at": "2026-12-29T12:06:33.838Z",
+      "name": "Access Bank (Kenya) PLC",
+      "short_name": "Access Bank",
+      "code": "26",
+      "paybill_number": "862862",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://kenya.accessbankplc.com/access/media/documents/Products-Key-Fact.pdf?ext=.pdf",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "839be115-fd85-4f12-ab36-b5775b59ddf8",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.126Z",
+      "updated_at": "2026-12-29T12:06:33.849Z",
+      "name": "Kingdom Bank Limited",
+      "short_name": "Kingdom Bank",
+      "code": "51",
+      "paybill_number": "529901",
+      "paybill_verified": false,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.kingdombankltd.co.ke/dubai-business-trip-2025/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "8598125d-5840-4e95-9573-a47a4d4924a2",
+    "fields": {
+      "created_at": "2026-12-29T12:06:32.971Z",
+      "updated_at": "2026-12-29T12:06:33.839Z",
+      "name": "Bank of Africa Kenya Limited",
+      "short_name": "Bank of Africa",
+      "code": "19",
+      "paybill_number": "972900",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://boakenya.com/digital-banking/mobile-banking/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "863a7e10-5783-42f7-927d-bbdee2654384",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.223Z",
+      "updated_at": "2026-12-29T12:06:33.856Z",
+      "name": "UBA Kenya Bank Limited",
+      "short_name": "UBA Kenya",
+      "code": "76",
+      "paybill_number": "559900",
+      "paybill_verified": false,
+      "account_format": "Bank account number",
+      "account_min_length": 10,
+      "account_max_length": 10,
+      "source_url": "https://paybillke.com/paybill/uba-kenya",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "86b91aad-20ed-4c15-b7a7-cb08ce875a9a",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.020Z",
+      "updated_at": "2026-12-29T12:06:33.842Z",
+      "name": "Credit Bank PLC",
+      "short_name": "Credit Bank",
+      "code": "25",
+      "paybill_number": "972700",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://creditbank.co.ke/salary-account/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "88d420d2-f00c-400f-b24f-1ebd57ef4ea5",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.090Z",
+      "updated_at": "2026-12-29T12:06:33.846Z",
+      "name": "Gulf African Bank Limited",
+      "short_name": "Gulf African Bank",
+      "code": "72",
+      "paybill_number": "985050",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://gulfafricanbank.com/mpesa-paybill-number/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "896c43e1-d183-402e-a263-811a9c4dee2a",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.007Z",
+      "updated_at": "2026-12-29T12:06:33.841Z",
+      "name": "Commercial International Bank (CIB) Kenya Limited",
+      "short_name": "CIB Kenya",
+      "code": "65",
+      "paybill_number": "961610",
+      "paybill_verified": true,
+      "account_format": "Bank account number (10 digits, e.g. 0101010101)",
+      "account_min_length": 10,
+      "account_max_length": 10,
+      "source_url": "https://cibke.com/contact-us/ways-to-bank/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "9adcc599-2d55-421e-945e-421f06a90fb1",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.033Z",
+      "updated_at": "2026-12-29T12:06:33.843Z",
+      "name": "Diamond Trust Bank Kenya Limited",
+      "short_name": "DTB",
+      "code": "63",
+      "paybill_number": "516600",
+      "paybill_verified": true,
+      "account_format": "Bank account number (10 digits)",
+      "account_min_length": 10,
+      "account_max_length": 10,
+      "source_url": "https://dtbk.dtbafrica.com/faqs",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "9f5b3662-8617-4961-aa44-5bd77d55fb1d",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.000Z",
+      "updated_at": "2026-12-29T12:06:33.841Z",
+      "name": "Co-operative Bank of Kenya Limited",
+      "short_name": "Co-op Bank",
+      "code": "11",
+      "paybill_number": "400200",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": 14,
+      "account_max_length": 14,
+      "source_url": "https://www.co-opbank.co.ke/ways_to_bank/paybill-400200/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "ae8fbcc9-4760-40f2-a099-f9c55e904341",
+    "fields": {
+      "created_at": "2026-12-29T12:06:32.987Z",
+      "updated_at": "2026-12-29T12:06:33.840Z",
+      "name": "Bank of India",
+      "short_name": "Bank of India",
+      "code": "05",
+      "paybill_number": "",
+      "paybill_verified": false,
+      "account_format": "",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.kba.co.ke/bank-branch-code/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "b503ac7f-ebbe-4ac8-9159-266c53e97bf9",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.147Z",
+      "updated_at": "2026-12-29T12:06:33.850Z",
+      "name": "National Bank of Kenya Limited",
+      "short_name": "NBK",
+      "code": "12",
+      "paybill_number": "625625",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://nationalbank.co.ke/ways-of-banking/mobile-banking",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "d1321277-c1f9-4e79-9f4c-f946feba617b",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.105Z",
+      "updated_at": "2026-12-29T12:06:33.847Z",
+      "name": "HFCB Limited",
+      "short_name": "HFCB",
+      "code": "61",
+      "paybill_number": "100400",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://hfcb.co.ke/hfcb-whizz",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "d1fbf985-ee07-4381-8a15-8762af9ec1a3",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.198Z",
+      "updated_at": "2026-12-29T12:06:33.854Z",
+      "name": "Spire Bank Ltd",
+      "short_name": "Spire Bank",
+      "code": "49",
+      "paybill_number": "",
+      "paybill_verified": false,
+      "account_format": "",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.kba.co.ke/bank-branch-code/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "d8b64158-6205-470e-a81a-149fc14d7834",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.214Z",
+      "updated_at": "2026-12-29T12:06:33.855Z",
+      "name": "Standard Chartered Bank Kenya Limited",
+      "short_name": "Standard Chartered",
+      "code": "02",
+      "paybill_number": "329329",
+      "paybill_verified": true,
+      "account_format": "Bank account number (13 digits)",
+      "account_min_length": 13,
+      "account_max_length": 13,
+      "source_url": "https://www.sc.com/ke/faqs-ways-to-bank/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "dd41ea39-734a-4ea2-92b4-4551225ccd57",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.044Z",
+      "updated_at": "2026-12-29T12:06:33.844Z",
+      "name": "DIB Bank Kenya Limited",
+      "short_name": "DIB Bank",
+      "code": "75",
+      "paybill_number": "342342",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.dibkenya.co.ke/FAQs",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "e2589249-32c0-486b-b0e4-3a098142a4f1",
+    "fields": {
+      "created_at": "2026-12-29T12:06:32.964Z",
+      "updated_at": "2026-12-29T12:06:33.838Z",
+      "name": "African Banking Corporation Limited",
+      "short_name": "ABC Bank",
+      "code": "35",
+      "paybill_number": "111777",
+      "paybill_verified": false,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://www.abcthebank.com/account-to-mpesa-mpesa-to-account-transfers/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "e4726c89-3596-40a7-8d78-42799f53367d",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.083Z",
+      "updated_at": "2026-12-29T12:06:33.846Z",
+      "name": "Guardian Bank Limited",
+      "short_name": "Guardian Bank",
+      "code": "55",
+      "paybill_number": "344500",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://guardian-bank.com/wp-content/uploads/2026/05/TARIFF-GUIDE-MAY-2026.pdf",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "eaf0a585-2bf4-453d-8d42-27400fb30bdb",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.183Z",
+      "updated_at": "2026-12-29T12:06:33.853Z",
+      "name": "SBM Bank Kenya Limited",
+      "short_name": "SBM Bank",
+      "code": "60",
+      "paybill_number": "552800",
+      "paybill_verified": true,
+      "account_format": "Bank account number (13 digits)",
+      "account_min_length": 13,
+      "account_max_length": 13,
+      "source_url": "https://www.sbmbank.co.ke/faqs/category/pebbleaccount",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "ed325089-08f4-4364-b6a0-421b6ba22328",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.113Z",
+      "updated_at": "2026-12-29T12:06:33.848Z",
+      "name": "I&M Bank Limited",
+      "short_name": "I&M Bank",
+      "code": "57",
+      "paybill_number": "542542",
+      "paybill_verified": true,
+      "account_format": "Bank account number (14 digits)",
+      "account_min_length": 14,
+      "account_max_length": 14,
+      "source_url": "https://www.imbankgroup.com/ke/funds-transfer/mpesa/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "f4f92d88-d011-48b9-8f7a-49fb42cccc3f",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.191Z",
+      "updated_at": "2026-12-29T12:06:33.853Z",
+      "name": "Sidian Bank Limited",
+      "short_name": "Sidian Bank",
+      "code": "66",
+      "paybill_number": "111999",
+      "paybill_verified": true,
+      "account_format": "Bank account number",
+      "account_min_length": null,
+      "account_max_length": null,
+      "source_url": "https://sidianbank.co.ke/faqs/",
+      "active": true
+    }
+  },
+  {
+    "model": "base.bank",
+    "pk": "f64f302e-2ab8-4fe8-93f1-a3757958083b",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.067Z",
+      "updated_at": "2026-12-29T12:06:33.845Z",
+      "name": "Family Bank Limited",
+      "short_name": "Family Bank",
+      "code": "70",
+      "paybill_number": "222111",
+      "paybill_verified": true,
+      "account_format": "Full bank account number (12 digits)",
+      "account_min_length": 12,
+      "account_max_length": 12,
+      "source_url": "https://familybank.co.ke/?ways-to-bank=m-pesa",
+      "active": true
+    }
+  }
+]

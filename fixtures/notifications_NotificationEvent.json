@@ -1,76 +1,24 @@
 [
   {
     "model": "notifications.notificationevent",
-    "pk": "04802655-6457-480d-b0f2-b34b0b467911",
+    "pk": "135fd914-c0c3-490a-be79-ca91aadfad37",
     "fields": {
-      "created_at": "2026-11-29T08:26:00Z",
-      "updated_at": "2026-12-19T07:48:32.879Z",
-      "user": "93f49013-5960-40a8-bb16-2c39aa1d5dac",
+      "created_at": "2026-12-17T08:05:00Z",
+      "updated_at": "2026-12-29T12:06:40.157Z",
+      "user": "978406df-40fa-4f60-9704-d00ff9ddf285",
       "template": null,
       "channel": "IN_APP",
-      "event_type": "BATCH_REJECTED",
+      "event_type": "WALLET_TOPUP_COMPLETED",
       "status": "SENT",
-      "scheduled_for": "2026-11-29T08:26:00Z",
-      "sent_at": "2026-11-29T08:26:00Z",
-      "read_at": "2026-11-29T11:26:00Z",
-      "unique_identifier": "",
-      "recipients": [
-        "254711000002"
-      ],
-      "context": {
-        "message": "Faith Mwangi rejected “Duplicate wages upload”."
-      },
-      "provider_response": {},
-      "attempts": 0,
-      "last_error": ""
-    }
-  },
-  {
-    "model": "notifications.notificationevent",
-    "pk": "52bddd09-e603-4615-9848-58e7bb9d81dc",
-    "fields": {
-      "created_at": "2026-12-01T08:20:00Z",
-      "updated_at": "2026-12-19T07:48:32.880Z",
-      "user": "969a49cb-7ac2-41b6-9f18-31268d22a396",
-      "template": null,
-      "channel": "IN_APP",
-      "event_type": "WALLET_LOW",
-      "status": "SENT",
-      "scheduled_for": "2026-12-01T08:20:00Z",
-      "sent_at": "2026-12-01T08:20:00Z",
-      "read_at": "2026-12-01T11:20:00Z",
-      "unique_identifier": "",
-      "recipients": [
-        "254722000001"
-      ],
-      "context": {
-        "message": "Savannah Logistics wallet is below KES 50,000."
-      },
-      "provider_response": {},
-      "attempts": 0,
-      "last_error": ""
-    }
-  },
-  {
-    "model": "notifications.notificationevent",
-    "pk": "6a816dcb-54c0-42c5-bdfe-3df80d6ac7ca",
-    "fields": {
-      "created_at": "2026-11-19T08:53:00Z",
-      "updated_at": "2026-12-19T07:48:32.881Z",
-      "user": "452e2736-a8ac-40a0-94f7-4c48a4c3dfb5",
-      "template": "ff6b97f3-9f89-4747-97d0-cba6de6f9a96",
-      "channel": "IN_APP",
-      "event_type": "PRODUCT_UPDATE",
-      "status": "SENT",
-      "scheduled_for": "2026-11-19T08:53:00Z",
-      "sent_at": "2026-11-19T08:53:00Z",
-      "read_at": "2026-11-19T11:53:00Z",
+      "scheduled_for": "2026-12-17T08:05:00Z",
+      "sent_at": "2026-12-17T08:05:00Z",
+      "read_at": "2026-12-17T11:05:00Z",
       "unique_identifier": "",
       "recipients": [
         "254733000003"
       ],
       "context": {
-        "message": "You can now pay school fees on a schedule."
+        "message": "KES 9,500 added to your wallet."
       },
       "provider_response": {},
       "attempts": 0,
@@ -79,69 +27,17 @@
   },
   {
     "model": "notifications.notificationevent",
-    "pk": "6fbe386a-359c-4c1b-9c59-b1d7ec3f306a",
+    "pk": "374a4feb-a4d2-484e-be77-b87a9efdd3ec",
     "fields": {
-      "created_at": "2026-12-16T08:37:00Z",
-      "updated_at": "2026-12-19T07:48:32.881Z",
-      "user": "5204160b-1b11-435a-bdff-3d65c64f607d",
-      "template": null,
-      "channel": "IN_APP",
-      "event_type": "PAYMENT_FAILURE",
-      "status": "SENT",
-      "scheduled_for": "2026-12-16T08:37:00Z",
-      "sent_at": "2026-12-16T08:37:00Z",
-      "read_at": null,
-      "unique_identifier": "",
-      "recipients": [
-        "254733000002"
-      ],
-      "context": {
-        "message": "DStv renewal failed: the M-Pesa prompt was cancelled."
-      },
-      "provider_response": {},
-      "attempts": 0,
-      "last_error": ""
-    }
-  },
-  {
-    "model": "notifications.notificationevent",
-    "pk": "931d6eed-6c74-4503-92fe-d981058e3c4d",
-    "fields": {
-      "created_at": "2026-12-18T08:17:00Z",
-      "updated_at": "2026-12-19T07:48:32.877Z",
-      "user": "8c008d13-2d9a-4a7d-9813-2e91c629816e",
-      "template": null,
-      "channel": "IN_APP",
-      "event_type": "APPROVAL_REQUEST",
-      "status": "SENT",
-      "scheduled_for": "2026-12-18T08:17:00Z",
-      "sent_at": "2026-12-18T08:17:00Z",
-      "read_at": null,
-      "unique_identifier": "",
-      "recipients": [
-        "254711000003"
-      ],
-      "context": {
-        "message": "Brian Otieno submitted “December staff wages” (KES 158,700) for your approval."
-      },
-      "provider_response": {},
-      "attempts": 0,
-      "last_error": ""
-    }
-  },
-  {
-    "model": "notifications.notificationevent",
-    "pk": "a0f01b5c-8205-4922-a85b-b5d042e8ebcb",
-    "fields": {
-      "created_at": "2026-12-17T08:40:00Z",
-      "updated_at": "2026-12-19T07:48:32.880Z",
-      "user": "eb16b7b6-7a42-4144-9964-248fecb06afb",
+      "created_at": "2026-12-27T08:40:00Z",
+      "updated_at": "2026-12-29T12:06:40.155Z",
+      "user": "0fd55377-8c75-48e6-997a-87da2480b571",
       "template": null,
       "channel": "IN_APP",
       "event_type": "T_MINUS_3",
       "status": "SENT",
-      "scheduled_for": "2026-12-17T08:40:00Z",
-      "sent_at": "2026-12-17T08:40:00Z",
+      "scheduled_for": "2026-12-27T08:40:00Z",
+      "sent_at": "2026-12-27T08:40:00Z",
       "read_at": null,
       "unique_identifier": "",
       "recipients": [
@@ -157,24 +53,24 @@
   },
   {
     "model": "notifications.notificationevent",
-    "pk": "a4e6a0d4-ce8f-4a30-b717-dcf87a9dbbcf",
+    "pk": "5726a3e4-57b7-4e98-bfc5-c9d7113e6d73",
     "fields": {
-      "created_at": "2026-12-01T08:08:00Z",
-      "updated_at": "2026-12-19T07:48:32.880Z",
-      "user": "eb16b7b6-7a42-4144-9964-248fecb06afb",
+      "created_at": "2026-12-11T08:20:00Z",
+      "updated_at": "2026-12-29T12:06:40.154Z",
+      "user": "afc67255-dd8b-44cf-ba5c-338f604edcbf",
       "template": null,
       "channel": "IN_APP",
-      "event_type": "PAYMENT_SUCCESS",
+      "event_type": "WALLET_LOW",
       "status": "SENT",
-      "scheduled_for": "2026-12-01T08:08:00Z",
-      "sent_at": "2026-12-01T08:08:00Z",
-      "read_at": "2026-12-01T11:08:00Z",
+      "scheduled_for": "2026-12-11T08:20:00Z",
+      "sent_at": "2026-12-11T08:20:00Z",
+      "read_at": "2026-12-11T11:20:00Z",
       "unique_identifier": "",
       "recipients": [
-        "254733000001"
+        "254722000001"
       ],
       "context": {
-        "message": "Home electricity — KES 2,500 paid. Token sent by SMS."
+        "message": "Savannah Logistics wallet is below KES 50,000."
       },
       "provider_response": {},
       "attempts": 0,
@@ -183,43 +79,121 @@
   },
   {
     "model": "notifications.notificationevent",
-    "pk": "a9eafa06-0ab1-40e3-9b7f-2f2143c60ff5",
+    "pk": "6b0eb94b-98f2-4720-a736-8c48783b18a7",
     "fields": {
-      "created_at": "2026-11-27T08:34:00Z",
-      "updated_at": "2026-12-19T07:48:32.878Z",
-      "user": "0e004bf2-7294-48d7-8040-45891b513ba9",
-      "template": null,
-      "channel": "IN_APP",
-      "event_type": "BATCH_APPROVED",
-      "status": "SENT",
-      "scheduled_for": "2026-11-27T08:34:00Z",
-      "sent_at": "2026-11-27T08:34:00Z",
-      "read_at": "2026-11-27T11:34:00Z",
-      "unique_identifier": "",
-      "recipients": [
-        "254711000001"
-      ],
-      "context": {
-        "message": "“November staff wages” was approved and paid to 5 recipients."
-      },
-      "provider_response": {},
-      "attempts": 0,
-      "last_error": ""
-    }
-  },
-  {
-    "model": "notifications.notificationevent",
-    "pk": "b72271e4-41ba-4abc-91ef-66a48accc006",
-    "fields": {
-      "created_at": "2026-12-04T08:30:00Z",
-      "updated_at": "2026-12-19T07:48:32.878Z",
-      "user": "0e004bf2-7294-48d7-8040-45891b513ba9",
+      "created_at": "2026-12-26T08:37:00Z",
+      "updated_at": "2026-12-29T12:06:40.156Z",
+      "user": "83e94ca9-8e48-4169-bb29-6e4d10ce6310",
       "template": null,
       "channel": "IN_APP",
       "event_type": "PAYMENT_FAILURE",
       "status": "SENT",
-      "scheduled_for": "2026-12-04T08:30:00Z",
-      "sent_at": "2026-12-04T08:30:00Z",
+      "scheduled_for": "2026-12-26T08:37:00Z",
+      "sent_at": "2026-12-26T08:37:00Z",
+      "read_at": null,
+      "unique_identifier": "",
+      "recipients": [
+        "254733000002"
+      ],
+      "context": {
+        "message": "DStv renewal failed: the M-Pesa prompt was cancelled."
+      },
+      "provider_response": {},
+      "attempts": 0,
+      "last_error": ""
+    }
+  },
+  {
+    "model": "notifications.notificationevent",
+    "pk": "870812ff-8666-4d82-8508-f90a2dfb95bc",
+    "fields": {
+      "created_at": "2026-11-29T08:53:00Z",
+      "updated_at": "2026-12-29T12:06:40.157Z",
+      "user": "978406df-40fa-4f60-9704-d00ff9ddf285",
+      "template": "c0dfc2e3-62a4-492a-a4b3-8c13775ffed6",
+      "channel": "IN_APP",
+      "event_type": "PRODUCT_UPDATE",
+      "status": "SENT",
+      "scheduled_for": "2026-11-29T08:53:00Z",
+      "sent_at": "2026-11-29T08:53:00Z",
+      "read_at": "2026-11-29T11:53:00Z",
+      "unique_identifier": "",
+      "recipients": [
+        "254733000003"
+      ],
+      "context": {
+        "message": "You can now pay school fees on a schedule."
+      },
+      "provider_response": {},
+      "attempts": 0,
+      "last_error": ""
+    }
+  },
+  {
+    "model": "notifications.notificationevent",
+    "pk": "8935c200-6485-4a46-846d-aae555120827",
+    "fields": {
+      "created_at": "2026-12-09T08:26:00Z",
+      "updated_at": "2026-12-29T12:06:40.154Z",
+      "user": "e0902ec3-adb7-4a2d-8955-63eb4f790006",
+      "template": null,
+      "channel": "IN_APP",
+      "event_type": "BATCH_REJECTED",
+      "status": "SENT",
+      "scheduled_for": "2026-12-09T08:26:00Z",
+      "sent_at": "2026-12-09T08:26:00Z",
+      "read_at": "2026-12-09T11:26:00Z",
+      "unique_identifier": "",
+      "recipients": [
+        "254711000002"
+      ],
+      "context": {
+        "message": "Faith Mwangi rejected “Duplicate wages upload”."
+      },
+      "provider_response": {},
+      "attempts": 0,
+      "last_error": ""
+    }
+  },
+  {
+    "model": "notifications.notificationevent",
+    "pk": "b11bfd28-4453-4d36-b1f7-b1cb2c071f62",
+    "fields": {
+      "created_at": "2026-12-28T08:17:00Z",
+      "updated_at": "2026-12-29T12:06:40.153Z",
+      "user": "0b93073d-1148-4e58-ac27-f41ea804abf8",
+      "template": null,
+      "channel": "IN_APP",
+      "event_type": "APPROVAL_REQUEST",
+      "status": "SENT",
+      "scheduled_for": "2026-12-28T08:17:00Z",
+      "sent_at": "2026-12-28T08:17:00Z",
+      "read_at": null,
+      "unique_identifier": "",
+      "recipients": [
+        "254711000003"
+      ],
+      "context": {
+        "message": "Brian Otieno submitted “December staff wages” (KES 158,700) for your approval."
+      },
+      "provider_response": {},
+      "attempts": 0,
+      "last_error": ""
+    }
+  },
+  {
+    "model": "notifications.notificationevent",
+    "pk": "c0bd882e-8e79-4cad-ab1d-72e2ad7a225d",
+    "fields": {
+      "created_at": "2026-12-14T08:30:00Z",
+      "updated_at": "2026-12-29T12:06:40.153Z",
+      "user": "52156294-a6e7-4ccf-82a7-47b1cda7572f",
+      "template": null,
+      "channel": "IN_APP",
+      "event_type": "PAYMENT_FAILURE",
+      "status": "SENT",
+      "scheduled_for": "2026-12-14T08:30:00Z",
+      "sent_at": "2026-12-14T08:30:00Z",
       "read_at": null,
       "unique_identifier": "",
       "recipients": [
@@ -235,24 +209,24 @@
   },
   {
     "model": "notifications.notificationevent",
-    "pk": "d2085237-e68f-4748-809a-c07e43d6f242",
+    "pk": "de8a2828-2e87-4c4c-a1dd-153d8c11f685",
     "fields": {
-      "created_at": "2026-11-30T08:16:00Z",
-      "updated_at": "2026-12-19T07:48:32.879Z",
-      "user": "969a49cb-7ac2-41b6-9f18-31268d22a396",
+      "created_at": "2026-12-07T08:34:00Z",
+      "updated_at": "2026-12-29T12:06:40.153Z",
+      "user": "52156294-a6e7-4ccf-82a7-47b1cda7572f",
       "template": null,
       "channel": "IN_APP",
-      "event_type": "PAYMENT_FAILURE",
+      "event_type": "BATCH_APPROVED",
       "status": "SENT",
-      "scheduled_for": "2026-11-30T08:16:00Z",
-      "sent_at": "2026-11-30T08:16:00Z",
-      "read_at": null,
+      "scheduled_for": "2026-12-07T08:34:00Z",
+      "sent_at": "2026-12-07T08:34:00Z",
+      "read_at": "2026-12-07T11:34:00Z",
       "unique_identifier": "",
       "recipients": [
-        "254722000001"
+        "254711000001"
       ],
       "context": {
-        "message": "“Driver allowances — week 48” failed: insufficient wallet balance."
+        "message": "“November staff wages” was approved and paid to 5 recipients."
       },
       "provider_response": {},
       "attempts": 0,
@@ -261,24 +235,50 @@
   },
   {
     "model": "notifications.notificationevent",
-    "pk": "d55dafeb-ef47-4cbd-9680-a747e3cb3cdf",
+    "pk": "f36c5593-52f1-44af-b28d-9a226b6351b9",
     "fields": {
-      "created_at": "2026-12-07T08:05:00Z",
-      "updated_at": "2026-12-19T07:48:32.881Z",
-      "user": "452e2736-a8ac-40a0-94f7-4c48a4c3dfb5",
+      "created_at": "2026-12-11T08:08:00Z",
+      "updated_at": "2026-12-29T12:06:40.155Z",
+      "user": "0fd55377-8c75-48e6-997a-87da2480b571",
       "template": null,
       "channel": "IN_APP",
-      "event_type": "WALLET_TOPUP_COMPLETED",
+      "event_type": "PAYMENT_SUCCESS",
       "status": "SENT",
-      "scheduled_for": "2026-12-07T08:05:00Z",
-      "sent_at": "2026-12-07T08:05:00Z",
-      "read_at": "2026-12-07T11:05:00Z",
+      "scheduled_for": "2026-12-11T08:08:00Z",
+      "sent_at": "2026-12-11T08:08:00Z",
+      "read_at": "2026-12-11T11:08:00Z",
       "unique_identifier": "",
       "recipients": [
-        "254733000003"
+        "254733000001"
       ],
       "context": {
-        "message": "KES 9,500 added to your wallet."
+        "message": "Home electricity — KES 2,500 paid. Token sent by SMS."
+      },
+      "provider_response": {},
+      "attempts": 0,
+      "last_error": ""
+    }
+  },
+  {
+    "model": "notifications.notificationevent",
+    "pk": "f942c176-f850-4fb2-8aa6-a31a46a5addf",
+    "fields": {
+      "created_at": "2026-12-10T08:16:00Z",
+      "updated_at": "2026-12-29T12:06:40.154Z",
+      "user": "afc67255-dd8b-44cf-ba5c-338f604edcbf",
+      "template": null,
+      "channel": "IN_APP",
+      "event_type": "PAYMENT_FAILURE",
+      "status": "SENT",
+      "scheduled_for": "2026-12-10T08:16:00Z",
+      "sent_at": "2026-12-10T08:16:00Z",
+      "read_at": null,
+      "unique_identifier": "",
+      "recipients": [
+        "254722000001"
+      ],
+      "context": {
+        "message": "“Driver allowances — week 48” failed: insufficient wallet balance."
       },
       "provider_response": {},
       "attempts": 0,

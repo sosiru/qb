@@ -1,10 +1,10 @@
 [
   {
     "model": "base.payeepreset",
-    "pk": "03c51c15-31c6-477e-ae78-52a898694d66",
+    "pk": "0309a420-7c4c-48db-9a80-a72eb1b7dbc2",
     "fields": {
-      "created_at": "2026-12-19T07:48:27.217Z",
-      "updated_at": "2026-12-19T07:48:27.217Z",
+      "created_at": "2026-12-29T12:06:33.860Z",
+      "updated_at": "2026-12-29T12:06:33.860Z",
       "label": "KPLC Postpaid",
       "payee_type": "PAYBILL",
       "paybill_number": "888888",
@@ -15,24 +15,10 @@
   },
   {
     "model": "base.payeepreset",
-    "pk": "0d2d2f72-1e93-4016-ba79-2ff62e66915a",
+    "pk": "1522ad9d-b97b-4b3a-9e52-badd7e9af881",
     "fields": {
-      "created_at": "2026-12-19T07:48:27.219Z",
-      "updated_at": "2026-12-19T07:48:27.219Z",
-      "label": "GOtv Kenya",
-      "payee_type": "PAYBILL",
-      "paybill_number": "423655",
-      "till_number": "",
-      "expense_category": "tv_entertainment",
-      "active": true
-    }
-  },
-  {
-    "model": "base.payeepreset",
-    "pk": "66a8709c-cfaa-4584-b2b5-27cbbfc890c0",
-    "fields": {
-      "created_at": "2026-12-19T07:48:27.219Z",
-      "updated_at": "2026-12-19T07:48:27.219Z",
+      "created_at": "2026-12-29T12:06:33.861Z",
+      "updated_at": "2026-12-29T12:06:33.861Z",
       "label": "DStv Kenya",
       "payee_type": "PAYBILL",
       "paybill_number": "444900",
@@ -43,52 +29,10 @@
   },
   {
     "model": "base.payeepreset",
-    "pk": "7b3a8520-a97f-4b89-bbe0-bcf1903103a7",
+    "pk": "1906a838-653f-469d-be46-a55fcdd92e54",
     "fields": {
-      "created_at": "2026-12-19T07:48:27.218Z",
-      "updated_at": "2026-12-19T07:48:27.218Z",
-      "label": "Safaricom Home Fibre",
-      "payee_type": "PAYBILL",
-      "paybill_number": "150501",
-      "till_number": "",
-      "expense_category": "internet",
-      "active": true
-    }
-  },
-  {
-    "model": "base.payeepreset",
-    "pk": "97d3eefa-522f-4943-aa87-06619cc0c776",
-    "fields": {
-      "created_at": "2026-12-19T07:48:27.216Z",
-      "updated_at": "2026-12-19T07:48:27.216Z",
-      "label": "KPLC Prepaid Tokens",
-      "payee_type": "PAYBILL",
-      "paybill_number": "888880",
-      "till_number": "",
-      "expense_category": "electricity",
-      "active": true
-    }
-  },
-  {
-    "model": "base.payeepreset",
-    "pk": "b94421b7-3c41-4cc7-8e24-daad50d07aa4",
-    "fields": {
-      "created_at": "2026-12-19T07:48:27.218Z",
-      "updated_at": "2026-12-19T07:48:27.218Z",
-      "label": "Nairobi City Water",
-      "payee_type": "PAYBILL",
-      "paybill_number": "444400",
-      "till_number": "",
-      "expense_category": "water",
-      "active": true
-    }
-  },
-  {
-    "model": "base.payeepreset",
-    "pk": "ba1563d8-04a5-42af-ab35-f5292cf415d8",
-    "fields": {
-      "created_at": "2026-12-19T07:48:27.219Z",
-      "updated_at": "2026-12-19T07:48:27.219Z",
+      "created_at": "2026-12-29T12:06:33.862Z",
+      "updated_at": "2026-12-29T12:06:33.862Z",
       "label": "Social Health Authority",
       "payee_type": "PAYBILL",
       "paybill_number": "200222",
@@ -99,10 +43,10 @@
   },
   {
     "model": "base.payeepreset",
-    "pk": "c238dfec-6b41-4863-b3dc-d0e99d2846e1",
+    "pk": "2096013a-e343-4859-8bb7-5e376c21b73a",
     "fields": {
-      "created_at": "2026-12-19T07:48:27.218Z",
-      "updated_at": "2026-12-19T07:48:27.218Z",
+      "created_at": "2026-12-29T12:06:33.860Z",
+      "updated_at": "2026-12-29T12:06:33.860Z",
       "label": "Zuku Fibre",
       "payee_type": "PAYBILL",
       "paybill_number": "320320",
@@ -113,10 +57,66 @@
   },
   {
     "model": "base.payeepreset",
-    "pk": "d58f668d-6370-4929-95b4-8711184047df",
+    "pk": "627c8c72-5525-4d65-9809-2b63d49605fc",
     "fields": {
-      "created_at": "2026-12-19T07:48:27.220Z",
-      "updated_at": "2026-12-19T07:48:27.220Z",
+      "created_at": "2026-12-29T12:06:33.863Z",
+      "updated_at": "2026-12-29T12:06:33.863Z",
+      "label": "Nairobi County Parking",
+      "payee_type": "PAYBILL",
+      "paybill_number": "647647",
+      "till_number": "",
+      "expense_category": "transport_parking",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "6514fb2c-f41a-449e-b1eb-ea7c5d2e1235",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.861Z",
+      "updated_at": "2026-12-29T12:06:33.861Z",
+      "label": "Safaricom Home Fibre",
+      "payee_type": "PAYBILL",
+      "paybill_number": "150501",
+      "till_number": "",
+      "expense_category": "internet",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "99641fbe-fd0e-410b-b164-33b438aa8bb4",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.860Z",
+      "updated_at": "2026-12-29T12:06:33.860Z",
+      "label": "Nairobi City Water",
+      "payee_type": "PAYBILL",
+      "paybill_number": "444400",
+      "till_number": "",
+      "expense_category": "water",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "a1cb33c6-795b-46ad-a9c4-c51ecfedb655",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.859Z",
+      "updated_at": "2026-12-29T12:06:33.859Z",
+      "label": "KPLC Prepaid Tokens",
+      "payee_type": "PAYBILL",
+      "paybill_number": "888880",
+      "till_number": "",
+      "expense_category": "electricity",
+      "active": true
+    }
+  },
+  {
+    "model": "base.payeepreset",
+    "pk": "bf7c5de9-818c-4d5a-ba7a-c01eb9f89876",
+    "fields": {
+      "created_at": "2026-12-29T12:06:33.862Z",
+      "updated_at": "2026-12-29T12:06:33.862Z",
       "label": "KRA iTax",
       "payee_type": "PAYBILL",
       "paybill_number": "572572",
@@ -127,15 +127,15 @@
   },
   {
     "model": "base.payeepreset",
-    "pk": "f9c38164-288a-4881-bee1-f8733d4de559",
+    "pk": "f9817378-c802-4fc6-980b-650aa76e45dd",
     "fields": {
-      "created_at": "2026-12-19T07:48:27.220Z",
-      "updated_at": "2026-12-19T07:48:27.220Z",
-      "label": "Nairobi County Parking",
+      "created_at": "2026-12-29T12:06:33.861Z",
+      "updated_at": "2026-12-29T12:06:33.861Z",
+      "label": "GOtv Kenya",
       "payee_type": "PAYBILL",
-      "paybill_number": "647647",
+      "paybill_number": "423655",
       "till_number": "",
-      "expense_category": "transport_parking",
+      "expense_category": "tv_entertainment",
       "active": true
     }
   }
