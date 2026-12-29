@@ -1050,11 +1050,11 @@ def render_scheduled_report(report, date_from, date_to):
     slug = report.report_type.replace("_", "-")
     if report.file_format == ScheduledReport.FileFormat.PDF:
         kind = {"statement": "statement", "pay_out": "pay_out", "pay_in": "pay_in"}[report.report_type]
-        pdf_bytes, _ = generate_transaction_statement_pdf(
+        pdf_bytes, file_name = generate_transaction_statement_pdf(
             report.owner, organization=organization,
             filters={"date_from": date_from.isoformat(), "date_to": date_to.isoformat(), "transaction_kind": kind},
         )
-        return pdf_bytes, f"quickbills-{slug}-{stamp}.pdf", "application/pdf"
+        return pdf_bytes, file_name, "application/pdf"
 
     if report.report_type in GROUPED_REPORT_TYPES:
         summary = build_report_summary(report.owner, organization_id, {

@@ -1465,6 +1465,62 @@ def transaction_statement_pdf_view(request):
 
 
 @api_view
+def statement_verify_view(request):
+    """Public check for the QR / link printed on a QuickBills statement (no sign-in, no transactions shown).
+
+    The token is signed with the server secret when the PDF is generated, so a valid token proves QuickBills
+    issued a statement with exactly these headline figures. ?format=json returns the same facts as JSON.
+    """
+    from django.utils.html import escape
+
+    from reports.statements import read_verification_token
+
+    facts = read_verification_token(request.GET.get("t", ""))
+    if request.GET.get("format") == "json":
+        if not facts:
+            return JsonResponse({"valid": False, "message": "This verification link is not valid or has been altered."}, status=404)
+        return JsonResponse({"valid": True, "statement": facts})
+    if facts:
+        rows = [
+            ("Statement reference", facts.get("r")),
+            ("Customer", facts.get("n")),
+            ("Wallet", facts.get("w")),
+            ("Period", f"{facts.get('f')} to {facts.get('t')}"),
+            ("Opening balance", f"KES {facts.get('o')}"),
+            ("Total paid in", f"KES {facts.get('i')}"),
+            ("Total withdrawn", f"KES {facts.get('d')}"),
+            ("Closing balance", f"KES {facts.get('c')}"),
+            ("Rows on statement", facts.get("k")),
+            ("Issued", str(facts.get("g", "")).replace("T", " ")),
+        ]
+        body = (
+            "<h1>Statement verified</h1><p>QuickBills issued a statement with these details. "
+            "If any figure on your copy differs, the copy has been changed.</p><table>"
+            + "".join(f"<tr><th>{escape(k)}</th><td>{escape(v)}</td></tr>" for k, v in rows)
+            + "</table>"
+        )
+        status = 200
+    else:
+        body = "<h1>Not verified</h1><p>This verification link is not valid or has been altered. Ask the sender for the original statement.</p>"
+        status = 404
+    html = (
+        "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+        "<meta name='robots' content='noindex'><title>QuickBills statement check</title><style>"
+        "body{margin:0;background:#f3f7fe;color:#0f1b33;font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}"
+        "main{max-width:560px;margin:40px auto;padding:28px;background:#fff;border:1px solid #dbe7fd;border-radius:14px}"
+        ".brand{font-weight:700;color:#011a67;letter-spacing:-.01em}.brand span{color:#116cf4}"
+        "h1{font-size:20px;color:#011a67;margin:18px 0 6px}p{color:#5b6b85;margin:0 0 16px}"
+        "table{width:100%;border-collapse:collapse}th,td{padding:8px 0;border-top:1px solid #e6edf8;text-align:left;vertical-align:top}"
+        "th{color:#5b6b85;font-weight:400;width:45%}td{font-weight:600}"
+        "</style></head><body><main><div class='brand'>Quick<span>Bills</span></div>"
+        f"{body}</main></body></html>"
+    )
+    response = HttpResponse(html, status=status, content_type="text/html; charset=utf-8")
+    patch_cache_control(response, private=True, no_store=True)
+    return response
+
+
+@api_view
 @require_auth
 def transaction_statement_email_view(request):
     if request.method != "POST":
