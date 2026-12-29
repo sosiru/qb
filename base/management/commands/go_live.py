@@ -209,6 +209,13 @@ class Command(BaseCommand):
                 self.stdout.write(f"  {name:<30} {mask(name, value)}  (optional)")
             if settings.DEBUG:
                 missing.append("DEBUG must be off")
+        overrides = deployment.url_overrides(deployment.resolve())
+        if env != deployment.DEVELOPMENT:
+            self.stdout.write(self.style.MIGRATE_HEADING("Official host map"))
+            if not overrides:
+                self.stdout.write(f"  all service URLs match the official {env} map")
+            for key, value, canonical in overrides:
+                self.stdout.write(self.style.WARNING(f"  {key} is overridden: {value} (official: {canonical})"))
         for note in deployment.resolve().warnings:
             self.stdout.write(self.style.WARNING(f"  warning: {note}"))
         return missing

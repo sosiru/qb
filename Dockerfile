@@ -35,8 +35,15 @@ USER appuser
 
 EXPOSE 8000
 
+# One process on purpose: base/scheduler.py runs the background payment loop inside each worker process, so more
+# workers would run it several times. Concurrency comes from threads (gthread), which also share the process's
+# persistent DB connections (CONN_MAX_AGE). Raise WEB_CONCURRENCY only after moving the scheduler out of the web pod.
+ENV WEB_CONCURRENCY=1 GUNICORN_THREADS=8
 CMD ["sh", "-c", "python manage.py migrate && \
                   gunicorn qb.wsgi:application \
                   --bind 0.0.0.0:8000 \
-                  --workers 1 \
+                  --workers ${WEB_CONCURRENCY} \
+                  --worker-class gthread \
+                  --threads ${GUNICORN_THREADS} \
+                  --keep-alive 5 \
                   --timeout 120"]

@@ -36,11 +36,11 @@ class ResolveEnvironmentTests(SimpleTestCase):
         env = deployment.resolve({"ENV": "staging"})
         self.assertEqual(env.name, "stage")
         self.assertEqual(env["QUICKBILLS_URL"], "https://stage-quickbills.tanzira.co.ke")
-        self.assertEqual(env["QUICKBILLS_API_URL"], "https://stage-quickbills.tanzira.co.ke/api/v1")
-        self.assertEqual(env["RENTWAVE_API_URL"], "https://stage-rentwave.tanzira.co.ke/api")
+        self.assertEqual(env["QUICKBILLS_API_URL"], "https://stage-api-quickbills.tanzira.co.ke/api/v1")
+        self.assertEqual(env["RENTWAVE_API_URL"], "https://stage-api-rentwave.tanzira.co.ke/api")
         self.assertEqual(env["PAYMENT_SERVICE_URL"], "https://stage-payment.tanzira.co.ke")
         self.assertEqual(env["NOTIFY_SERVICE_URL"], "https://stage-notify.tanzira.co.ke")
-        self.assertEqual(env["STORAGE_URL"], "https://stage-hifadhi.tanzira.co.ke")
+        self.assertEqual(env["STORAGE_URL"], "https://stage-api-hifadhi.tanzira.co.ke")
         self.assertEqual(env["TANZIRA_SITE_URL"], "https://www.tanzira.co.ke")
         self.assertTrue(env.private_network_only)
         self.assertTrue(env.trust_proxy_headers)
@@ -53,6 +53,36 @@ class ResolveEnvironmentTests(SimpleTestCase):
         self.assertEqual(env["PAYMENT_SERVICE_URL"], "https://payment.tanzira.co.ke")
         self.assertFalse(env.private_network_only)
         self.assertTrue(env.trust_proxy_headers)
+
+    def test_official_host_maps(self):
+        """The Cloudflare DNS list: every product has a frontend host and an api-* host; stage adds "stage-"."""
+        self.assertEqual(deployment.canonical_urls("production"), {
+            "TANZIRA_SITE_URL": "https://www.tanzira.co.ke",
+            "RENTWAVE_URL": "https://rentwave.tanzira.co.ke",
+            "QUICKBILLS_URL": "https://quickbills.tanzira.co.ke",
+            "HIFADHI_URL": "https://hifadhi.tanzira.co.ke",
+            "RENTWAVE_API_URL": "https://api-rentwave.tanzira.co.ke/api",
+            "QUICKBILLS_API_URL": "https://api-quickbills.tanzira.co.ke/api/v1",
+            "HIFADHI_API_URL": "https://api-hifadhi.tanzira.co.ke",
+            "PAYMENT_SERVICE_URL": "https://payment.tanzira.co.ke",
+            "NOTIFY_SERVICE_URL": "https://notify.tanzira.co.ke",
+            "STORAGE_URL": "https://api-hifadhi.tanzira.co.ke",
+        })
+        self.assertEqual(deployment.canonical_urls("stage"), {
+            "TANZIRA_SITE_URL": "https://www.tanzira.co.ke",
+            "RENTWAVE_URL": "https://stage-rentwave.tanzira.co.ke",
+            "QUICKBILLS_URL": "https://stage-quickbills.tanzira.co.ke",
+            "HIFADHI_URL": "https://stage-hifadhi.tanzira.co.ke",
+            "RENTWAVE_API_URL": "https://stage-api-rentwave.tanzira.co.ke/api",
+            "QUICKBILLS_API_URL": "https://stage-api-quickbills.tanzira.co.ke/api/v1",
+            "HIFADHI_API_URL": "https://stage-api-hifadhi.tanzira.co.ke",
+            "PAYMENT_SERVICE_URL": "https://stage-payment.tanzira.co.ke",
+            "NOTIFY_SERVICE_URL": "https://stage-notify.tanzira.co.ke",
+            "STORAGE_URL": "https://stage-api-hifadhi.tanzira.co.ke",
+        })
+        self.assertEqual(deployment.url_overrides(deployment.resolve({"ENV": "stage"})), [])
+        self.assertEqual(deployment.url_overrides(deployment.resolve({"ENV": "production", "NOTIFY_SERVICE_URL": "http://n"})),
+                         [("NOTIFY_SERVICE_URL", "http://n", "https://notify.tanzira.co.ke")])
 
     def test_aliases(self):
         for value, expected in [("dev", "development"), ("LOCAL", "development"), (" Staging ", "stage"),
@@ -67,7 +97,7 @@ class ResolveEnvironmentTests(SimpleTestCase):
             "QUICKBILLS_URL": "https://app.example.org/", "PAYMENT_SERVICE_URL": "https://pay.internal:9000",
         })
         self.assertEqual(env["QUICKBILLS_URL"], "https://app.example.org")
-        self.assertEqual(env["QUICKBILLS_API_URL"], "https://app.example.org/api/v1")  # follows the override
+        self.assertEqual(env["QUICKBILLS_API_URL"], "https://api-quickbills.example.org/api/v1")  # own api-* host
         self.assertEqual(env["RENTWAVE_URL"], "https://rentwave.example.org")
         self.assertEqual(env["PAYMENT_SERVICE_URL"], "https://pay.internal:9000")
 
@@ -95,7 +125,8 @@ def load_settings(**env):
     names = ["ENV", "DEBUG", "ALLOWED_HOSTS", "CSRF_TRUSTED_ORIGINS", "CORS_ALLOWED_ORIGINS", "CORS_ALLOWED_ORIGIN_REGEXES",
              "CORS_ALLOW_ALL_ORIGINS", "FRONTEND_BASE_URL", "PAYMENT_MICROSERVICE_URL", "PAYMENT_MICROSERVICE_SANDBOX",
              "PAYMENT_CALLBACK_URL", "NOTIFY_URL", "DEMO_DATA_ENABLED", "PRIVATE_NETWORK_ONLY", "TRUST_PROXY_HEADERS",
-             "SECURE_PROXY_SSL_HEADER", "SESSION_COOKIE_SECURE", "CSRF_COOKIE_SECURE", "SECURE_HSTS_SECONDS", "MIDDLEWARE"]
+             "SECURE_PROXY_SSL_HEADER", "SESSION_COOKIE_SECURE", "CSRF_COOKIE_SECURE", "SECURE_HSTS_SECONDS", "MIDDLEWARE",
+             "USE_X_FORWARDED_HOST", "CONN_MAX_AGE", "CONN_HEALTH_CHECKS"]
     code = (
         "import json, warnings; warnings.simplefilter('ignore');"
         "import qb.settings as s;"
@@ -129,14 +160,14 @@ class SettingsPerEnvironmentTests(SimpleTestCase):
         self.assertFalse(s["DEMO_DATA_ENABLED"])
         self.assertFalse(s["PAYMENT_MICROSERVICE_SANDBOX"])
         self.assertFalse(s["CORS_ALLOW_ALL_ORIGINS"])
-        self.assertIn("quickbills.tanzira.co.ke", s["ALLOWED_HOSTS"])
-        self.assertNotIn("*", s["ALLOWED_HOSTS"])
+        self.assertEqual(s["ALLOWED_HOSTS"], ["quickbills.tanzira.co.ke", "api-quickbills.tanzira.co.ke", "localhost", "127.0.0.1"])
         self.assertEqual(s["CORS_ALLOWED_ORIGINS"], ["https://quickbills.tanzira.co.ke"])
         self.assertEqual(s["CORS_ALLOWED_ORIGIN_REGEXES"], [])
-        self.assertEqual(s["CSRF_TRUSTED_ORIGINS"], ["https://quickbills.tanzira.co.ke"])
+        self.assertEqual(s["CSRF_TRUSTED_ORIGINS"], ["https://quickbills.tanzira.co.ke", "https://api-quickbills.tanzira.co.ke"])
         self.assertEqual(s["FRONTEND_BASE_URL"], "https://quickbills.tanzira.co.ke")
         self.assertEqual(s["PAYMENT_MICROSERVICE_URL"], "https://payment.tanzira.co.ke")
-        self.assertEqual(s["PAYMENT_CALLBACK_URL"], "https://quickbills.tanzira.co.ke/api/v1/payments/webhook/")
+        self.assertEqual(s["PAYMENT_CALLBACK_URL"], "https://api-quickbills.tanzira.co.ke/api/v1/payments/webhook/")
+        self.assertFalse(s["USE_X_FORWARDED_HOST"])
         self.assertEqual(s["NOTIFY_URL"], "https://notify.tanzira.co.ke/api/core/send-notification/")
         self.assertTrue(s["SESSION_COOKIE_SECURE"] and s["CSRF_COOKIE_SECURE"])
         self.assertEqual(s["SECURE_PROXY_SSL_HEADER"], ["HTTP_X_FORWARDED_PROTO", "https"])
@@ -151,6 +182,7 @@ class SettingsPerEnvironmentTests(SimpleTestCase):
         self.assertTrue(s["PRIVATE_NETWORK_ONLY"])
         self.assertTrue(s["DEMO_DATA_ENABLED"])
         self.assertIn("stage-quickbills.tanzira.co.ke", s["ALLOWED_HOSTS"])
+        self.assertIn("stage-api-quickbills.tanzira.co.ke", s["ALLOWED_HOSTS"])
         self.assertIn("qb-api.internal", s["ALLOWED_HOSTS"])
         self.assertEqual(s["PAYMENT_MICROSERVICE_URL"], "https://legacy-pay.example")
         self.assertEqual(s["NOTIFY_URL"], "https://legacy-notify.example/send/")
@@ -311,3 +343,16 @@ class GoLiveCommandTests(TestCase):
         with self.assertRaises(CommandError) as ctx:
             self.run_go_live("--check")
         self.assertIn("DB_ENGINE", str(ctx.exception))  # tests run on SQLite
+
+    @override_settings(ENV="production")
+    def test_check_reports_the_official_host_map(self):
+        def check(**env):
+            out = StringIO()
+            with patch.dict(os.environ, {"ENV": "production", **env}):
+                with self.assertRaises(CommandError):  # SQLite + missing secrets in tests
+                    call_command("go_live", "--check", stdout=out)
+            return out.getvalue()
+
+        self.assertIn("all service URLs match the official production map", check())
+        self.assertIn("QUICKBILLS_API_URL is overridden: https://qb.example/api/v1 (official: https://api-quickbills.tanzira.co.ke/api/v1)",
+                      check(QUICKBILLS_API_URL="https://qb.example/api/v1"))

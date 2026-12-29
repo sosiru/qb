@@ -51,6 +51,17 @@ def client_ip(meta, trust_proxy_headers):
     return (meta.get("REMOTE_ADDR") or "").strip()
 
 
+def request_ip(meta):
+    """Caller IP for audit/activity records behind Cloudflare: CF-Connecting-IP (set by Cloudflare, the real client),
+    then the first X-Forwarded-For hop, then X-Real-IP, then the socket address."""
+    ip = (meta.get("HTTP_CF_CONNECTING_IP") or "").strip()
+    if not ip:
+        ip = (meta.get("HTTP_X_FORWARDED_FOR") or "").split(",", 1)[0].strip()
+    if not ip:
+        ip = (meta.get("HTTP_X_REAL_IP") or meta.get("REMOTE_ADDR") or "").strip()
+    return ip.removeprefix("::ffff:")
+
+
 def ip_allowed(ip, cidrs):
     text = (ip or "").strip().strip("[]")
     try:

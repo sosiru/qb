@@ -110,9 +110,12 @@ def response_body(response):
 
 
 def client_ip(request):
-    """First hop of X-Forwarded-For when behind a proxy, else the socket address."""
+    """Real caller IP: CF-Connecting-IP (Cloudflare), else the first X-Forwarded-For hop, else the socket address."""
     forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
-    if forwarded and getattr(settings, "ACTIVITY_LOG_TRUST_FORWARDED", True):
+    cloudflare = request.META.get("HTTP_CF_CONNECTING_IP", "").strip()
+    if cloudflare and getattr(settings, "ACTIVITY_LOG_TRUST_FORWARDED", True):
+        ip = cloudflare
+    elif forwarded and getattr(settings, "ACTIVITY_LOG_TRUST_FORWARDED", True):
         ip = forwarded.split(",", 1)[0].strip()
     else:
         ip = request.META.get("HTTP_X_REAL_IP") or request.META.get("REMOTE_ADDR", "")

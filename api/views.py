@@ -11,6 +11,7 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from django.core.mail import EmailMessage
 from django.core.validators import validate_email
 from django.db import IntegrityError, models, transaction
+from django.utils.cache import patch_cache_control
 from django.http import Http404, HttpResponse, JsonResponse
 from django.utils import timezone
 
@@ -107,11 +108,18 @@ def _minor_amount(value):
     return float(amount)
 
 
+def _reference_response(payload):
+    """Reference lists (banks, presets, categories) change rarely: let the signed-in browser reuse them for 5 minutes.
+    private: they sit behind auth, so Cloudflare/shared caches must not store them."""
+    response = JsonResponse(payload)
+    patch_cache_control(response, private=True, max_age=300)
+    return response
+
+
 def _client_ip(request):
-    forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
-    if forwarded_for:
-        return forwarded_for.split(",", 1)[0].strip()
-    return request.META.get("REMOTE_ADDR", "")
+    from qb.private_network import request_ip
+
+    return request_ip(request.META)
 
 
 def _request_audit_metadata(request, extra=None):
@@ -918,7 +926,7 @@ def payee_presets_view(request):
                 "active": _parse_bool_param(request.GET.get("active")),
             }
         )
-        return JsonResponse({"presets": [_serialize_payee_preset(preset) for preset in presets]})
+        return _reference_response({"presets": [_serialize_payee_preset(preset) for preset in presets]})
     except DomainError as exc:
         return _handle_domain_error(exc)
 
@@ -935,7 +943,7 @@ def expense_categories_view(request):
                 "active": _parse_bool_param(request.GET.get("active")),
             }
         )
-        return JsonResponse({"categories": [_serialize_expense_category(category) for category in categories]})
+        return _reference_response({"categories": [_serialize_expense_category(category) for category in categories]})
     except DomainError as exc:
         return _handle_domain_error(exc)
 
@@ -952,7 +960,7 @@ def banks_view(request):
                 "active": _parse_bool_param(request.GET.get("active")),
             }
         )
-        return JsonResponse({"banks": [_serialize_bank(bank) for bank in banks]})
+        return _reference_response({"banks": [_serialize_bank(bank) for bank in banks]})
     except DomainError as exc:
         return _handle_domain_error(exc)
 
