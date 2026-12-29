@@ -17,6 +17,8 @@ from django.conf import settings
 from django.core import serializers
 from django.core.management.base import BaseCommand
 
+from qb.environment import demo_data_command
+
 SKIPPED_MODELS = {
     "contenttypes.contenttype", "auth.permission", "sessions.session", "admin.logentry",
     "eusers.accesstoken", "eusers.loginotp", "base.idempotencyrecord", "base.circuitbreakerstate",
@@ -24,6 +26,7 @@ SKIPPED_MODELS = {
 }
 
 
+@demo_data_command
 class Command(BaseCommand):
     help = "Export the current data to fixtures/ (one file per model) for load_demo_fixtures."
 

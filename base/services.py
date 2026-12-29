@@ -17,6 +17,7 @@ from django.template.defaultfilters import slugify
 from django.utils import timezone
 
 from api.models import IntegrationApiKey
+from qb.environment import dev_otp_allowed, fixed_otp_code, simulated_payments_allowed
 from audit.models import AuditLog
 from eusers.models import AccessToken, LoginOtp, User
 from eusers.utils import normalize_phone_number
@@ -34,8 +35,9 @@ from ledger.services import (
     unique_transaction_reference,
 )
 
+from .banks import BankRoutingError, resolve_bank_destination
 from .models import (
-    BankDirectory,
+    Bank,
     Organization,
     OrganizationInvite,
     OrganizationMembership,
@@ -292,7 +294,8 @@ def can_manage_all_organizations(user):
 
 
 def can_access_individual_features(user):
-    return user.account_type in {User.AccountType.INDIVIDUAL, User.AccountType.SUPERADMIN}
+    # Corporate users also keep a personal workspace (own wallet, payees and schedules) next to their organisations.
+    return user.account_type in {User.AccountType.INDIVIDUAL, User.AccountType.SUPERADMIN, User.AccountType.CORPORATE}
 
 
 def can_access_corporate_features(user):
@@ -358,9 +361,7 @@ def _instruction_queryset_for_user(user, organization_id=None):
         return queryset.filter(batch__organization=organization)
     if can_manage_all_organizations(user):
         return queryset
-    if user.account_type == User.AccountType.CORPORATE:
-        memberships = OrganizationMembership.objects.filter(user=user, is_active=True).values_list("organization_id", flat=True)
-        return queryset.filter(batch__organization_id__in=memberships)
+    # No organization_id means the personal workspace, for corporate users too.
     return queryset.filter(batch__user=user)
 
 
@@ -375,7 +376,7 @@ def _serialize_activity_instruction(instruction):
     elif instruction.recipient_type == Payee.PayeeType.MOBILE and destination.get("phone_number"):
         sub_parts.append(destination["phone_number"])
     elif instruction.recipient_type == Payee.PayeeType.BANK and destination.get("bank_name"):
-        sub_parts.append(destination["bank_name"])
+        sub_parts.append(destination["bank_name"] + (f" via paybill {destination['paybill_number']}" if destination.get("paybill_number") else ""))
     if instruction.external_reference:
         sub_parts.append(instruction.external_reference)
     return {
@@ -402,13 +403,15 @@ def payment_microservice_dispatch_enabled():
 
 def should_simulate_payment_collection(payment_mode, payload=None):
     payload = payload or {}
-    if "simulate_collection" in payload:
+    if "simulate_collection" in payload and simulated_payments_allowed():
         return bool(payload.get("simulate_collection"))
     return payment_mode != PaymentBatch.PaymentMode.STK
 
 
 def should_simulate_wallet_topup(payload=None):
     payload = payload or {}
+    if not simulated_payments_allowed():
+        return False
     if "simulate_collection" in payload:
         return bool(payload.get("simulate_collection"))
     if "simulate" in payload:
@@ -563,7 +566,7 @@ def issue_token(user):
 
 
 def _generate_login_otp(phone_number):
-    return f"{random.SystemRandom().randint(0, 99999):05d}"
+    return fixed_otp_code() or f"{random.SystemRandom().randint(0, 99999):05d}"
 
 
 def _create_user_otp(user, purpose):
@@ -580,7 +583,7 @@ def _create_user_otp(user, purpose):
         expires_at=timezone.now() + timedelta(minutes=LOGIN_OTP_TTL_MINUTES),
     )
     logger.info("auth.otp.created user_id=%s phone=%s purpose=%s", user.id, user.phone_number, purpose)
-    if settings.DEBUG:
+    if dev_otp_allowed():
         logger.info("auth.otp.dev_code user_id=%s phone=%s purpose=%s otp=%s", user.id, user.phone_number, purpose, code)
     return code
 
@@ -781,7 +784,7 @@ def login_user(payload):
         raise OtpRequired(
             "OTP required. Enter the code sent to your phone.",
             phone_number=user.phone_number,
-            dev_otp=dev_otp if settings.DEBUG else None,
+            dev_otp=dev_otp if dev_otp_allowed() else None,
             expires_in_seconds=LOGIN_OTP_TTL_MINUTES * 60,
             retry_after_seconds=LOGIN_OTP_RETRY_AFTER_SECONDS,
         )
@@ -842,7 +845,7 @@ def request_password_reset(payload):
         "otp_expires_in_seconds": LOGIN_OTP_TTL_MINUTES * 60,
         "retry_after_seconds": LOGIN_OTP_RETRY_AFTER_SECONDS,
     }
-    if settings.DEBUG:
+    if dev_otp_allowed():
         response["dev_otp"] = code
     return response
 
@@ -1392,10 +1395,15 @@ def _validate_payee(payload):
         raise ValidationError("till_number is required for till payees.")
     if payee_type == Payee.PayeeType.MOBILE and not payload.get("phone_number"):
         raise ValidationError("phone_number is required for mobile payees.")
-    if payee_type == Payee.PayeeType.BANK and (
-        not payload.get("bank_name") or not payload.get("bank_code") or not payload.get("account_number")
-    ):
-        raise ValidationError("bank_name, bank_code, and account_number are required for bank payees.")
+    if payee_type == Payee.PayeeType.BANK:
+        if not payload.get("bank_code") or not payload.get("account_number"):
+            raise ValidationError("bank_code and account_number are required for bank payees.")
+        # The bank's name and paybill come from the Bank table; the user only gives code + account number.
+        try:
+            resolved = resolve_bank_destination(payload.get("bank_code"), payload.get("account_number"))
+        except BankRoutingError as exc:
+            raise ValidationError(str(exc))
+        payload.update(bank_name=resolved["bank_name"], bank_code=resolved["bank_code"], account_number=resolved["account_number"])
 
 
 def _category_lookup_key(value):
@@ -1523,6 +1531,9 @@ def update_payee(user, payee_id, payload):
         "account_number": normalized_payload.get("account_number", payee.account_number),
     }
     _validate_payee(candidate)
+    if candidate.get("payee_type") == Payee.PayeeType.BANK:
+        # Keep the bank name/code/account in step with the Bank table lookup done during validation.
+        normalized_payload.update({k: candidate[k] for k in ("bank_name", "bank_code", "account_number")})
 
     update_fields = []
     for field_name in [
@@ -1799,7 +1810,7 @@ def list_expense_categories(filters=None):
 
 def list_banks(filters=None):
     filters = filters or {}
-    queryset = BankDirectory.objects.all()
+    queryset = Bank.objects.all()
     active = filters.get("active")
     if active is None:
         queryset = queryset.filter(active=True)
@@ -2042,7 +2053,7 @@ def withdraw_to_mpesa(user, payload):
 
 
 def _build_destination_from_payee(payee):
-    return {
+    destination = {
         "account_reference": payee.account_reference,
         "phone_number": payee.phone_number,
         "paybill_number": payee.paybill_number,
@@ -2051,6 +2062,17 @@ def _build_destination_from_payee(payee):
         "bank_code": payee.bank_code,
         "account_number": payee.account_number,
     }
+    if payee.payee_type == Payee.PayeeType.BANK:
+        destination.update(_bank_destination(payee.bank_code, payee.account_number))
+    return destination
+
+
+def _bank_destination(bank_code, account_number):
+    """Bank payouts go to the bank's M-PESA paybill with the account number as the account reference."""
+    try:
+        return resolve_bank_destination(bank_code, account_number)
+    except BankRoutingError as exc:
+        raise ValidationError(str(exc))
 
 
 def calculate_payout_fee_amount_minor(amount_minor):
@@ -2081,6 +2103,20 @@ def _batch_spendable_wallet(batch):
         raise ValidationError("A user-backed wallet is required for this payout.")
     primary_wallet, _ = ensure_user_wallets(batch.user)
     return primary_wallet
+
+
+def ensure_wallet_covers_batch(batch):
+    """'Pay from wallet' only ever debits the wallet: refuse up front when the balance is short
+    instead of silently sending an M-Pesa prompt for the difference (that is what 'STK push' is for)."""
+    if batch.payment_mode != PaymentBatch.PaymentMode.WALLET:
+        return
+    wallet = _batch_spendable_wallet(batch)
+    required_total = _batch_required_total(batch)
+    if wallet.available_balance_minor < required_total:
+        raise ValidationError(
+            f"Wallet balance KES {wallet.available_balance_minor:,.2f} is not enough for this payment "
+            f"(KES {required_total:,.2f} including fees). Top up your wallet or pay with STK push."
+        )
 
 
 def _batch_collection_actor(batch, actor=None):
@@ -2480,6 +2516,7 @@ def pay_individual_due_items(user, payload):
             },
         )
         return batch
+    ensure_wallet_covers_batch(batch)
     settle_batch(batch, actor=user, simulate_collection=should_simulate_payment_collection(payment_mode, payload))
     return batch
 
@@ -2530,19 +2567,22 @@ def _create_instruction_from_row(batch, row):
     amount_minor = _money_amount(row.get("amount_minor"))
     if amount_minor <= 0:
         raise ValidationError("CSV amount_minor must be greater than 0.")
+    destination = {
+        "phone_number": normalize_phone_number(row.get("phone_number")),
+        "paybill_number": (row.get("paybill_number") or "").strip(),
+        "till_number": (row.get("till_number") or "").strip(),
+        "bank_name": (row.get("bank_name") or "").strip(),
+        "bank_code": (row.get("bank_code") or "").strip(),
+        "account_number": (row.get("account_number") or "").strip(),
+        "account_reference": (row.get("account_reference") or "").strip(),
+    }
+    if recipient_type == Payee.PayeeType.BANK:
+        destination.update(_bank_destination(destination["bank_code"], destination["account_number"]))
     PaymentInstruction.objects.create(
         batch=batch,
         recipient_name=(row.get("recipient_name") or "").strip() or "Unnamed Recipient",
         recipient_type=recipient_type,
-        destination={
-            "phone_number": normalize_phone_number(row.get("phone_number")),
-            "paybill_number": (row.get("paybill_number") or "").strip(),
-            "till_number": (row.get("till_number") or "").strip(),
-            "bank_name": (row.get("bank_name") or "").strip(),
-            "bank_code": (row.get("bank_code") or "").strip(),
-            "account_number": (row.get("account_number") or "").strip(),
-            "account_reference": (row.get("account_reference") or "").strip(),
-        },
+        destination=destination,
         amount_minor=amount_minor,
         fee_amount_minor=_calculate_instruction_fee(amount_minor),
         category=ensure_expense_category(row.get("category")).slug,
@@ -2720,6 +2760,7 @@ def approve_batch(user, batch_id):
             {"batch_id": str(batch.id), "organization_id": str(batch.organization_id)},
             scheduled_for=timezone.now(),
         )
+    ensure_wallet_covers_batch(batch)
     settle_batch(batch, actor=user, simulate_collection=should_simulate_payment_collection(batch.payment_mode))
     AuditLog.objects.create(
         actor=user,
@@ -3289,10 +3330,8 @@ def list_batches(user, organization_id=None, filters=None):
         queryset = queryset.filter(organization=organization)
     elif can_manage_all_organizations(user):
         queryset = queryset
-    elif user.account_type == User.AccountType.CORPORATE:
-        memberships = OrganizationMembership.objects.filter(user=user, is_active=True).values_list("organization_id", flat=True)
-        queryset = queryset.filter(Q(user=user) | Q(organization_id__in=memberships))
     else:
+        # No organization_id means the personal workspace, for corporate users too.
         queryset = queryset.filter(user=user)
 
     if filters.get("status") in PaymentBatch.Status.values:
@@ -3499,6 +3538,11 @@ def quick_pay(user, payload):
         )
         return batch
 
+    try:
+        ensure_wallet_covers_batch(batch)
+    except ValidationError:
+        batch.delete()  # quick_pay isn't atomic: don't leave an orphan batch behind a refused payment
+        raise
     settle_batch(batch, actor=user, simulate_collection=should_simulate_payment_collection(payment_mode, payload))
     return batch
 

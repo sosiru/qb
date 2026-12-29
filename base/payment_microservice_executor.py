@@ -78,6 +78,8 @@ def dispatch_instruction(instruction_id):
         transaction_record=ledger_transaction,
         metadata={"batch_id": str(instruction.batch_id), "instruction_id": str(instruction.id)},
     )
+    # The payment layer may have annotated the instruction (e.g. MANUAL_REVIEW); build on the saved copy.
+    instruction.refresh_from_db(fields=["microservice_response"])
     instruction.microservice_request_id = payment_request.request_id or payment_request.originator_ref
     instruction.microservice_response = {
         **(instruction.microservice_response or {}),

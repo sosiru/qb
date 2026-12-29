@@ -1,6 +1,15 @@
 version: "3.9"
 
 x-django-env: &django-env
+  # Deployment environment (see docs/go-live.md). ENV: development | stage | production.
+  ENV: ${ENV:-}
+  DOMAIN: ${DOMAIN:-tanzira.co.ke}
+  DEMO_DATA_ENABLED: ${DEMO_DATA_ENABLED:-}
+  PRIVATE_NETWORK_ONLY: ${PRIVATE_NETWORK_ONLY:-}
+  PRIVATE_NETWORK_CIDRS: ${PRIVATE_NETWORK_CIDRS:-}
+  TRUST_PROXY_HEADERS: ${TRUST_PROXY_HEADERS:-}
+  EXTRA_ALLOWED_HOSTS: ${EXTRA_ALLOWED_HOSTS:-}
+  ACTIVITY_LOG_API_TOKEN: ${ACTIVITY_LOG_API_TOKEN:-}
   DJANGO_DEBUG: false
   DJANGO_SETTINGS_MODULE: qb.settings
   DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}

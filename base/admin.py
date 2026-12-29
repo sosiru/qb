@@ -9,6 +9,7 @@ from notifications.models import NotificationEvent, NotificationTemplate
 from reports.models import ReportExport
 
 from .models import (
+    Bank,
     CircuitBreakerState,
     ExpenseCategory,
     IdempotencyRecord,
@@ -580,3 +581,10 @@ class ReportExportAdmin(TimestampedAdminMixin, admin.ModelAdmin):
 admin.site.site_header = "QuickBills Administration"
 admin.site.site_title = "QuickBills Admin"
 admin.site.index_title = "Operations Console"
+
+
+@admin.register(Bank)
+class BankAdmin(admin.ModelAdmin):
+    list_display = ("name", "code", "paybill_number", "paybill_verified", "active")
+    list_filter = ("paybill_verified", "active")
+    search_fields = ("name", "short_name", "code", "paybill_number")

@@ -61,6 +61,12 @@ class NotificationInterface:
         if not recipients:
             logger.error("No recipients provided.")
             raise NotificationDispatchError("No recipients provided.")
+        if notification_type == "sms":
+            # The bus only accepts 254 + 9 digits (2547XXXXXXXX / 2541XXXXXXXX).
+            from eusers.utils import normalize_phone_number
+
+            recipients = [normalize_phone_number(r) or r for r in recipients]
+        # `context` is required by the bus (an empty object at minimum).
         context = {
             "message": str(message),
         }
@@ -73,12 +79,17 @@ class NotificationInterface:
             "recipients": recipients,
             "context": context,
         }
-        logger.info("Payload prepared: %s", payload)
+        logger.info(
+            "notify.send type=%s template=%s unique_identifier=%s recipients=%s",
+            notification_type,
+            template,
+            payload["unique_identifier"],
+            len(recipients),
+        )
         headers = {
             "X-API-KEY": self.api_key,
             "User-Agent": "QuickBills/1.0",
         }
-        logger.info("Sending POST request to %s", self.base_url)
         try:
             response = requests.post(
                 self.base_url,
@@ -86,27 +97,45 @@ class NotificationInterface:
                 json=payload,
                 timeout=self.timeout,
             )
-            status_code = response.status_code
-            body = response.text
-            response.raise_for_status()
-            logger.info("Response received. Status code: %s", status_code)
-            result = json.loads(body or "{}")
-            logger.info("Notification sent successfully. Response: %s", result)
-            return result
-        except requests.HTTPError as exc:
-            body = exc.response.text if exc.response is not None else ""
-            logger.exception(
-                "HTTP error while sending notification. Status: %s, Body: %s",
-                exc.response.status_code if exc.response is not None else None,
-                body,
-            )
-            raise NotificationDispatchError(body or str(exc))
         except (requests.RequestException, OSError) as e:
             logger.exception("Network error while sending notification.")
             raise NotificationDispatchError(str(e))
-        except Exception:
-            logger.exception("Unexpected error while sending notification.")
-            raise
+        try:
+            result = json.loads(response.text or "{}")
+        except ValueError:
+            result = {}
+        result = result if isinstance(result, dict) else {}
+        status_code = response.status_code
+        if status_code == 503 and result.get("code") == "999.999.999":
+            # "Notification saved but queue unavailable": the bus has it and will deliver it — do NOT resend.
+            logger.warning(
+                "notify.saved_queue_unavailable unique_identifier=%s notification_id=%s",
+                payload["unique_identifier"],
+                result.get("notification_id") or "",
+            )
+            return {**result, "saved": True, "queued": False, "status_code": status_code}
+        if status_code >= 400:
+            # No envelope on the bus: `error` for auth failures (401/403), `message` otherwise.
+            reason = result.get("error") or result.get("message") or response.text[:200] or f"HTTP {status_code}"
+            retry_after = getattr(response, "headers", {}).get("Retry-After") if status_code == 429 else None
+            logger.error(
+                "notify.http_error status_code=%s code=%s retry_after=%s reason=%s",
+                status_code,
+                result.get("code") or "",
+                retry_after or "",
+                reason,
+            )
+            if retry_after:
+                reason = f"{reason} (rate limited; retry after {retry_after}s)"
+            raise NotificationDispatchError(f"Notification service returned HTTP {status_code}: {reason}")
+        if result.get("code") and result.get("code") != "100.000.000":
+            raise NotificationDispatchError(result.get("message") or f"Notification service returned code {result.get('code')}.")
+        logger.info(
+            "notify.queued unique_identifier=%s notification_id=%s",
+            payload["unique_identifier"],
+            result.get("notification_id") or "",
+        )
+        return result
 
 
 def notifications_dispatch_enabled():
@@ -728,6 +757,45 @@ def process_notification_event(event):
     event.last_error = ""
     event.save(update_fields=["status", "sent_at", "provider_response", "last_error", "updated_at"])
     return response
+
+
+NOTIFY_DELIVERY_STATUSES = {"Confirmation Pending", "Sent", "Failed"}
+
+
+def record_notification_delivery_status(payload):
+    """Store the bus's delivery status on the matching event (by unique_identifier, then notification_id).
+
+    Webhooks are unsigned, so this only records information: it never re-sends or changes the send status.
+    Retries of the same callback simply overwrite the same fields (idempotent).
+    """
+    payload = payload if isinstance(payload, dict) else {}
+    unique_identifier = str(payload.get("unique_identifier") or "").strip()
+    notification_id = str(payload.get("notification_id") or "").strip()
+    status = str(payload.get("status") or "").strip()
+    event = None
+    if unique_identifier:
+        event = NotificationEvent.objects.filter(unique_identifier=unique_identifier).order_by("-created_at").first()
+    if event is None and notification_id:
+        event = NotificationEvent.objects.filter(provider_response__notification_id=notification_id).first()
+    if event is None or status not in NOTIFY_DELIVERY_STATUSES:
+        logger.info(
+            "notify.webhook.ignored unique_identifier=%s notification_id=%s status=%s matched=%s",
+            unique_identifier,
+            notification_id,
+            status,
+            bool(event),
+        )
+        return None
+    delivery = {
+        "status": status,
+        "notification_id": notification_id,
+        "sent_time": str(payload.get("sent_time") or ""),
+        "message": str(payload.get("message") or "")[:255],
+    }
+    event.provider_response = {**(event.provider_response or {}), "delivery": delivery}
+    event.save(update_fields=["provider_response", "updated_at"])
+    logger.info("notify.webhook.recorded event_id=%s status=%s", event.id, status)
+    return event
 
 
 def ensure_product_update_template():

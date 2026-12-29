@@ -186,10 +186,24 @@ class ExpenseCategory(TimestampedModel):
         super().save(*args, **kwargs)
 
 
-class BankDirectory(TimestampedModel):
+class Bank(TimestampedModel):
+    """A Kenyan bank and the M-PESA paybill that credits its customers' accounts.
+
+    Bank payouts go to `paybill_number` with the customer's account number as the account
+    reference, so users only pick the bank (by `code`, the CBK bank code) and type the account
+    number. Only banks with a verified paybill are routable (see base.banks.resolve_bank_destination).
+    """
+
     id = models.UUIDField(primary_key=True, default=generate_uuid, editable=False)
     name = models.CharField(max_length=120)
-    code = models.CharField(max_length=20, unique=True)
+    short_name = models.CharField(max_length=60, blank=True, default="")
+    code = models.CharField(max_length=20, unique=True, help_text="CBK bank code, e.g. 01 for KCB")
+    paybill_number = models.CharField(max_length=12, blank=True, default="")
+    paybill_verified = models.BooleanField(default=False, help_text="Paybill confirmed from the bank's official source")
+    account_format = models.CharField(max_length=120, blank=True, default="", help_text="What goes in the M-PESA account field")
+    account_min_length = models.PositiveSmallIntegerField(null=True, blank=True)
+    account_max_length = models.PositiveSmallIntegerField(null=True, blank=True)
+    source_url = models.URLField(max_length=300, blank=True, default="")
     active = models.BooleanField(default=True)
 
     class Meta:
@@ -197,6 +211,10 @@ class BankDirectory(TimestampedModel):
 
     def __str__(self):
         return f"{self.name} ({self.code})"
+
+    @property
+    def routable(self):
+        return bool(self.active and self.paybill_number and self.paybill_verified)
 
 
 class Payee(TimestampedModel):

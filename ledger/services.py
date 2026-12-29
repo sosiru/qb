@@ -2,6 +2,7 @@ import logging
 import secrets
 import time
 from decimal import Decimal
+from urllib.parse import urlparse
 
 import requests
 from django.conf import settings
@@ -58,12 +59,40 @@ class IdempotencyConflict(LedgerError):
     pass
 
 
+class PaymentGatewayError(LedgerError):
+    """A non-2xx answer from the payment gateway, with the envelope's `error`/`message` as the text."""
+
+    def __init__(self, message, *, status_code=None, retry_after=None, body=None):
+        super().__init__(message)
+        self.status_code = status_code
+        self.retry_after = retry_after
+        self.body = body or {}
+
+    @property
+    def broker_down(self):
+        # The gateway saved the payment/transfer but could not queue it ("[Errno 111] Connection refused").
+        return self.status_code == 500 and "connection refused" in str(self).lower()
+
+    @property
+    def idempotency_conflict(self):
+        return self.status_code == 400 and "idempotency_key was already used" in str(self)
+
+
 class InsufficientLedgerFunds(LedgerError):
     def __init__(self, account, amount_minor, available_balance_minor):
         super().__init__("Insufficient available balance.")
         self.account = account
         self.amount_minor = amount_minor
         self.available_balance_minor = available_balance_minor
+
+
+def gateway_base_url(url):
+    """Configured payment URL → API base. A bare host (PAYMENT_SERVICE_URL, e.g. https://payment.tanzira.co.ke)
+    means the payment gateway, whose API lives under /api/v1/core; URLs with a path are used as given."""
+    url = (url or "").strip().rstrip("/")
+    if url and urlparse(url).path in ("", "/"):
+        url = f"{url}/api/v1/core"
+    return url
 
 
 class PesaWayEventConfig:
@@ -94,6 +123,12 @@ class PesaWayPayoutRouter:
         self.recipient_type = str(recipient_type or "").upper()
         self.mobile_channel_validator = mobile_channel_validator
 
+    def _paybill_payload(self, paybill, reason, account_reference=""):
+        payload = {"account_number": paybill, "channel": "MPESA Paybill", "reason": reason}
+        if account_reference:
+            payload["account_reference"] = account_reference
+        return payload
+
     def route(self):
         destination_type = str(self.destination.get("type") or self.recipient_type or "").upper()
         reason = self.destination.get("reason") or "QuickBills payout"
@@ -102,11 +137,19 @@ class PesaWayPayoutRouter:
             account_number = str(self.destination.get("paybill_number") or self.destination.get("account_number") or "").strip()
             if not account_number:
                 raise LedgerError("PesaWay B2B Paybill payout requires provider_payload.account_number.")
-            return PesaWayEventConfig.b2b_event_slug(), {
-                "account_number": account_number,
-                "channel": "MPESA Paybill",
-                "reason": reason,
-            }
+            return PesaWayEventConfig.b2b_event_slug(), self._paybill_payload(account_number, reason)
+        if (
+            destination_type in {"BANK", "BANK_TRANSFER"}
+            and self.destination.get("paybill_number")
+            and getattr(settings, "PESAWAY_BANK_VIA_PAYBILL", False)
+        ):
+            # Bank payout routed through the bank's M-PESA paybill (see base.banks): the customer's account
+            # number travels as the paybill account reference. OFF by default — the gateway's PesaWay B2B
+            # paybill payload has no account-reference field yet, so this needs gateway support first.
+            if not self.destination.get("account_reference"):
+                raise LedgerError("Bank payout via paybill requires the bank account number as account_reference.")
+            return PesaWayEventConfig.b2b_event_slug(), self._paybill_payload(
+                str(self.destination["paybill_number"]).strip(), reason, str(self.destination["account_reference"]).strip())
         if destination_type in {"TILL", "B2B_TILL"}:
             account_number = str(self.destination.get("till_number") or self.destination.get("account_number") or "").strip()
             if not account_number:
@@ -136,11 +179,7 @@ class PesaWayPayoutRouter:
                 "reason": reason,
             }
         if self.destination.get("paybill_number"):
-            return PesaWayEventConfig.b2b_event_slug(), {
-                "account_number": str(self.destination.get("paybill_number") or "").strip(),
-                "channel": "MPESA Paybill",
-                "reason": reason,
-            }
+            return PesaWayEventConfig.b2b_event_slug(), self._paybill_payload(str(self.destination.get("paybill_number") or "").strip(), reason)
         if self.destination.get("till_number"):
             return PesaWayEventConfig.b2b_event_slug(), {
                 "account_number": str(self.destination.get("till_number") or "").strip(),
@@ -616,7 +655,11 @@ class PaymentService:
     PROCESSING_TIMEOUT_SECONDS = 300
     MAX_STATUS_QUERY_ATTEMPTS = 5
     LIPASYNC_SUCCESS_STATUSES = {"CAPTURED", "COMPLETED", "SETTLED", "SUCCESS"}
-    LIPASYNC_FAILURE_STATUSES = {"FAILED", "CANCELLED", "EXPIRED", "DISPUTED", "REFUNDED", "MANUAL_REVIEW"}
+    # Payment gateway (/api/v1/core): an M-PESA collection is only collected once SETTLED; payouts end in SUCCESS.
+    GATEWAY_SUCCESS_STATUSES = {"SETTLED", "SUCCESS"}
+    LIPASYNC_FAILURE_STATUSES = {"FAILED", "CANCELLED", "EXPIRED", "DISPUTED", "REFUNDED"}
+    # Outcome unknown at the provider: never resend, never auto-fail (that would release funds that may have moved).
+    MANUAL_REVIEW_STATUSES = {"MANUAL_REVIEW"}
     LIPASYNC_PENDING_STATUSES = {
         "INITIATED",
         "QUEUED",
@@ -626,11 +669,13 @@ class PaymentService:
         "AUTHORIZED",
         "PARTIALLY_CAPTURED",
         "PARTIALLY_REFUNDED",
+        "CAPTURED",
+        "MANUAL_REVIEW",
     }
 
     def __init__(self, *, sandbox=None, base_url=None, api_key=None, timeout=None):
         self.sandbox = getattr(settings, "PAYMENT_MICROSERVICE_SANDBOX", True) if sandbox is None else sandbox
-        self.base_url = (base_url or getattr(settings, "PAYMENT_MICROSERVICE_URL", "")).rstrip("/")
+        self.base_url = (base_url or gateway_base_url(getattr(settings, "PAYMENT_MICROSERVICE_URL", ""))).rstrip("/")
         self.api_key = api_key if api_key is not None else getattr(settings, "PAYMENT_MICROSERVICE_API_KEY", "")
         self.timeout = timeout or getattr(settings, "PAYMENT_MICROSERVICE_TIMEOUT_SECONDS", 30)
 
@@ -837,6 +882,8 @@ class PaymentService:
                 return payment_request
             if payment_request.request_id and payment_request.response_payload:
                 return payment_request
+            if self._needs_manual_review(payment_request):
+                return payment_request
             tx = tx or payment_request.transaction
             request_payload = payment_request.request_payload or {}
             operation = payment_request.operation
@@ -872,7 +919,11 @@ class PaymentService:
                 provider_path,
                 payment_request.originator_ref,
             )
-            response_payload = self._post(provider_path, provider_payload)
+            try:
+                # Retries of the same request reuse the stored payload, i.e. the same idempotency_key.
+                response_payload = self._post(provider_path, provider_payload)
+            except PaymentGatewayError as exc:
+                return self._handle_submit_error(payment_request, exc)
             normalized_payload = self._normalize_microservice_payload(response_payload, payment_request=payment_request)
             logger.info(
                 "payment.request.submitted payment_request_id=%s provider_request_id=%s normalized_status=%s terminal=%s",
@@ -904,7 +955,7 @@ class PaymentService:
             if payment_request.operation == PaymentRequest.Operation.PAYOUT:
                 status_path = f"/outbound-transfers/{payment_request.request_id}/status/"
             else:
-                status_path = f"/inbound-transfers/{payment_request.request_id}/status/"
+                status_path = f"/inbound-payments/{payment_request.request_id}/status/"
             response_payload = self._get(status_path)
             payment_request.last_query_at = timezone.now()
             payment_request.response_payload = response_payload
@@ -917,9 +968,7 @@ class PaymentService:
                 normalized_payload.get("status") or "",
                 normalized_payload.get("status") in (self.LIPASYNC_SUCCESS_STATUSES | self.LIPASYNC_FAILURE_STATUSES),
             )
-            if normalized_payload.get("status") in (
-                self.LIPASYNC_SUCCESS_STATUSES | self.LIPASYNC_FAILURE_STATUSES
-            ):
+            if "success" in normalized_payload or normalized_payload.get("manual_review"):
                 self.handle_webhook({**response_payload, **normalized_payload})
             return response_payload
         payload = {"originator_ref": payment_request.originator_ref, "request_id": payment_request.request_id}
@@ -1047,7 +1096,13 @@ class PaymentService:
             )
             payment_request.response_payload = payload
             payment_request.last_error = ""
-            payment_request.save(update_fields=["request_id", "last_error", "response_payload", "updated_at"])
+            if normalized_payload.get("manual_review"):
+                self._flag_manual_review(
+                    payment_request,
+                    str(payload.get("failure_reason") or "Gateway reported MANUAL_REVIEW: the outcome is unknown."),
+                    save=False,
+                )
+            payment_request.save(update_fields=["request_id", "last_error", "request_payload", "response_payload", "updated_at"])
             return payment_request
         success = bool(payload.get("success"))
         self._validate_terminal_payload(payment_request, tx, payload)
@@ -1167,6 +1222,54 @@ class PaymentService:
             identifiers.append(f"request_id={request_id}")
         raise LedgerError(f"Payment request not found for webhook ({', '.join(identifiers)}).")
 
+    def _needs_manual_review(self, payment_request):
+        return bool((payment_request.request_payload or {}).get("manual_review"))
+
+    def _flag_manual_review(self, payment_request, reason, *, save=True):
+        """Outcome unknown at the gateway: keep funds reserved, never resend, never auto-fail; ops resolve it."""
+        request_payload = dict(payment_request.request_payload or {})
+        request_payload["manual_review"] = True
+        request_payload["manual_review_reason"] = str(reason)[:255]
+        payment_request.request_payload = request_payload
+        payment_request.last_error = f"Needs manual review (do not resend): {reason}"[:255]
+        logger.warning(
+            "payment.manual_review payment_request_id=%s originator_ref=%s request_id=%s reason=%s",
+            payment_request.id,
+            payment_request.originator_ref,
+            payment_request.request_id,
+            reason,
+        )
+        instruction_id = request_payload.get("instruction_id") or (request_payload.get("metadata") or {}).get("instruction_id")
+        if instruction_id:
+            from base.models import PaymentInstruction
+
+            instruction = PaymentInstruction.objects.filter(id=instruction_id).first()
+            if instruction:
+                instruction.microservice_response = {
+                    **(instruction.microservice_response or {}),
+                    "dispatch_status": "MANUAL_REVIEW",
+                    "manual_review_reason": str(reason)[:255],
+                }
+                instruction.save(update_fields=["microservice_response", "updated_at"])
+        if save:
+            payment_request.save(update_fields=["request_payload", "last_error", "updated_at"])
+        return payment_request
+
+    def _handle_submit_error(self, payment_request, exc):
+        if payment_request.operation == PaymentRequest.Operation.PAYOUT and (exc.status_code == 500 or exc.idempotency_conflict):
+            # 500 on transfer initiate (e.g. broker down): the transfer is saved as QUEUED but never sent, and
+            # repeating the key does not requeue it. A key conflict means a transfer with this key already exists.
+            # Either way the outcome needs a human; resending or failing could double-pay or release moved funds.
+            return self._flag_manual_review(payment_request, f"Transfer initiate returned HTTP {exc.status_code}: {exc}")
+        if payment_request.operation != PaymentRequest.Operation.PAYOUT and exc.broker_down:
+            # The payment was saved but never sent to the customer, so no prompt went out. Ending this attempt means
+            # any retry starts a new request with a NEW idempotency key, as the gateway requires.
+            return self.fail_processing_request(
+                payment_request,
+                "The payment gateway queue was unavailable, so no M-PESA prompt was sent. Please try again.",
+            )
+        raise exc
+
     def fail_processing_request(self, payment_request, reason):
         payload = {
             **(payment_request.response_payload or {}),
@@ -1200,6 +1303,8 @@ class PaymentService:
                 payment_request = PaymentRequest.objects.select_for_update().select_related("transaction").get(id=payment_request_id)
                 if payment_request.status != PaymentRequest.Status.PROCESSING:
                     continue
+                if self._needs_manual_review(payment_request):
+                    continue
                 if self._status_query_attempt_count(payment_request) >= max_attempts:
                     continue
                 query_error = None
@@ -1223,6 +1328,25 @@ class PaymentService:
                         query_error = exc
                         payment_request.refresh_from_db()
                         self._record_status_query_attempt(payment_request, outcome="QUERY_FAILED", error=exc)
+                elif (
+                    query_status
+                    and not self.sandbox
+                    and not payment_request.request_id
+                    and (payment_request.request_payload or {}).get("provider_payload")
+                ):
+                    # The initiate call never returned a gateway id (timeout, 429, 502...). Resend the stored request
+                    # with the SAME idempotency key: the gateway returns the original if it already has it.
+                    try:
+                        self._submit_payment_request(payment_request)
+                        queried = True
+                        outcome = "RESUBMITTED"
+                    except Exception as exc:
+                        query_error = exc
+                        outcome = "RESUBMIT_FAILED"
+                    payment_request.refresh_from_db()
+                    if self._needs_manual_review(payment_request):
+                        continue
+                    self._record_status_query_attempt(payment_request, outcome=outcome, error=query_error or "")
                 else:
                     self._record_status_query_attempt(
                         payment_request,
@@ -1265,80 +1389,69 @@ class PaymentService:
         }
         if self.api_key:
             if self._is_pesaway_core():
-                headers["X-API-KEY"] = self.api_key
+                # The gateway identifies the calling system by this exact header.
+                headers["X-Api-Key"] = self.api_key
             else:
                 headers["Authorization"] = f"Bearer {self.api_key}"
         return headers
 
     def _post(self, path, payload):
-        logger.info("payment.http.post.start path=%s", path)
-        if not self.base_url:
-            logger.error("PAYMENT_MICROSERVICE_URL is not configured.")
-            raise LedgerError("PAYMENT_MICROSERVICE_URL is not configured.")
-        url = f"{self.base_url}{path}"
-        headers = self._headers()
-        logger.info(
-            "payment.http.post.request url=%s has_api_key=%s payload_keys=%s",
-            url,
-            bool(headers.get("X-API-KEY") or headers.get("Authorization")),
-            sorted(payload.keys()),
-        )
-        try:
-            response = requests.post(
-                url,
-                json=payload,
-                headers=headers,
-                timeout=self.timeout,
-            )
-            logger.info("payment.http.post.response_status url=%s status_code=%s", url, response.status_code)
-            response.raise_for_status()
-            result = response.json()
-            logger.info("payment.http.post.response_body url=%s body=%s", url, result)
-            return result
-        except requests.HTTPError:
-            logger.exception(
-                "POST request failed. Status=%s Body=%s",
-                response.status_code,
-                response.text,
-            )
-            raise LedgerError(response.text)
-        except requests.RequestException as e:
-            logger.exception("POST request failed.")
-            raise LedgerError(str(e))
+        return self._request("POST", path, payload)
 
     def _get(self, path):
-        logger.info("payment.http.get.start path=%s", path)
+        return self._request("GET", path)
+
+    def _request(self, method, path, payload=None):
         if not self.base_url:
             logger.error("PAYMENT_MICROSERVICE_URL is not configured.")
             raise LedgerError("PAYMENT_MICROSERVICE_URL is not configured.")
         url = f"{self.base_url}{path}"
         headers = self._headers()
         logger.info(
-            "payment.http.get.request url=%s has_api_key=%s",
+            "payment.http.request method=%s url=%s has_api_key=%s payload_keys=%s",
+            method,
             url,
-            bool(headers.get("X-API-KEY") or headers.get("Authorization")),
+            bool(headers.get("X-Api-Key") or headers.get("Authorization")),
+            sorted((payload or {}).keys()),
         )
         try:
-            response = requests.get(
-                url,
-                headers=headers,
-                timeout=self.timeout,
-            )
-            logger.info("payment.http.get.response_status url=%s status_code=%s", url, response.status_code)
-            response.raise_for_status()
-            result = response.json()
-            logger.info("payment.http.get.response_body url=%s body=%s", url, result)
-            return result
-        except requests.HTTPError:
-            logger.exception(
-                "GET request failed. Status=%s Body=%s",
-                response.status_code,
-                response.text,
-            )
-            raise LedgerError(response.text)
+            response = requests.request(method, url, json=payload, headers=headers, timeout=self.timeout)
         except requests.RequestException as e:
-            logger.exception("GET request failed.")
+            logger.exception("payment.http.request_failed method=%s url=%s", method, url)
             raise LedgerError(str(e))
+        logger.info("payment.http.response method=%s url=%s status_code=%s", method, url, response.status_code)
+        try:
+            body = response.json()
+        except ValueError:
+            body = None  # 405 has an empty body; an unknown URL is an HTML 404.
+        if response.status_code >= 400:
+            raise self._gateway_error(response, body)
+        if not isinstance(body, dict):
+            raise PaymentGatewayError(
+                f"Payment gateway returned a non-JSON response (HTTP {response.status_code}).",
+                status_code=response.status_code,
+            )
+        logger.info("payment.http.response_body method=%s url=%s body=%s", method, url, body)
+        return body
+
+    def _gateway_error(self, response, body):
+        body = body if isinstance(body, dict) else {}
+        # Envelope {success, message, data, error}: `error` is the specific reason, `message` the summary.
+        message = body.get("error") or body.get("message") or body.get("detail") or ""
+        if isinstance(message, (dict, list)):
+            message = str(message)
+        message = str(message or f"Payment gateway returned HTTP {response.status_code}.")
+        retry_after = None
+        if response.status_code == 429:
+            try:
+                retry_after = int(float(response.headers.get("Retry-After") or 0)) or None
+            except (TypeError, ValueError):
+                retry_after = None
+            message = f"Payment gateway rate limit reached; retry after {retry_after or 'a short wait'} seconds. {message}".strip()
+        logger.warning(
+            "payment.http.error status_code=%s retry_after=%s message=%s", response.status_code, retry_after, message
+        )
+        return PaymentGatewayError(message, status_code=response.status_code, retry_after=retry_after, body=body)
 
     def _supports_status_query(self):
         return self._is_pesaway_core() or ("lipasync.com" not in self.base_url and "/core/payments/qb" not in self.base_url)
@@ -1486,7 +1599,11 @@ class PaymentService:
             "confirmation_key": str(payload.get("confirmation_key") or ""),
             "status": status,
         }
-        if status in self.LIPASYNC_SUCCESS_STATUSES or event in {"payment.captured", "payment.settled", "inbound_payment.captured", "inbound_payment.settled", "outbound_transfer.success"}:
+        gateway = (self._is_pesaway_core() and not self.sandbox) or event.startswith(("inbound_payment.", "outbound_transfer."))
+        success_statuses = self.GATEWAY_SUCCESS_STATUSES if gateway else self.LIPASYNC_SUCCESS_STATUSES
+        if status in self.MANUAL_REVIEW_STATUSES:
+            normalized["manual_review"] = True
+        elif status in success_statuses or event in {"payment.captured", "payment.settled", "inbound_payment.settled", "outbound_transfer.success"}:
             normalized["success"] = True
         elif status in self.LIPASYNC_FAILURE_STATUSES or event in {
             "payment.failed",
@@ -1499,7 +1616,8 @@ class PaymentService:
             reason = payload.get("failure_reason") or payload.get("message") or payload.get("error")
             normalized["failure_reason"] = str(reason or f"Payment {status.lower() or event.split('.')[-1]}")[:255]
             normalized["error"] = normalized["failure_reason"]
-        elif "success" in payload and status not in self.LIPASYNC_PENDING_STATUSES:
+        elif "success" in payload and not gateway and status not in self.LIPASYNC_PENDING_STATUSES:
+            # Legacy Lipasync callbacks only: the gateway's envelope `success` means "request accepted", not "paid".
             normalized["success"] = bool(payload.get("success"))
         return normalized
 

@@ -15,9 +15,11 @@ Every demo user signs in with the same password (default Demo@2026); in DEBUG th
 login response includes `dev_otp`, so no SMS is needed.
 """
 import random
+from io import StringIO
 from datetime import date, timedelta
 from decimal import Decimal
 
+from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
@@ -25,7 +27,7 @@ from django.utils import timezone
 from api.models import IntegrationApiKey
 from audit.models import AuditLog
 from base.models import (
-    BankDirectory, Organization, OrganizationInvite, OrganizationMembership, Payee, PayeePreset,
+    Bank, Organization, OrganizationInvite, OrganizationMembership, Payee, PayeePreset,
     PaymentBatch, PaymentInstruction, PaymentSchedule,
 )
 from base.services import (
@@ -41,9 +43,14 @@ from ledger.services import (
 from notifications.models import NotificationEvent, NotificationTemplate
 from reports.models import ReportExport
 
+from qb.environment import demo_data_command
+
 A = User.AccountType
 ROLE = OrganizationMembership.Role
 KES = lambda amount: Decimal(str(amount)).quantize(Decimal("0.01"))  # noqa: E731
+
+# Demo login handed to reviewers: phone + its own password (not the shared demo password).
+DEMO_LOGIN = ("254710956633", "2755", "Stephen Osiru")
 
 USERS = [
     # phone, name, email, account type
@@ -98,6 +105,7 @@ def fee(amount):
     return KES(Decimal(amount) * SERVICE_FEE_BPS / 10000)
 
 
+@demo_data_command
 class Command(BaseCommand):
     help = "Seed a complete QuickBills demo dataset (users, organizations, wallets, payees, batches, notifications)."
 
@@ -118,8 +126,10 @@ class Command(BaseCommand):
     def seed(self, password):
         ensure_ledger_defaults()
         seed_predefined_expense_categories()
-        for name, code in BANKS:
-            BankDirectory.objects.get_or_create(code=code, defaults={"name": name})
+        # The verified bank directory (codes, paybills, routing) — same data go-live loads.
+        call_command("load_banks", stdout=StringIO())
+        for name, code in BANKS:  # fallback if the directory file is missing a bank used below
+            Bank.objects.get_or_create(code=code, defaults={"name": name})
         for label, kind, paybill, till, category in PRESETS:
             PayeePreset.objects.get_or_create(label=label, defaults={
                 "payee_type": kind, "paybill_number": paybill, "till_number": till, "expense_category": category,
@@ -136,8 +146,15 @@ class Command(BaseCommand):
             User.objects.filter(pk=user.pk).update(date_joined=days_ago(90 - i * 3), created_at=days_ago(90 - i * 3))
             users[phone] = user
 
+        # The shared demo login (own password): platform super admin who is also admin of Kilimani Heights,
+        # so it can switch across every organisation and individual account.
+        demo = User.objects.create_user(DEMO_LOGIN[0], DEMO_LOGIN[1], full_name=DEMO_LOGIN[2], email="stephen@quickbills.demo",
+                                        account_type=A.SUPERADMIN, is_phone_verified=True, is_staff=True, is_superuser=True)
+        ensure_user_wallets(demo)
+
         kilimani = self.organization(users["254711000001"], "Kilimani Heights Management", "PVT-2019-KH8812", "VERIFIED", [
             (users["254711000002"], ROLE.MAKER), (users["254711000003"], ROLE.CHECKER), (users["254711000004"], ROLE.VIEWER),
+            (demo, ROLE.ADMIN),
         ])
         savannah = self.organization(users["254722000001"], "Savannah Logistics Ltd", "PVT-2021-SL4410", "PENDING", [
             (users["254722000002"], ROLE.MAKER),
@@ -339,6 +356,7 @@ class Command(BaseCommand):
             "notifications": NotificationEvent.objects.count(),
         }
         self.stdout.write(self.style.SUCCESS("QuickBills demo data created: " + ", ".join(f"{v} {k}" for k, v in counts.items())))
-        self.stdout.write(f"Sign in with any of these phone numbers and the password {password!r} (OTP is returned as dev_otp in DEBUG):")
+        self.stdout.write(f"Demo login: {DEMO_LOGIN[0]} / {DEMO_LOGIN[1]} ({DEMO_LOGIN[2]}, admin of Kilimani Heights).")
+        self.stdout.write(f"Or sign in with any of these phone numbers and the password {password!r} (OTP is returned as dev_otp in DEBUG):")
         for phone, name, _, kind in USERS:
             self.stdout.write(f"  {phone}  {name:<24} {kind}")
