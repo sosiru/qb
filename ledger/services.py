@@ -291,6 +291,11 @@ def unique_transaction_reference(prefix="TRX"):
 
 
 def get_or_create_user_account(user, *, account_kind=Account.AccountKind.PRIMARY, currency="KES", name=""):
+    # Hot path (every dashboard / wallet read): an existing account needs no reference-data bootstrap, which
+    # costs ~120 get_or_create queries. Only a brand-new account seeds the ledger defaults first.
+    existing = Account.objects.filter(user=user, owner_type=Account.OwnerType.USER, account_kind=account_kind, currency=currency).first()
+    if existing is not None:
+        return existing
     ensure_ledger_defaults()
     account, _ = Account.objects.get_or_create(
         user=user,
@@ -307,6 +312,11 @@ def get_or_create_user_account(user, *, account_kind=Account.AccountKind.PRIMARY
 
 
 def get_or_create_organization_account(organization, *, account_kind=Account.AccountKind.PRIMARY, currency="KES", name=""):
+    # Hot path (every dashboard / wallet read): an existing account needs no reference-data bootstrap, which
+    # costs ~120 get_or_create queries. Only a brand-new account seeds the ledger defaults first.
+    existing = Account.objects.filter(organization=organization, owner_type=Account.OwnerType.ORGANIZATION, account_kind=account_kind, currency=currency).first()
+    if existing is not None:
+        return existing
     ensure_ledger_defaults()
     account, _ = Account.objects.get_or_create(
         organization=organization,

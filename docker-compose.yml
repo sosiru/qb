@@ -43,6 +43,11 @@ x-django-env: &django-env
   DB_PASSWORD: ${DATABASE_PASSWORD}
   DB_HOST: ${DATABASE_HOST}
   DB_PORT: ${DATABASE_PORT}
+  DB_CONN_MAX_AGE: ${DB_CONN_MAX_AGE:-60}
+  REDIS_URL: ${REDIS_URL:-}
+  # One process: base/scheduler.py runs the background loop per process (see Dockerfile).
+  WEB_CONCURRENCY: ${WEB_CONCURRENCY:-1}
+  GUNICORN_THREADS: ${GUNICORN_THREADS:-8}
 
 
 x-app-image: &app-image ${IMAGE_TAG}

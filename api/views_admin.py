@@ -23,9 +23,10 @@ def _admin_guard(request):
 
 
 def _client_meta(request):
-    forwarded = request.META.get("HTTP_X_FORWARDED_FOR")
+    from qb.private_network import request_ip
+
     return {
-        "ip_address": forwarded.split(",", 1)[0].strip() if forwarded else request.META.get("REMOTE_ADDR", ""),
+        "ip_address": request_ip(request.META),
         "user_agent": request.META.get("HTTP_USER_AGENT", "")[:255],
     }
 

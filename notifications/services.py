@@ -223,7 +223,7 @@ def _render_string(template, context):
 
 
 def _brand_logo_data_uri():
-    logo_path = Path(__file__).resolve().parent.parent / "reports" / "static" / "reports" / "quickbills-logo.png"
+    logo_path = Path(__file__).resolve().parent / "static" / "notifications" / "quickbills-logo-email.png"
     try:
         return "data:image/png;base64," + base64.b64encode(logo_path.read_bytes()).decode("ascii")
     except OSError:

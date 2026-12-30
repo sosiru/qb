@@ -3749,17 +3749,26 @@ def build_dashboard(user, organization_id=None):
             category_totals.setdefault(instruction.category, 0)
             category_totals[instruction.category] += instruction.amount_minor + instruction.fee_amount_minor
 
+        # Six-month trend in two queries (was two per month), bucketed by local month like created_at__year/__month.
+        trend_months = [_start_of_month(_add_months(timezone.localdate(), -offset, 1)) for offset in range(5, -1, -1)]
+        trend_window = {"created_at__date__gte": trend_months[0], "created_at__date__lte": _end_of_month(trend_months[-1])}
+        income_by_month, spend_by_month = {}, {}
+        for created_at, amount in LedgerTransactionRecord.objects.filter(
+            account__user=user, transaction_type__name="WalletTopup", **trend_window
+        ).values_list("created_at", "amount_minor"):
+            local = timezone.localtime(created_at)
+            income_by_month[(local.year, local.month)] = income_by_month.get((local.year, local.month), 0) + amount
+        for created_at, amount, fee in PaymentInstruction.objects.filter(batch__user=user, **trend_window).values_list(
+            "created_at", "amount_minor", "fee_amount_minor"
+        ):
+            local = timezone.localtime(created_at)
+            spend_by_month[(local.year, local.month)] = spend_by_month.get((local.year, local.month), 0) + amount + fee
+
         monthly_trend = []
-        for offset in range(5, -1, -1):
-            month_anchor = _start_of_month(_add_months(timezone.localdate(), -offset, 1))
+        for month_anchor in trend_months:
             month_key = (month_anchor.year, month_anchor.month)
-            month_income = 0
-            month_spend = 0
-            for entry in LedgerTransactionRecord.objects.select_related("transaction_type").filter(account__user=user, created_at__year=month_key[0], created_at__month=month_key[1]):
-                if entry.transaction_type.name == "WalletTopup":
-                    month_income += entry.amount_minor
-            for instruction in personal_instruction_queryset.filter(created_at__year=month_key[0], created_at__month=month_key[1]):
-                month_spend += instruction.amount_minor + instruction.fee_amount_minor
+            month_income = income_by_month.get(month_key, 0)
+            month_spend = spend_by_month.get(month_key, 0)
             monthly_trend.append(
                 {
                     "label": month_anchor.strftime("%b"),
@@ -3829,12 +3838,15 @@ def build_dashboard(user, organization_id=None):
             selected_organization = get_organization_for_user(user, organization_id)
         elif organizations_qs:
             selected_organization = organizations_qs[0]
+        # One grouped count for every organisation instead of one COUNT per organisation.
+        pending_by_org = dict(
+            PaymentBatch.objects.filter(
+                organization__in=organizations_qs, status=PaymentBatch.Status.PENDING_APPROVAL
+            ).values_list("organization").annotate(total=Count("id")).values_list("organization", "total")
+        ) if organizations_qs else {}
         for organization in organizations_qs:
             wallet = ensure_organization_wallet(organization)
-            pending_approvals = PaymentBatch.objects.filter(
-                organization=organization,
-                status=PaymentBatch.Status.PENDING_APPROVAL,
-            ).count()
+            pending_approvals = pending_by_org.get(organization.id, 0)
             organizations.append(
                 {
                     "organization_id": str(organization.id),
@@ -3852,21 +3864,14 @@ def build_dashboard(user, organization_id=None):
     if selected_organization:
         org_wallet = ensure_organization_wallet(selected_organization)
         recent_org_transactions = [_serialize_activity_instruction(item) for item in _instruction_queryset_for_user(user, str(selected_organization.id))[:5]]
-        member_counts = {
-            "total": OrganizationMembership.objects.filter(organization=selected_organization, is_active=True).count(),
-            "admins": OrganizationMembership.objects.filter(
-                organization=selected_organization, is_active=True, role=OrganizationMembership.Role.ADMIN
-            ).count(),
-            "makers": OrganizationMembership.objects.filter(
-                organization=selected_organization, is_active=True, role=OrganizationMembership.Role.MAKER
-            ).count(),
-            "checkers": OrganizationMembership.objects.filter(
-                organization=selected_organization, is_active=True, role=OrganizationMembership.Role.CHECKER
-            ).count(),
-            "viewers": OrganizationMembership.objects.filter(
-                organization=selected_organization, is_active=True, role=OrganizationMembership.Role.VIEWER
-            ).count(),
-        }
+        roles = OrganizationMembership.Role
+        member_counts = OrganizationMembership.objects.filter(organization=selected_organization, is_active=True).aggregate(
+            total=Count("id"),
+            admins=Count("id", filter=Q(role=roles.ADMIN)),
+            makers=Count("id", filter=Q(role=roles.MAKER)),
+            checkers=Count("id", filter=Q(role=roles.CHECKER)),
+            viewers=Count("id", filter=Q(role=roles.VIEWER)),
+        )
         dashboard["selected_organization"] = {
             "organization_id": str(selected_organization.id),
             "name": selected_organization.name,
@@ -3883,10 +3888,10 @@ def build_dashboard(user, organization_id=None):
                     "description": batch.description,
                     "status": batch.status,
                     "scheduled_for": batch.scheduled_for.isoformat(),
-                    "instruction_count": batch.instructions.count(),
+                    "instruction_count": batch.instruction_total,
                     "gross_amount_minor": batch.total_amount_minor + batch.fee_amount_minor,
                 }
-                for batch in list_batches(user, str(selected_organization.id))[:5]
+                for batch in list_batches(user, str(selected_organization.id)).annotate(instruction_total=Count("instructions"))[:5]
             ],
             "recent_transactions": recent_org_transactions,
             "member_counts": member_counts,
