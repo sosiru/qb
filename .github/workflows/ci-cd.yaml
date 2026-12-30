@@ -26,6 +26,9 @@ jobs:
   build-and-trigger:
 #    needs: test
     runs-on: ubuntu-latest
+    env:
+      # Keep the existing Docker Hub secret working until the repository variable is set.
+      DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME || secrets.DOCKERHUB_USERNAME }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -38,7 +41,6 @@ jobs:
 
       - name: Check Docker Hub settings
         env:
-          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
           if [[ -z "$DOCKERHUB_USERNAME" ]]; then
@@ -53,7 +55,7 @@ jobs:
       - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
+          username: ${{ env.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Determine environment
@@ -67,8 +69,6 @@ jobs:
 
       - name: Generate Docker Image Tag
         id: tag
-        env:
-          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
         run: |
           IMAGE_NAME="qb-backend"
           TIMESTAMP=$(date +"%Y-%m-%d_%H-%M-%S")
