@@ -30,6 +30,13 @@ class DemoFixtureTests(TestCase):
 
     @override_settings(BACKGROUND_COMMANDS_ENABLED=True)
     @patch.dict(os.environ, QUICKBILLS_BACKGROUND_COMMANDS_ENABLED="1", QUICKBILLS_FORCE_BACKGROUND_COMMANDS="1")
-    def test_import_does_not_start_background_payments(self):
-        with patch("sys.argv", ["manage.py", "load_demo_fixtures"]):
+    def test_scheduler_only_starts_for_application_processes(self):
+        for command in ("createsuperuser", "load_demo_fixtures", "shell", "migrate", "run_due_payments"):
+            with self.subTest(command=command), patch("sys.argv", ["/usr/src/app/manage.py", command]):
+                self.assertFalse(should_start_scheduler())
+        with patch("sys.argv", ["django-admin", "createsuperuser"]):
             self.assertFalse(should_start_scheduler())
+        with patch("sys.argv", ["gunicorn", "qb.wsgi:application"]):
+            self.assertTrue(should_start_scheduler())
+        with patch("sys.argv", ["manage.py", "runserver"]), patch.dict(os.environ, RUN_MAIN="true"):
+            self.assertTrue(should_start_scheduler())
