@@ -1,10 +1,8 @@
 """
 Load the JSON files in fixtures/ into a freshly migrated database.
 
-Reference tables that migrations already seed (notification templates, expense categories)
-are replaced by the exported copies so foreign keys in the fixtures line up. Records are
-reconciled with the current models (fields that no longer exist are dropped) and loaded in
-one transaction with constraint checks deferred, so file order does not matter.
+Reuse seeded reference rows and translate fixture foreign keys before inserting
+anything. The import and constraint checks run in one transaction.
 
     python manage.py migrate && python manage.py load_demo_fixtures
 """
@@ -20,7 +18,53 @@ from django.db import connection, transaction
 
 from qb.environment import demo_data_command
 
-REPLACED_MODELS = ("notifications.notificationtemplate", "base.expensecategory")
+# Parents precede children so composite keys use the database's UUIDs.
+REFERENCE_KEYS = {
+    "base.bank": ("code",),
+    "base.expensecategory": ("name",),
+    "notifications.notificationtemplate": ("event_type", "channel"),
+    "ledger.state": ("name",),
+    "ledger.accountfieldtype": ("name",),
+    "ledger.entrytype": ("name",),
+    "ledger.paymentmethod": ("name",),
+    "ledger.transactiontype": ("name",),
+    "ledger.balanceentrytype": ("name",),
+    "ledger.executionprofile": ("name",),
+    "ledger.ruleprofile": ("execution_profile", "order"),
+    "ledger.ruleprofilecommand": ("rule_profile", "order"),
+}
+
+
+def reuse_references(records):
+    remap = {}
+    for label, keys in REFERENCE_KEYS.items():
+        model = apps.get_model(label)
+        fields = [model._meta.get_field(key) for key in keys]
+        for record in records:
+            if record["model"].lower() != label:
+                continue
+            lookup = {}
+            for field in fields:
+                value = record["fields"][field.name]
+                if field.is_relation:
+                    value = remap.get((field.related_model._meta.label_lower, str(value)), value)
+                lookup[field.attname] = value
+            pk = model.objects.filter(**lookup).values_list("pk", flat=True).first()
+            if pk is not None:
+                remap[label, str(record["pk"])] = str(pk)
+            elif model.objects.filter(pk=record["pk"]).exists():
+                raise CommandError(f"Conflicting reference ID for {label}: {record['pk']}")
+
+    for record in records:
+        if (record["model"].lower(), str(record["pk"])) in remap:
+            continue
+        model = apps.get_model(record["model"])
+        for field in model._meta.fields:
+            if not field.is_relation or field.name not in record["fields"]:
+                continue
+            value = record["fields"][field.name]
+            record["fields"][field.name] = remap.get((field.related_model._meta.label_lower, str(value)), value)
+        yield record
 
 
 @demo_data_command
@@ -42,17 +86,14 @@ class Command(BaseCommand):
         records, dropped = [], Counter()
         for path in files:
             records.extend(self.reconcile(json.loads(path.read_text()), dropped))
-        present = {r["model"].lower() for r in records}
 
-        with transaction.atomic(), connection.constraint_checks_disabled():
-            for label in REPLACED_MODELS:
-                if label in present:
-                    apps.get_model(label).objects.all().delete()
+        with transaction.atomic():
+            records = list(reuse_references(records))
             loaded = Counter()
             for obj in serializers.deserialize("python", records, ignorenonexistent=True):
                 obj.save()
                 loaded[obj.object._meta.label] += 1
-        connection.check_constraints()
+            connection.check_constraints()
 
         for label, count in sorted(loaded.items()):
             self.stdout.write(f"  {label}: {count}")

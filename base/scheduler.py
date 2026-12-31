@@ -31,7 +31,9 @@ def should_start_scheduler():
     )
     if background_enabled != "1":
         return False
-    if "test" in sys.argv or "migrate" in sys.argv or "makemigrations" in sys.argv:
+    if set(sys.argv).intersection({
+        "test", "migrate", "makemigrations", "load_demo_fixtures", "loaddata", "go_live", "seed_demo_data",
+    }):
         return False
     if not getattr(settings, "BACKGROUND_COMMANDS_ENABLED", True):
         return False

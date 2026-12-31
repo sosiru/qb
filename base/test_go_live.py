@@ -308,6 +308,8 @@ class GoLiveCommandTests(TestCase):
     def test_with_demo_refused_in_production_and_check_reports_missing(self):
         with self.assertRaises(CommandError):
             self.run_go_live("--with-demo")
-        with self.assertRaises(CommandError) as ctx:
-            self.run_go_live("--check")
-        self.assertIn("DB_ENGINE", str(ctx.exception))  # tests run on SQLite
+        # Simulate invalid production configuration regardless of the test database.
+        with patch.dict(settings.DATABASES["default"], ENGINE="django.db.backends.sqlite3"):
+            with self.assertRaises(CommandError) as ctx:
+                self.run_go_live("--check")
+        self.assertIn("DB_ENGINE", str(ctx.exception))
