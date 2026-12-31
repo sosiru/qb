@@ -312,6 +312,8 @@ NOTIFY_EMAIL_TEMPLATE = os.environ.get("NOTIFY_EMAIL_TEMPLATE", "email_default")
 NOTIFY_LOGIN_SUCCESS_SMS_ENABLED = _env_bool("NOTIFY_LOGIN_SUCCESS_SMS_ENABLED", False)
 
 EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "django.core.mail.backends.smtp.EmailBackend")
+if ENV != deployment.DEVELOPMENT:
+    EMAIL_BACKEND = "notifications.email.NotifyBackend"
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "smtp.gmail.com")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
 EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "1") == "1"

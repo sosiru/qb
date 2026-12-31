@@ -42,7 +42,7 @@ class NotificationInterface:
             template=template or settings.NOTIFY_SMS_TEMPLATE,
         )
 
-    def send_email(self, message, recipients, *, unique_identifier=None, template=None, subject=None):
+    def send_email(self, message, recipients, *, unique_identifier=None, template=None, subject=None, attachments=None):
         return self._send(
             "email",
             message,
@@ -50,9 +50,10 @@ class NotificationInterface:
             unique_identifier=unique_identifier,
             template=template or settings.NOTIFY_EMAIL_TEMPLATE,
             subject=subject,
+            attachments=attachments,
         )
 
-    def _send(self, notification_type, message, recipients, *, unique_identifier=None, template=None, subject=None):
+    def _send(self, notification_type, message, recipients, *, unique_identifier=None, template=None, subject=None, attachments=None):
         logger.info("Starting notification dispatch.")
         if isinstance(recipients, str):
             recipients = [recipients]
@@ -72,6 +73,8 @@ class NotificationInterface:
         }
         if notification_type == "email" and subject:
             context["subject"] = str(subject)
+        if notification_type == "email" and attachments:
+            context["attachments"] = attachments
         payload = {
             "notification_type": notification_type,
             "template": template,
