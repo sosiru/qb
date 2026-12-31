@@ -42,7 +42,7 @@ class NotificationInterface:
             template=template or settings.NOTIFY_SMS_TEMPLATE,
         )
 
-    def send_email(self, message, recipients, *, unique_identifier=None, template=None, subject=None, attachments=None):
+    def send_email(self, message, recipients, *, unique_identifier=None, template=None, subject=None, attachments=None, origin_email=None):
         return self._send(
             "email",
             message,
@@ -51,9 +51,10 @@ class NotificationInterface:
             template=template or settings.NOTIFY_EMAIL_TEMPLATE,
             subject=subject,
             attachments=attachments,
+            origin_email=origin_email,
         )
 
-    def _send(self, notification_type, message, recipients, *, unique_identifier=None, template=None, subject=None, attachments=None):
+    def _send(self, notification_type, message, recipients, *, unique_identifier=None, template=None, subject=None, attachments=None, origin_email=None):
         logger.info("Starting notification dispatch.")
         if isinstance(recipients, str):
             recipients = [recipients]
@@ -73,6 +74,8 @@ class NotificationInterface:
         }
         if notification_type == "email" and subject:
             context["subject"] = str(subject)
+        if notification_type == "email" and origin_email:
+            context["origin_email"] = origin_email
         if notification_type == "email" and attachments:
             context["attachments"] = attachments
         payload = {
@@ -719,9 +722,11 @@ def send_notification_event(event):
     interface = NotificationInterface()
     if event.channel == "EMAIL":
         payload = build_notification_payload(event)
+        subject, text, html = build_email_message(event)
         return interface.send_email(
             payload["context"]["message"],
             event.recipients,
+            origin_email={"subject": subject, "message": text, "html": html},
             unique_identifier=event.unique_identifier,
             subject=payload["context"].get("subject"),
         )

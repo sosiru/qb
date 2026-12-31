@@ -1518,6 +1518,7 @@ class PaymentService:
                         "phone_number": phone_number,
                         "channel": channel,
                         "reason": extra_payload.get("reason") or "Wallet top-up",
+                        "account_reference": str(extra_payload.get("account_reference") or originator_ref)[-12:],
                     },
                 },
             )
