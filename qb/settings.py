@@ -168,6 +168,7 @@ CORS_ALLOW_METHODS = list(default_methods)
 CORS_ALLOW_HEADERS = list(default_headers) + [
     "idempotency-key",
     "x-idempotency-key",
+    "x-view-as",
     "x-api-key",
     "ngrok-skip-browser-warning",
 ]

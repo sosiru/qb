@@ -96,7 +96,18 @@ jobs:
             echo "Error: docker-compose.yml not found in repository!"
             exit 1
           fi
-          COMPOSE_B64=$(base64 -w 0 docker-compose.yml)
+          # Bind public origins to the release even when shared server settings are empty.
+          if [[ "${{ steps.env.outputs.env }}" == "prod" ]]; then
+            APP_ENV=production
+            PREFIX=""
+          else
+            APP_ENV=stage
+            PREFIX="stage-"
+          fi
+          COMPOSE_B64=$(sed -e "s|^  ENV: .*|  ENV: $APP_ENV|" \
+            -e "s|^  QUICKBILLS_URL: .*|  QUICKBILLS_URL: https://${PREFIX}quickbills.tanzira.co.ke|" \
+            -e "s|^  QUICKBILLS_API_URL: .*|  QUICKBILLS_API_URL: https://${PREFIX}api-quickbills.tanzira.co.ke/api/v1|" \
+            docker-compose.yml | base64 -w 0)
           echo "b64=$COMPOSE_B64" >> $GITHUB_OUTPUT
 
       - name: Prepare env_secrets payload

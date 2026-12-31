@@ -313,3 +313,23 @@ class GoLiveCommandTests(TestCase):
             with self.assertRaises(CommandError) as ctx:
                 self.run_go_live("--check")
         self.assertIn("DB_ENGINE", str(ctx.exception))
+
+
+class HostedBrowserTests(SimpleTestCase):
+    def test_production_login_preflight(self):
+        origin = "https://quickbills.tanzira.co.ke"
+        host = "api-quickbills.tanzira.co.ke"
+        conf = load_settings(ENV="production", DJANGO_SECRET_KEY="test", QUICKBILLS_URL=origin,
+                             QUICKBILLS_API_URL=f"https://{host}/api/v1")
+        headers = {"authorization", "content-type", "idempotency-key", "x-idempotency-key", "x-view-as"}
+        with self.settings(ALLOWED_HOSTS=conf["ALLOWED_HOSTS"], CORS_ALLOWED_ORIGINS=conf["CORS_ALLOWED_ORIGINS"],
+                           CORS_ALLOWED_ORIGIN_REGEXES=[], CORS_ALLOW_ALL_ORIGINS=False):
+            def preflight(site):
+                return self.client.options("/api/v1/auth/login/", secure=True, HTTP_HOST=host,
+                                           HTTP_ORIGIN=site, HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
+                                           HTTP_ACCESS_CONTROL_REQUEST_HEADERS=", ".join(headers))
+
+            response = preflight(origin)
+            self.assertEqual(response["Access-Control-Allow-Origin"], origin)
+            self.assertTrue(headers <= set(response["Access-Control-Allow-Headers"].lower().split(", ")))
+            self.assertNotIn("Access-Control-Allow-Origin", preflight("https://unrelated.example"))

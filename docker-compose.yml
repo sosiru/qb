@@ -3,6 +3,8 @@ version: "3.9"
 x-django-env: &django-env
   # Deployment environment (see docs/go-live.md). ENV: development | stage | production.
   ENV: ${ENV:-}
+  QUICKBILLS_URL: ${QUICKBILLS_URL:-}
+  QUICKBILLS_API_URL: ${QUICKBILLS_API_URL:-}
   DOMAIN: ${DOMAIN:-tanzira.co.ke}
   DEMO_DATA_ENABLED: ${DEMO_DATA_ENABLED:-}
   PRIVATE_NETWORK_ONLY: ${PRIVATE_NETWORK_ONLY:-}
