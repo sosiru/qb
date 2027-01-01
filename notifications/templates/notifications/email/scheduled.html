@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title }}</title></head>
+<body style="margin:0;background:#edf5fa;font-family:Arial,Helvetica,sans-serif;color:#082f49">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#edf5fa"><tr><td align="center" style="padding:30px 12px">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#ffffff" style="max-width:520px;border-radius:16px">
+<tr><td align="center" bgcolor="#ffffff" style="text-align:center;padding:24px 16px;border-radius:16px 16px 0 0;border-bottom:1px solid #e0f2fe">
+  <img src="{{ logo_url }}" width="168" alt="QuickBills" style="display:block;width:168px;max-width:100%;height:auto;margin:0 auto;border:0;color:#082f49;font:bold 23px Arial,sans-serif">
+</td></tr>
+{% if design == "flag" %}
+<tr><td bgcolor="#142b29" style="padding:32px 24px;text-align:center;border-top:7px solid #b91c1c;border-bottom:7px solid #15803d;color:white">
+<div style="font-size:13px;letter-spacing:5px;color:#bbf7d0">KENYA</div><h1 style="margin:12px 0 0;font-size:30px">{{ title }}</h1></td></tr>
+{% elif design == "festive" %}
+<tr><td bgcolor="#064e3b" align="center" style="padding:30px 20px;color:#fef3c7">
+<div style="font-size:25px;color:#fcd34d">&#10022; &nbsp; &#10038; &nbsp; &#10022;</div><h1 style="font-size:32px;font-family:Georgia,serif;margin:14px 0">{{ title }}</h1>
+<div style="font-size:18px;color:#fcd34d">&#10022; &nbsp; &#10022;</div></td></tr>
+{% elif design == "sunrise" %}
+<tr><td align="center" bgcolor="#ffedd5" style="padding:26px 20px;color:#9a3412">
+<div style="font-size:42px;color:#ea580c">&#9728;</div><h1 style="font-size:32px;margin:10px 0">{{ title }}</h1></td></tr>
+{% elif design == "quiet" %}
+<tr><td style="padding:28px 26px;background:#ecfdf5;border-left:7px solid #0d9488;color:#115e59">
+<h1 style="font: bold 30px Georgia,serif;margin:0">{{ title }}</h1></td></tr>
+{% else %}
+<tr><td bgcolor="#082f49" style="padding:28px 26px;border-bottom:4px solid #0ea5e9;color:white">
+<h1 style="font-size:26px;margin:0">{{ title }}</h1></td></tr>
+{% endif %}
+<tr><td style="padding:26px;font-size:16px;line-height:25px;color:#334155">
+Hello{% if name %} {{ name }}{% endif %},<p style="margin:10px 0 20px">{{ intro }}</p>
+{% if details %}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f0f9ff;border-radius:10px">
+{% for label,value in details %}<tr><td style="padding:12px;font-size:14px;border-bottom:1px solid #dbeafe">{{ label }}</td>
+<td align="right" style="padding:12px;font-weight:bold;color:#082f49;font-size:15px;border-bottom:1px solid #dbeafe">{{ value }}</td></tr>{% endfor %}
+</table>{% else %}Warm wishes,<br><strong>The {{ brand }} team</strong>{% endif %}
+</td></tr>
+<tr><td style="padding:18px 26px;border-top:1px solid #e2e8f0;font-size:13px;line-height:20px;color:#475569">You chose to receive {% if details %}monthly reviews{% else %}holiday greetings{% endif %} from {{ brand }}.<br>
+<a href="{{ preferences }}" style="color:#0369a1">Manage email preferences</a></td></tr>
+</table></td></tr></table></body></html>

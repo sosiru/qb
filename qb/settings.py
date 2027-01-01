@@ -62,6 +62,7 @@ RENTWAVE_URL = _deployment["RENTWAVE_URL"]
 QUICKBILLS_URL = _deployment["QUICKBILLS_URL"]
 RENTWAVE_API_URL = _deployment["RENTWAVE_API_URL"]
 QUICKBILLS_API_URL = _deployment["QUICKBILLS_API_URL"]
+EMAIL_LOGO_URL = deployment.origin(QUICKBILLS_API_URL) + "/static/notifications/quickbills-logo-email.png"
 PAYMENT_SERVICE_URL = _deployment["PAYMENT_SERVICE_URL"]
 NOTIFY_SERVICE_URL = _deployment["NOTIFY_SERVICE_URL"]
 STORAGE_URL = _deployment["STORAGE_URL"]
@@ -357,3 +358,8 @@ LOGGING = {
         },
     },
 }
+
+CELERY_BROKER_URL = os.environ.get("CELERY_BROKER_URL", "memory://")
+CELERY_TIMEZONE = "Africa/Nairobi"
+CELERY_TASK_IGNORE_RESULT = True
+CELERY_TASK_DEFAULT_QUEUE = "quickbills.email"

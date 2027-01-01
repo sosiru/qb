@@ -78,3 +78,25 @@ services:
     ports:
       - "${API_PORT}:8000"
     restart: always
+
+  qb_email_worker:
+    image: *app-image
+    labels:
+      <<: *common-labels
+      observability.component: celery-worker
+    command: celery -A qb.celery:app worker --loglevel=info --concurrency=2
+    environment: &email-env
+      <<: *django-env
+      CELERY_BROKER_URL: ${CELERY_BROKER_URL}
+      QUICKBILLS_BACKGROUND_COMMANDS_ENABLED: "0"
+      QUICKBILLS_FORCE_BACKGROUND_COMMANDS: "0"
+    restart: always
+
+  qb_email_beat:
+    image: *app-image
+    labels:
+      <<: *common-labels
+      observability.component: celery-beat
+    command: celery -A qb.celery:app beat --loglevel=info --schedule=/tmp/qb-email-beat
+    environment: *email-env
+    restart: always

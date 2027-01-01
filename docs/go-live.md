@@ -78,3 +78,21 @@ This filter is defence in depth. **The primary control should be Cloudflare Acce
 allow-list) on the `stage-*` hosts**, so unauthorised traffic never reaches the cluster.
 
 Health: `/healthz` is an unauthenticated liveness probe; `/api/v1/health/` requires a token.
+
+### Customer email schedule
+
+Run one Celery Beat scheduler and the email worker from Compose. Both use the
+QuickBills RabbitMQ namespace supplied by infra. Payment polling stays in the
+web process. The email jobs run only in production.
+
+Customers choose Holiday greetings and Monthly review separately under Settings →
+Notifications. Both start off and also require Email to be on. Changing an email
+address clears both choices. The 09:00 Africa/Nairobi job checks the Kenya calendar
+in the pinned holidays package, without substitute days. Lunar dates can be estimates.
+The 08:00 job on the first of the month summarizes the previous calendar month's
+completed personal wallet activity by currency and direction. It skips shared
+addresses and empty periods.
+
+Scheduled email records in Django admin show one claim per normalized address
+and edition. Accepted means submitted to Notify. Check the provider before
+replaying an interrupted or failed send since it may already have been accepted.

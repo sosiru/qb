@@ -15,8 +15,15 @@ class NotifyBackend(BaseEmailBackend):
             try:
                 if not notifications_dispatch_enabled():
                     raise NotificationDispatchError("Notify URL and API key are required.")
+                html = message.body if message.content_subtype == "html" else ""
+                text = "" if html else message.body
+                for content, mime in getattr(message, "alternatives", ()):
+                    if mime == "text/html":
+                        html = content
                 NotificationInterface().send_email(
-                    message.body, message.to, subject=message.subject,
+                    text, message.to, subject=message.subject,
+                    origin_email={"subject": message.subject, "message": text, "html": html} if html else None,
+                    cc=message.cc, bcc=message.bcc, reply_to=message.reply_to, headers=message.extra_headers,
                     attachments=[
                         {"name": name, "contentType": mime, "contentBytes": base64.b64encode(
                             data.encode() if isinstance(data, str) else data
