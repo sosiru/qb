@@ -32,7 +32,10 @@ Derived in stage/production:
 - `CORS_ALLOWED_ORIGINS` = the QuickBills app origin (the browser calls the api-* host cross-origin); `CSRF_TRUSTED_ORIGINS`
   = the app and API origins (+ `FRONTEND_BASE_URL` if different,
   + `EXTRA_CORS_ALLOWED_ORIGINS` / `EXTRA_CSRF_TRUSTED_ORIGINS`). The Tanzira site only calls `/_activity/`
-  server-side, so it needs no CORS entry. `CORS_ALLOW_ALL_ORIGINS` is ignored outside development.
+  server-side, so it needs no CORS entry. For additional trusted browser clients, set the GitHub Actions
+  environment variable `EXTRA_CORS_ALLOWED_ORIGINS` to comma-separated origins (scheme and host with optional port,
+  no trailing slash). Leave it empty to use only the configured app origins.
+  `CORS_ALLOW_ALL_ORIGINS` is ignored outside development.
 - Secure session/CSRF cookies, `SECURE_PROXY_SSL_HEADER` (X-Forwarded-Proto), HSTS (1 year in production),
   nosniff, `X_FRAME_OPTIONS=DENY`. `SECURE_SSL_REDIRECT` stays off by default: Cloudflare redirects at the edge.
 - `PAYMENT_MICROSERVICE_SANDBOX`, client `simulate` flags and `dev_otp` are never honoured in production.
