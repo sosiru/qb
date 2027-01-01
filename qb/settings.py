@@ -174,6 +174,7 @@ CORS_ALLOW_HEADERS = list(default_headers) + [
     "x-idempotency-key",
     "x-view-as",
     "x-api-key",
+    "x-view-as",
     "ngrok-skip-browser-warning",
 ]
 CORS_PREFLIGHT_MAX_AGE = int(os.environ.get("CORS_PREFLIGHT_MAX_AGE", "86400"))
@@ -241,9 +242,18 @@ ACTIVITY_LOG_RETENTION_DAYS = int(os.environ.get("ACTIVITY_LOG_RETENTION_DAYS", 
 ACTIVITY_LOG_TRUST_FORWARDED = _env_bool("ACTIVITY_LOG_TRUST_FORWARDED", True)
 ACTIVITY_LOG_EXCLUDED_PREFIXES = ("/_activity/", "/static/", "/media/", "/favicon.ico", "/healthz")
 
+# Persistent connections for PostgreSQL: reuse a connection for up to CONN_MAX_AGE seconds instead of reconnecting
+# on every request (production runs gunicorn WSGI gthread workers, where this is safe); health checks drop dead ones.
+# SQLite (local dev/tests) keeps Django's default of closing after each request.
+_DB_ENGINE = os.environ.get("DB_ENGINE", "django.db.backends.sqlite3")
+CONN_MAX_AGE = int(os.environ.get("DB_CONN_MAX_AGE", "60")) if "sqlite" not in _DB_ENGINE else 0
+CONN_HEALTH_CHECKS = "sqlite" not in _DB_ENGINE
+
 DATABASES = {
     "default": {
-        "ENGINE": os.environ.get("DB_ENGINE", "django.db.backends.sqlite3"),
+        "ENGINE": _DB_ENGINE,
+        "CONN_MAX_AGE": CONN_MAX_AGE,
+        "CONN_HEALTH_CHECKS": CONN_HEALTH_CHECKS,
         "NAME": os.environ.get("DB_NAME", str(BASE_DIR / "route_platform.sqlite3")),
         "USER": os.environ.get("DB_USER", ""),
         "PASSWORD": os.environ.get("DB_PASSWORD", ""),
@@ -251,6 +261,20 @@ DATABASES = {
         "PORT": os.environ.get("DB_PORT", ""),
     }
 }
+
+# Cache: Redis when REDIS_URL is set (shared by every gunicorn worker), else per-process memory.
+REDIS_URL = os.environ.get("REDIS_URL", "").strip()
+CACHES = {
+    "default": (
+        {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": REDIS_URL, "TIMEOUT": 300}
+        if REDIS_URL
+        else {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}
+    )
+}
+
+# Compression: Cloudflare compresses every response at the edge (gzip/brotli), and WhiteNoise serves pre-compressed,
+# content-hashed static files with a 1-year immutable Cache-Control. So no GZipMiddleware here (it would spend origin
+# CPU on bodies Cloudflare recompresses anyway, and compressing API responses with secrets invites BREACH).
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},

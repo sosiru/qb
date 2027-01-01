@@ -237,6 +237,16 @@ def _render_string(template, context):
     return Template(template).render(Context(context or {}))
 
 
+def _brand_logo_data_uri():
+    logo_path = Path(__file__).resolve().parent / "static" / "notifications" / "quickbills-logo-email.png"
+    try:
+        return "data:image/png;base64," + base64.b64encode(logo_path.read_bytes()).decode("ascii")
+    except OSError:
+        logger.warning("notification.email.logo_missing path=%s", logo_path)
+        return ""
+
+
+
 def _local_day_bounds(value):
     local_value = timezone.localtime(value or timezone.now())
     start = local_value.replace(hour=0, minute=0, second=0, microsecond=0)

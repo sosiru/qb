@@ -11,11 +11,18 @@ by `resolve()` — a pure function of a mapping, so it is easy to test:
       TANZIRA_SITE_URL    https://www.{DOMAIN}
       RENTWAVE_URL        https://{prefix}rentwave.{DOMAIN}
       QUICKBILLS_URL      https://{prefix}quickbills.{DOMAIN}
-      RENTWAVE_API_URL    {RENTWAVE_URL}/api
-      QUICKBILLS_API_URL  {QUICKBILLS_URL}/api/v1
+      HIFADHI_URL         https://{prefix}hifadhi.{DOMAIN}
+      RENTWAVE_API_URL    https://{prefix}api-rentwave.{DOMAIN}/api        (APIs live on their own api-* hosts)
+      QUICKBILLS_API_URL  https://{prefix}api-quickbills.{DOMAIN}/api/v1
+      HIFADHI_API_URL     https://{prefix}api-hifadhi.{DOMAIN}
       PAYMENT_SERVICE_URL https://{prefix}payment.{DOMAIN}
       NOTIFY_SERVICE_URL  https://{prefix}notify.{DOMAIN}
-      STORAGE_URL         https://{prefix}hifadhi.{DOMAIN}
+      STORAGE_URL         {HIFADHI_API_URL}
+
+    Resulting map (DOMAIN=tanzira.co.ke):
+      production  rentwave / api-rentwave, quickbills / api-quickbills, hifadhi / api-hifadhi, payment, notify, www
+      stage       stage-rentwave / stage-api-rentwave, stage-quickbills / stage-api-quickbills,
+                  stage-hifadhi / stage-api-hifadhi, stage-payment, stage-notify, www (the Tanzira site has no stage host)
 
     DEMO_DATA_ENABLED     default on in development/stage; ALWAYS off in production (a "true" is ignored with a warning)
     PRIVATE_NETWORK_ONLY  default on in stage only; PRIVATE_NETWORK_CIDRS lists the allowed networks
@@ -53,8 +60,10 @@ LOCAL_URLS = {
     "TANZIRA_SITE_URL": "http://localhost:4000",
     "RENTWAVE_URL": "http://localhost:4002",
     "QUICKBILLS_URL": "http://localhost:4001",
+    "HIFADHI_URL": "http://localhost:5000",
     "RENTWAVE_API_URL": "http://localhost:8000/api",
     "QUICKBILLS_API_URL": "http://localhost:8100/api/v1",
+    "HIFADHI_API_URL": "",
     "PAYMENT_SERVICE_URL": "",
     "NOTIFY_SERVICE_URL": "",
     "STORAGE_URL": "",
@@ -174,11 +183,14 @@ def resolve(environ=None):
         pick("TANZIRA_SITE_URL", f"https://www.{domain}")
         pick("RENTWAVE_URL", f"https://{prefix}rentwave.{domain}")
         pick("QUICKBILLS_URL", f"https://{prefix}quickbills.{domain}")
-        pick("RENTWAVE_API_URL", f"{urls['RENTWAVE_URL']}/api")
-        pick("QUICKBILLS_API_URL", f"{urls['QUICKBILLS_URL']}/api/v1")
+        pick("HIFADHI_URL", f"https://{prefix}hifadhi.{domain}")
+        # Each API has its own Cloudflare host (api-*), separate from the website/app host.
+        pick("RENTWAVE_API_URL", f"https://{prefix}api-rentwave.{domain}/api")
+        pick("QUICKBILLS_API_URL", f"https://{prefix}api-quickbills.{domain}/api/v1")
+        pick("HIFADHI_API_URL", f"https://{prefix}api-hifadhi.{domain}")
         pick("PAYMENT_SERVICE_URL", f"https://{prefix}payment.{domain}")
         pick("NOTIFY_SERVICE_URL", f"https://{prefix}notify.{domain}")
-        pick("STORAGE_URL", f"https://{prefix}hifadhi.{domain}")
+        pick("STORAGE_URL", urls["HIFADHI_API_URL"])
 
     demo = parse_bool(get("DEMO_DATA_ENABLED"), default=name != PRODUCTION)
     if name == PRODUCTION and demo:
@@ -204,11 +216,26 @@ def resolve(environ=None):
     )
 
 
+def canonical_urls(name, domain=DEFAULT_DOMAIN):
+    """The official host map for an environment: what resolve() derives when no URL variable overrides it."""
+    return dict(resolve({"ENV": name, "DOMAIN": domain}).urls)
+
+
+def url_overrides(environment):
+    """(key, value, canonical) for every service URL that differs from the official map (go_live --check reports them)."""
+    if environment.is_development:
+        return []
+    canonical = canonical_urls(environment.name, environment.domain)
+    return [(key, environment.urls[key], canonical[key]) for key in URL_KEYS if environment.urls[key] != canonical[key]]
+
+
 def security_settings(environment, environ=None):
     """HTTPS / cookie hardening for stage and production (development keeps Django's defaults)."""
     environ = os.environ if environ is None else environ
     values = {
         "SECURE_PROXY_SSL_HEADER": ("HTTP_X_FORWARDED_PROTO", "https") if environment.trust_proxy_headers else None,
+        # Cloudflare keeps the original Host, so X-Forwarded-Host is only needed behind a proxy that rewrites it.
+        "USE_X_FORWARDED_HOST": environment.trust_proxy_headers and parse_bool(environ.get("USE_X_FORWARDED_HOST"), default=False),
     }
     if environment.is_development:
         return values

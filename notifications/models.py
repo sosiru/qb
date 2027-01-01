@@ -4,6 +4,11 @@ from base.common import NOTIFICATION_CHANNEL_CHOICES, NOTIFICATION_EVENT_TYPE_CH
 from base.utils import generate_uuid
 
 
+class NotificationTemplateManager(models.Manager):
+    def get_by_natural_key(self, code):
+        return self.get(code=code)
+
+
 class NotificationTemplate(TimestampedModel):
     id = models.UUIDField(primary_key=True, default=generate_uuid, editable=False)
     code = models.CharField(max_length=64, unique=True)
@@ -16,10 +21,16 @@ class NotificationTemplate(TimestampedModel):
     default_context = models.JSONField(default=dict, blank=True)
     active = models.BooleanField(default=True)
 
+    # Migrations seed these rows with random ids, so fixtures refer to them by code (see base/fixtures.py).
+    objects = NotificationTemplateManager()
+
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=["event_type", "channel"], name="uniq_notification_template_event_channel"),
         ]
+
+    def natural_key(self):
+        return (self.code,)
 
     def save(self, *args, **kwargs):
         self.default_context = json_safe(self.default_context or {})

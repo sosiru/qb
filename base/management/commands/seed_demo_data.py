@@ -25,9 +25,10 @@ from django.db import transaction
 from django.utils import timezone
 
 from api.models import IntegrationApiKey
+from base.reference_data import seed_payee_presets
 from audit.models import AuditLog
 from base.models import (
-    Bank, Organization, OrganizationInvite, OrganizationMembership, Payee, PayeePreset,
+    Bank, Organization, OrganizationInvite, OrganizationMembership, Payee,
     PaymentBatch, PaymentInstruction, PaymentSchedule,
 )
 from base.services import (
@@ -47,7 +48,12 @@ from qb.environment import demo_data_command
 
 A = User.AccountType
 ROLE = OrganizationMembership.Role
-KES = lambda amount: Decimal(str(amount)).quantize(Decimal("0.01"))  # noqa: E731
+
+
+def KES(amount):
+    """Shillings -> stored minor units (cents): amount_minor fields hold KES x 100, as the API and UI expect."""
+    return (Decimal(str(amount)) * 100).quantize(Decimal("0.01"))
+
 
 # Demo login handed to reviewers: phone + its own password (not the shared demo password).
 DEMO_LOGIN = ("254710956633", "2755", "Stephen Osiru")
@@ -73,19 +79,6 @@ BANKS = [
     ("Equity Bank Kenya", "68"), ("Family Bank", "70"),
 ]
 
-PRESETS = [
-    # label, type, paybill, till, category
-    ("KPLC Prepaid Tokens", "PAYBILL", "888880", "", "electricity"),
-    ("KPLC Postpaid", "PAYBILL", "888888", "", "electricity"),
-    ("Nairobi City Water", "PAYBILL", "444400", "", "water"),
-    ("Zuku Fibre", "PAYBILL", "320320", "", "internet"),
-    ("Safaricom Home Fibre", "PAYBILL", "150501", "", "internet"),
-    ("DStv Kenya", "PAYBILL", "444900", "", "tv_entertainment"),
-    ("GOtv Kenya", "PAYBILL", "423655", "", "tv_entertainment"),
-    ("Social Health Authority", "PAYBILL", "200222", "", "healthcare"),
-    ("KRA iTax", "PAYBILL", "572572", "", "government_taxes"),
-    ("Nairobi County Parking", "PAYBILL", "647647", "", "transport_parking"),
-]
 
 STAFF = [
     ("Joseph Mutua", "254712345601"), ("Lucy Wairimu", "254712345602"), ("Daniel Kiplagat", "254712345603"),
@@ -130,10 +123,7 @@ class Command(BaseCommand):
         call_command("load_banks", stdout=StringIO())
         for name, code in BANKS:  # fallback if the directory file is missing a bank used below
             Bank.objects.get_or_create(code=code, defaults={"name": name})
-        for label, kind, paybill, till, category in PRESETS:
-            PayeePreset.objects.get_or_create(label=label, defaults={
-                "payee_type": kind, "paybill_number": paybill, "till_number": till, "expense_category": category,
-            })
+        seed_payee_presets()
 
         users = {}
         for i, (phone, name, email, kind) in enumerate(USERS):

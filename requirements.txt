@@ -30,6 +30,8 @@ ujson==5.13.0
 wheel==0.47.0
 zope.interface==8.5
 whitenoise==6.11.0
-
+redis==5.2.1
+reportlab==4.2.5
+pillow==13.0.0
 celery==5.6.2
 holidays==0.89
