@@ -1,11 +1,9 @@
-import base64
 import json
 import logging
 import time
 import uuid
 from datetime import timedelta
 from decimal import Decimal
-from pathlib import Path
 from urllib.parse import urlparse
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
@@ -30,6 +28,12 @@ class NotificationDispatchError(Exception):
 class NotificationInterface:
     def __init__(self, *, base_url=None, api_key=None, timeout=None):
         self.base_url = base_url or settings.NOTIFY_URL
+        url = urlparse(self.base_url)
+        path = url.path.rstrip("/")
+        suffix = {"": "/api/core/send-notification/", "/api": "/core/send-notification/",
+                  "/api/core": "/send-notification/", "/api/core/send-notification": "/"}.get(path)
+        if suffix and url.hostname:
+            self.base_url = url._replace(path=path + suffix).geturl()
         self.api_key = api_key or settings.NOTIFY_API_KEY
         self.timeout = timeout or settings.NOTIFY_TIMEOUT_SECONDS
 
@@ -42,22 +46,23 @@ class NotificationInterface:
             template=template or settings.NOTIFY_SMS_TEMPLATE,
         )
 
-    def send_email(self, message, recipients, *, unique_identifier=None, template=None, subject=None):
+    def send_email(self, message, recipients, *, unique_identifier=None, template=None, subject=None, attachments=None, origin_email=None, cc=None, bcc=None, reply_to=None, headers=None):
         return self._send(
             "email",
             message,
             recipients,
             unique_identifier=unique_identifier,
-            template=template or settings.NOTIFY_EMAIL_TEMPLATE,
+            template="" if origin_email else (template or settings.NOTIFY_EMAIL_TEMPLATE),
             subject=subject,
+            attachments=attachments,
+            origin_email=origin_email, cc=cc, bcc=bcc, reply_to=reply_to, headers=headers,
         )
 
-    def _send(self, notification_type, message, recipients, *, unique_identifier=None, template=None, subject=None):
+    def _send(self, notification_type, message, recipients, *, unique_identifier=None, template=None, subject=None, attachments=None, origin_email=None, cc=None, bcc=None, reply_to=None, headers=None):
         logger.info("Starting notification dispatch.")
         if isinstance(recipients, str):
             recipients = [recipients]
         recipients = [r.strip() for r in recipients if r.strip()]
-        logger.info("Recipients: %s", recipients)
         if not recipients:
             logger.error("No recipients provided.")
             raise NotificationDispatchError("No recipients provided.")
@@ -72,6 +77,14 @@ class NotificationInterface:
         }
         if notification_type == "email" and subject:
             context["subject"] = str(subject)
+        if notification_type == "email" and origin_email:
+            context["origin_email"] = origin_email
+        if notification_type == "email":
+            for key, value in (("cc", cc), ("bcc", bcc), ("reply_to", reply_to), ("headers", headers)):
+                if value:
+                    context[key] = value
+        if notification_type == "email" and attachments:
+            context["attachments"] = attachments
         payload = {
             "notification_type": notification_type,
             "template": template,
@@ -95,7 +108,7 @@ class NotificationInterface:
                 self.base_url,
                 headers=headers,
                 json=payload,
-                timeout=self.timeout,
+                timeout=self.timeout, allow_redirects=False,
             )
         except (requests.RequestException, OSError) as e:
             logger.exception("Network error while sending notification.")
@@ -128,6 +141,8 @@ class NotificationInterface:
             if retry_after:
                 reason = f"{reason} (rate limited; retry after {retry_after}s)"
             raise NotificationDispatchError(f"Notification service returned HTTP {status_code}: {reason}")
+        if status_code != 200 or not (result.get("notification_id") or result.get("code") or result.get("status") == "queued"):
+            raise NotificationDispatchError(f"Missing Notify acknowledgement (HTTP {status_code}).")
         if result.get("code") and result.get("code") != "100.000.000":
             raise NotificationDispatchError(result.get("message") or f"Notification service returned code {result.get('code')}.")
         logger.info(
@@ -229,6 +244,7 @@ def _brand_logo_data_uri():
     except OSError:
         logger.warning("notification.email.logo_missing path=%s", logo_path)
         return ""
+
 
 
 def _local_day_bounds(value):
@@ -602,8 +618,10 @@ def _event_view_model(event):
 
     return {
         "brand_name": "QuickBills",
+        "logo_url": settings.EMAIL_LOGO_URL,
         "brand_tagline": "Schedule bills, pay securely, stay ahead",
-        "logo_data_uri": _brand_logo_data_uri(),
+        "code": context.get("otp") if event.event_type in {"LOGIN_OTP", "PASSWORD_RESET"} else None,
+        "expires_in": context.get("expires_in", "10 minutes"),
         "title": title,
         "intro": intro,
         "badge": badge,
@@ -716,9 +734,11 @@ def send_notification_event(event):
     interface = NotificationInterface()
     if event.channel == "EMAIL":
         payload = build_notification_payload(event)
+        subject, text, html = build_email_message(event)
         return interface.send_email(
             payload["context"]["message"],
             event.recipients,
+            origin_email={"subject": subject, "message": text, "html": html},
             unique_identifier=event.unique_identifier,
             subject=payload["context"].get("subject"),
         )

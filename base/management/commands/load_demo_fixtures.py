@@ -1,5 +1,5 @@
 """
-Load fixtures/basic_data.json and then fixtures/demo_data.json into a freshly migrated database.
+
 
     python manage.py migrate && python manage.py load_demo_fixtures
 

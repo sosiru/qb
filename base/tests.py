@@ -1920,7 +1920,7 @@ class QuickBillsPlatformTests(TestCase):
             def raise_for_status(self):
                 return None
 
-        def fake_post(url, headers=None, json=None, timeout=None):
+        def fake_post(url, headers=None, json=None, timeout=None, allow_redirects=False):
             sent_payloads.append(
                 {
                     "url": url,
@@ -1937,14 +1937,15 @@ class QuickBillsPlatformTests(TestCase):
         self.assertEqual(len(sent_payloads), 2)
         self.assertEqual(NotificationEvent.objects.filter(status=NotificationEvent.Status.SENT).count(), 2)
         self.assertEqual({payload["body"]["notification_type"] for payload in sent_payloads}, {"sms", "email"})
-        self.assertEqual({payload["body"]["template"] for payload in sent_payloads}, {"sms_default", "email_default"})
+        self.assertEqual({payload["body"]["template"] for payload in sent_payloads}, {"sms_default", ""})
         self.assertTrue(all(set(payload["body"]) == {
             "notification_type", "template", "unique_identifier", "recipients", "context"
         } for payload in sent_payloads))
         sms_payload = next(payload["body"] for payload in sent_payloads if payload["body"]["notification_type"] == "sms")
         email_payload = next(payload["body"] for payload in sent_payloads if payload["body"]["notification_type"] == "email")
         self.assertEqual(set(sms_payload["context"]), {"message"})
-        self.assertEqual(set(email_payload["context"]), {"message", "subject"})
+        self.assertEqual(set(email_payload["context"]), {"message", "subject", "origin_email"})
+        self.assertTrue(email_payload["context"]["origin_email"]["html"])
         self.assertTrue(email_payload["context"]["subject"])
         self.assertTrue(all(payload["headers"].get("X-API-KEY") == "notify-key" for payload in sent_payloads))
         self.assertEqual(len(mail.outbox), 0)
@@ -2099,7 +2100,7 @@ class QuickBillsPlatformTests(TestCase):
             def raise_for_status(self):
                 return None
 
-        def fake_post(url, headers=None, json=None, timeout=None):
+        def fake_post(url, headers=None, json=None, timeout=None, allow_redirects=False):
             sent_requests.append(
                 {
                     "body": json,
@@ -2174,7 +2175,7 @@ class QuickBillsPlatformTests(TestCase):
             def raise_for_status(self):
                 return None
 
-        def fail_sms_only(url, headers=None, json=None, timeout=None):
+        def fail_sms_only(url, headers=None, json=None, timeout=None, allow_redirects=False):
             channel = json["notification_type"]
             sent_channels.append(channel)
             if channel == "sms":

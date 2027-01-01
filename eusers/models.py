@@ -39,6 +39,8 @@ class User(TimestampedModel, AbstractBaseUser, PermissionsMixin):
     )
     sms_notifications_enabled = models.BooleanField(default=True)
     email_notifications_enabled = models.BooleanField(default=True)
+    holiday_emails = models.BooleanField(default=False)
+    monthly_reviews = models.BooleanField(default=False)
     push_notifications_enabled = models.BooleanField(default=True)
     mfa_enabled = models.BooleanField(default=False)
     payouts_require_owner_approval = models.BooleanField(default=False)

@@ -209,6 +209,8 @@ class UserAdmin(TimestampedAdminMixin, BaseUserAdmin):
                     "mfa_enabled",
                     "sms_notifications_enabled",
                     "email_notifications_enabled",
+                    "holiday_emails",
+                    "monthly_reviews",
                     "push_notifications_enabled",
                 ),
             },

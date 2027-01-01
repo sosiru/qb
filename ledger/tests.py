@@ -224,6 +224,7 @@ class LedgerServiceTests(TestCase):
                 "phone_number": "254700900001",
                 "channel": "MPESA",
                 "reason": "Wallet top-up",
+                "account_reference": payment_request.originator_ref[-12:],
             },
         )
         self.assertEqual(payment_request.request_id, "IN-STK-001")

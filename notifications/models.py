@@ -64,3 +64,14 @@ class NotificationEvent(TimestampedModel):
         self.context = json_safe(self.context or {})
         self.provider_response = json_safe(self.provider_response or {})
         super().save(*args, **kwargs)
+
+
+class ScheduledEmail(models.Model):
+    """Claim before sending so overlapping workers cannot send the same edition twice."""
+    edition = models.CharField(max_length=48)
+    email = models.EmailField()
+    status = models.CharField(max_length=16, default="sending")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["edition", "email"], name="unique_scheduled_recipient")]

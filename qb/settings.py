@@ -62,6 +62,7 @@ RENTWAVE_URL = _deployment["RENTWAVE_URL"]
 QUICKBILLS_URL = _deployment["QUICKBILLS_URL"]
 RENTWAVE_API_URL = _deployment["RENTWAVE_API_URL"]
 QUICKBILLS_API_URL = _deployment["QUICKBILLS_API_URL"]
+EMAIL_LOGO_URL = deployment.origin(QUICKBILLS_API_URL) + "/static/notifications/quickbills-logo-email.png"
 PAYMENT_SERVICE_URL = _deployment["PAYMENT_SERVICE_URL"]
 NOTIFY_SERVICE_URL = _deployment["NOTIFY_SERVICE_URL"]
 STORAGE_URL = _deployment["STORAGE_URL"]
@@ -168,6 +169,7 @@ CORS_ALLOW_METHODS = list(default_methods)
 CORS_ALLOW_HEADERS = list(default_headers) + [
     "idempotency-key",
     "x-idempotency-key",
+    "x-view-as",
     "x-api-key",
     "x-view-as",
     "ngrok-skip-browser-warning",
@@ -336,6 +338,8 @@ NOTIFY_EMAIL_TEMPLATE = os.environ.get("NOTIFY_EMAIL_TEMPLATE", "email_default")
 NOTIFY_LOGIN_SUCCESS_SMS_ENABLED = _env_bool("NOTIFY_LOGIN_SUCCESS_SMS_ENABLED", False)
 
 EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "django.core.mail.backends.smtp.EmailBackend")
+if ENV != deployment.DEVELOPMENT:
+    EMAIL_BACKEND = "notifications.email.NotifyBackend"
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "smtp.gmail.com")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
 EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "1") == "1"
@@ -378,3 +382,8 @@ LOGGING = {
         },
     },
 }
+
+CELERY_BROKER_URL = os.environ.get("CELERY_BROKER_URL", "memory://")
+CELERY_TIMEZONE = "Africa/Nairobi"
+CELERY_TASK_IGNORE_RESULT = True
+CELERY_TASK_DEFAULT_QUEUE = "quickbills.email"

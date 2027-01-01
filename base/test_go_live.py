@@ -399,3 +399,4 @@ class FixtureFileTests(TestCase):
             call_command("go_live", stdout=out)
         self.assertTrue(User.objects.get().check_password("Rotated-S3cret!"))
         self.assertNotIn("Rotated-S3cret!", out.getvalue())
+

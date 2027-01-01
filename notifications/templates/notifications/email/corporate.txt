@@ -1,3 +1,4 @@
+{% autoescape off %}
 {{ brand_name }} - {{ title }}
 {{ brand_tagline }}
 
@@ -7,9 +8,10 @@ Dear {{ user_name }},
 
 {% for label, value in details %}{{ label }}: {{ value }}
 {% endfor %}
-{% if cta_url %}
+{% if cta_url and not code %}
 {{ cta_label }}: {{ cta_url }}
 {% endif %}
 
 Have a question or did not expect this message? Contact us at {{ support_email }}.
 Sent by {{ brand_name }} on {{ sent_at }}.
+{% endautoescape %}

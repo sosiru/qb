@@ -900,7 +900,11 @@ def update_user_profile(user, payload):
         update_fields.append("full_name")
 
     if "email" in payload:
-        user.email = (payload.get("email") or "").strip()
+        email = (payload.get("email") or "").strip()
+        if email.lower() != user.email.lower():
+            user.holiday_emails = user.monthly_reviews = False
+            update_fields.extend(["holiday_emails", "monthly_reviews"])
+        user.email = email
         update_fields.append("email")
 
     if "phone_number" in payload:
@@ -927,6 +931,13 @@ def update_user_profile(user, payload):
         if field_name in payload:
             setattr(user, field_name, bool(payload.get(field_name)))
             update_fields.append(field_name)
+
+    for preference in ("holiday_emails", "monthly_reviews"):
+        if preference in payload:
+            if not isinstance(payload[preference], bool):
+                raise ValidationError(f"{preference} must be a boolean.")
+            setattr(user, preference, payload[preference])
+            update_fields.append(preference)
 
     if "mpesa_withdrawal_phone" in payload:
         phone_number = normalize_phone_number(payload.get("mpesa_withdrawal_phone"))

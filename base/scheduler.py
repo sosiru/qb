@@ -31,12 +31,12 @@ def should_start_scheduler():
     )
     if background_enabled != "1":
         return False
-    if "test" in sys.argv or "migrate" in sys.argv or "makemigrations" in sys.argv:
-        return False
     if not getattr(settings, "BACKGROUND_COMMANDS_ENABLED", True):
         return False
-    if "runserver" in sys.argv:
-        return os.environ.get("RUN_MAIN") == "true"
+    # Container-level FORCE is for the application server. Administrative
+    # commands must never start a second payment worker in their own process.
+    if os.path.basename(sys.argv[0]) in {"manage.py", "django-admin", "django-admin.py", "__main__.py"}:
+        return sys.argv[1:2] == ["runserver"] and os.environ.get("RUN_MAIN") == "true"
     force_background = os.environ.get(
         "QUICKBILLS_FORCE_BACKGROUND_COMMANDS",
         os.environ.get(f"{_LEGACY_ENV_PREFIX}_FORCE_BACKGROUND_COMMANDS", "0"),

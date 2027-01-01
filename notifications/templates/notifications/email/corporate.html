@@ -69,6 +69,16 @@
           </table>
         </td>
       </tr>
+
     </table>
-  </body>
-</html>
+    {% endif %}
+    {% if cta_url %}<p style="margin:24px 0 0"><a href="{{ cta_url }}" style="display:inline-block;background:#075985;color:white;text-decoration:none;font-size:15px;font-weight:bold;border-radius:9px;padding:14px 20px">{{ cta_label }}</a></p>{% endif %}
+    {% endif %}
+  </td></tr>
+  <tr><td style="padding:18px 26px;border-top:1px solid #e2e8f0;font-size:13px;line-height:20px;color:#64748b">
+    <strong style="color:#082f49">QuickBills</strong> &middot; {{ sent_at }}<br>
+    {% if support_email %}Need help? <a style="color:#0369a1" href="mailto:{{ support_email }}">Contact support</a>{% endif %}
+  </td></tr>
+</table>
+</td></tr></table>
+</body></html>

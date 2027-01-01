@@ -230,6 +230,8 @@ def _serialize_user(user):
         "default_payment_mode": user.default_payment_mode,
         "sms_notifications_enabled": user.sms_notifications_enabled,
         "email_notifications_enabled": user.email_notifications_enabled,
+        "holiday_emails": user.holiday_emails,
+        "monthly_reviews": user.monthly_reviews,
         "push_notifications_enabled": user.push_notifications_enabled,
         "mfa_enabled": user.mfa_enabled,
         "payouts_require_owner_approval": user.payouts_require_owner_approval,
