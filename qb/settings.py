@@ -120,8 +120,8 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     # First: refused private-network requests never reach the activity log or the database (see qb/private_network.py).
     "qb.private_network.PrivateNetworkMiddleware",
-    "activity.middleware.ActivityLogMiddleware",
     "corsheaders.middleware.CorsMiddleware",
+    "activity.middleware.ActivityLogMiddleware",
     'whitenoise.middleware.WhiteNoiseMiddleware',
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -167,6 +167,9 @@ CORS_ALLOWED_ORIGIN_REGEXES = _env_list(
 CORS_ALLOW_CREDENTIALS = _env_bool("CORS_ALLOW_CREDENTIALS", True)
 CORS_ALLOW_METHODS = list(default_methods)
 CORS_ALLOW_HEADERS = list(default_headers) + [
+    "cache-control",
+    "pragma",
+    "x-request-id",
     "idempotency-key",
     "x-idempotency-key",
     "x-view-as",
@@ -176,6 +179,8 @@ CORS_ALLOW_HEADERS = list(default_headers) + [
 CORS_PREFLIGHT_MAX_AGE = int(os.environ.get("CORS_PREFLIGHT_MAX_AGE", "86400"))
 CORS_EXPOSE_HEADERS = [
     "content-disposition",
+    "x-request-id",
+    "retry-after",
 ]
 
 if ENV == deployment.DEVELOPMENT:

@@ -16,7 +16,7 @@ DEFAULT_EXCLUDED_PREFIXES = ("/_activity/", "/static/", "/media/", "/favicon.ico
 class ActivityLogMiddleware:
     """Records every request — endpoint, source IP, parameters, body, response and timing — as an ActivityLog.
 
-    Sits first in MIDDLEWARE so it sees the final response (including CSRF/CORS rejections).
+    Runs after network access checks and browser preflight handling.
     Logging never breaks a request: any failure here is logged and swallowed.
     """
 

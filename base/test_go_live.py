@@ -321,7 +321,8 @@ class HostedBrowserTests(SimpleTestCase):
         host = "api-quickbills.tanzira.co.ke"
         conf = load_settings(ENV="production", DJANGO_SECRET_KEY="test", QUICKBILLS_URL=origin,
                              QUICKBILLS_API_URL=f"https://{host}/api/v1")
-        headers = {"authorization", "content-type", "idempotency-key", "x-idempotency-key", "x-view-as"}
+        headers = {"authorization", "content-type", "idempotency-key", "x-idempotency-key", "x-view-as",
+                   "x-request-id", "cache-control", "pragma"}
         with self.settings(ALLOWED_HOSTS=conf["ALLOWED_HOSTS"], CORS_ALLOWED_ORIGINS=conf["CORS_ALLOWED_ORIGINS"],
                            CORS_ALLOWED_ORIGIN_REGEXES=[], CORS_ALLOW_ALL_ORIGINS=False):
             def preflight(site):
@@ -333,3 +334,19 @@ class HostedBrowserTests(SimpleTestCase):
             self.assertEqual(response["Access-Control-Allow-Origin"], origin)
             self.assertTrue(headers <= set(response["Access-Control-Allow-Headers"].lower().split(", ")))
             self.assertNotIn("Access-Control-Allow-Origin", preflight("https://unrelated.example"))
+
+    @override_settings(ACTIVITY_LOG_ENABLED=False, CORS_ALLOW_ALL_ORIGINS=False, CORS_ALLOWED_ORIGIN_REGEXES=[])
+    def test_browser_can_read_api_errors_from_configured_origins_only(self):
+        origin = "https://quickbills.tanzira.co.ke"
+        extra = "https://extra.example"
+        conf = load_settings(ENV="production", DJANGO_SECRET_KEY="test", QUICKBILLS_URL=origin,
+                             EXTRA_CORS_ALLOWED_ORIGINS=extra)
+        with self.settings(CORS_ALLOWED_ORIGINS=conf["CORS_ALLOWED_ORIGINS"]):
+            for site in (origin, extra):
+                response = self.client.get("/api/v1/missing-route/", HTTP_ORIGIN=site)
+                self.assertEqual(response.status_code, 404)
+                self.assertEqual(response["Access-Control-Allow-Origin"], site)
+                exposed = set(response["Access-Control-Expose-Headers"].lower().split(", "))
+                self.assertTrue({"content-disposition", "x-request-id", "retry-after"} <= exposed)
+            denied = self.client.get("/api/v1/missing-route/", HTTP_ORIGIN="https://unrelated.example")
+            self.assertNotIn("Access-Control-Allow-Origin", denied)
