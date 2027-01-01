@@ -370,6 +370,7 @@ class ReportTests(ApiTestCase):
         self.assertIn(b"Jane", response.content)
         self.assertEqual(ReportExport.objects.filter(organization=self.org).count(), 1)
 
+    @override_settings(EMAIL_LOGO_URL="https://api-quickbills.tanzira.co.ke/static/notifications/quickbills-logo-email.png")
     def test_schedule_crud_and_command(self):
         url = f"/api/v1/reports/schedules/?organization_id={self.org.id}"
         payload = {"organization_id": str(self.org.id), "name": "Monthly", "report_type": "by_department", "file_format": "CSV",
@@ -396,6 +397,11 @@ class ReportTests(ApiTestCase):
         self.assertEqual(len(mail.outbox), 2)
         attachments = {m.attachments[0][0].rsplit(".", 1)[1] for m in mail.outbox}
         self.assertEqual(attachments, {"csv", "pdf"})
+        for message in mail.outbox:  # plain text body kept, plus the branded HTML with an absolute logo URL
+            self.assertIn("Attached is your scheduled QuickBills report", message.body)
+            html, mimetype = message.alternatives[0]
+            self.assertEqual(mimetype, "text/html")
+            self.assertIn('<img src="https://api-quickbills.tanzira.co.ke/static/notifications/quickbills-logo-email.png"', html)
         pdf.refresh_from_db()
         self.assertIsNotNone(pdf.last_sent_at)
         self.assertGreater(pdf.next_run_at, timezone.now())

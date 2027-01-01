@@ -14,7 +14,7 @@ from decimal import Decimal, InvalidOperation
 
 from django.conf import settings
 from django.core.exceptions import ValidationError as DjangoValidationError
-from django.core.mail import EmailMessage
+from django.core.mail import EmailMultiAlternatives
 from django.core.validators import validate_email
 from django.db import transaction
 from django.db.models import Count, Q, Sum
@@ -43,6 +43,7 @@ from base.services import (
 )
 from ledger.models import Account, Transaction as LedgerTransaction
 from notifications.models import NotificationEvent
+from notifications.services import render_branded_email_html
 
 from .models import (
     ApprovalPolicy,
@@ -1093,7 +1094,7 @@ def send_scheduled_report(report, now=None):
     date_from, date_to = report_period(report.frequency, now)
     content, file_name, mimetype = render_scheduled_report(report, date_from, date_to)
     workspace = report.organization.name if report.organization_id else (report.owner.full_name or report.owner.phone_number)
-    message = EmailMessage(
+    message = EmailMultiAlternatives(
         subject=f"{report.name} — {workspace} ({date_from:%d %b} to {date_to:%d %b %Y})",
         body=(
             f"Attached is your scheduled QuickBills report “{report.name}” for {workspace}, "
@@ -1102,6 +1103,19 @@ def send_scheduled_report(report, now=None):
         ),
         from_email=settings.DEFAULT_FROM_EMAIL,
         to=list(report.recipients or []),
+    )
+    message.attach_alternative(
+        render_branded_email_html(
+            title=report.name,
+            badge="Scheduled report",
+            intro=(
+                f"Attached is your scheduled QuickBills report for {workspace}, "
+                f"covering {date_from:%d %b %Y} to {date_to:%d %b %Y}. "
+                "You receive this because you are on the report's recipient list. An admin can change it under Reports > Schedules."
+            ),
+            details=[("Workspace", workspace), ("Period", f"{date_from:%d %b %Y} to {date_to:%d %b %Y}"), ("File", file_name)],
+        ),
+        "text/html",
     )
     message.attach(file_name, content, mimetype)
     message.send(fail_silently=False)

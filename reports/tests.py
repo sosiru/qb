@@ -1,7 +1,8 @@
 from datetime import date, datetime, time
 from decimal import Decimal
 
-from django.test import Client, SimpleTestCase, TestCase
+from django.core import mail
+from django.test import Client, SimpleTestCase, TestCase, override_settings
 from django.utils import timezone
 
 from eusers.models import AccessToken, User
@@ -139,6 +140,26 @@ class WalletStatementArithmeticTests(TestCase):
         self.assertIn(b"QuickBills Wallet Statement", pdf)  # PDF metadata title
         self.assertNotIn(b"STATEMENT VERIFIED", pdf)
         self.assertNotIn(b"0 0.64 0.52", pdf)  # old teal
+
+    @override_settings(EMAIL_LOGO_URL="https://api-quickbills.tanzira.co.ke/static/notifications/quickbills-logo-email.png")
+    def test_statement_email_has_branded_html_and_pdf(self):
+        self._seed()
+        token = AccessToken.issue(self.user)[1]
+        response = Client().post(
+            "/api/v1/reports/transactions.statement.email/",
+            data={"email": "amina@example.com", "date_from": "2026-12-01", "date_to": "2026-12-31", "transaction_kind": "statement"},
+            content_type="application/json",
+            HTTP_AUTHORIZATION=f"Bearer {token}",
+        )
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertEqual(len(mail.outbox), 1)
+        message = mail.outbox[0]
+        self.assertEqual(message.body, "Attached is the QuickBills transaction statement you requested.")
+        self.assertEqual(message.attachments[0][2], "application/pdf")
+        html, mimetype = message.alternatives[0]
+        self.assertEqual(mimetype, "text/html")
+        self.assertIn('<img src="https://api-quickbills.tanzira.co.ke/static/notifications/quickbills-logo-email.png"', html)
+        self.assertIn("Amina Otieno", html)
 
     def test_statement_endpoint_and_verification(self):
         self._seed()

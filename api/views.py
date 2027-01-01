@@ -8,7 +8,7 @@ from decimal import Decimal
 
 from django.conf import settings
 from django.core.exceptions import ValidationError as DjangoValidationError
-from django.core.mail import EmailMessage
+from django.core.mail import EmailMultiAlternatives
 from django.core.validators import validate_email
 from django.db import IntegrityError, models, transaction
 from django.utils.cache import patch_cache_control
@@ -82,7 +82,11 @@ from reports.models import ReportExport
 from reports.services import export_transactions_csv_rows, generate_transaction_statement_pdf, record_transaction_export
 from eusers.utils import normalize_phone_number
 from notifications.models import NotificationEvent
-from notifications.services import queue_product_update_notifications, serialize_in_app_notification
+from notifications.services import (
+    queue_product_update_notifications,
+    render_branded_email_html,
+    serialize_in_app_notification,
+)
 
 from .auth import api_view, get_request_data, is_platform_admin, json_error, require_auth
 from corporate.services import assign_payee_department, payee_department_fields, resolve_payee_department
@@ -1557,11 +1561,21 @@ def transaction_statement_email_view(request):
     except DomainError as exc:
         return _handle_domain_error(exc)
 
-    message = EmailMessage(
+    message = EmailMultiAlternatives(
         subject="Your QuickBills transaction statement",
         body="Attached is the QuickBills transaction statement you requested.",
         from_email=settings.DEFAULT_FROM_EMAIL,
         to=[recipient],
+    )
+    message.attach_alternative(
+        render_branded_email_html(
+            title="Your transaction statement",
+            badge="Statement",
+            user_name=request.api_user.full_name or "there",
+            intro="Attached is the QuickBills transaction statement you requested.",
+            details=[("File", file_name)],
+        ),
+        "text/html",
     )
     message.attach(file_name, pdf_bytes, "application/pdf")
     message.send(fail_silently=False)

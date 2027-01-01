@@ -7,6 +7,7 @@ from decimal import Decimal
 from urllib.parse import urlparse
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
+from django.templatetags.static import static
 from django.db import transaction
 from django.template.loader import render_to_string
 from django.template import Template, Context
@@ -85,6 +86,8 @@ class NotificationInterface:
                     context[key] = value
         if notification_type == "email" and attachments:
             context["attachments"] = attachments
+        if notification_type == "email":
+            context["brand"] = email_brand()
         payload = {
             "notification_type": notification_type,
             "template": template,
@@ -237,13 +240,55 @@ def _render_string(template, context):
     return Template(template).render(Context(context or {}))
 
 
-def _brand_logo_data_uri():
-    logo_path = Path(__file__).resolve().parent / "static" / "notifications" / "quickbills-logo-email.png"
-    try:
-        return "data:image/png;base64," + base64.b64encode(logo_path.read_bytes()).decode("ascii")
-    except OSError:
-        logger.warning("notification.email.logo_missing path=%s", logo_path)
-        return ""
+BRAND_NAME = "QuickBills"
+BRAND_TAGLINE = "Schedule bills, pay securely, stay ahead"
+BRAND_COLOR = "#0369a1"
+# Display size: explicit width/height attributes because Outlook ignores CSS max-width.
+EMAIL_LOGO_WIDTH = 168
+EMAIL_LOGO_HEIGHT = 41
+BRANDED_EMAIL_TEMPLATE = "notifications/email/corporate.html"
+
+
+def email_logo_url():
+    """Absolute URL of the email logo PNG (mail clients block data: URIs and skip SVG); settings.EMAIL_LOGO_URL."""
+    return getattr(settings, "EMAIL_LOGO_URL", "") or ""
+
+
+def email_brand():
+    """Brand block sent to the notification bus so it can wrap plain messages in the QuickBills layout."""
+    return {
+        "name": BRAND_NAME,
+        "logo_url": email_logo_url(),
+        "color": BRAND_COLOR,
+        "url": getattr(settings, "FRONTEND_BASE_URL", ""),
+        "width": EMAIL_LOGO_WIDTH,
+    }
+
+
+def branded_email_context(**values):
+    """View model for the branded email template (corporate.html); callers pass title/intro/details/etc."""
+    context = {
+        "brand_name": BRAND_NAME,
+        "brand_tagline": BRAND_TAGLINE,
+        "logo_url": email_logo_url(),
+        "logo_width": EMAIL_LOGO_WIDTH,
+        "logo_height": EMAIL_LOGO_HEIGHT,
+        "title": "QuickBills update",
+        "intro": "",
+        "badge": "QuickBills",
+        "user_name": "there",
+        "details": [],
+        "cta_label": "Open QuickBills",
+        "cta_url": getattr(settings, "FRONTEND_BASE_URL", ""),
+        "support_email": settings.EMAIL_HOST_USER,
+        "sent_at": timezone.localtime(timezone.now()).strftime("%d %b %Y, %I:%M %p"),
+    }
+    context.update(values)
+    return context
+
+
+def render_branded_email_html(**values):
+    return render_to_string(BRANDED_EMAIL_TEMPLATE, branded_email_context(**values))
 
 
 
@@ -336,6 +381,7 @@ def build_notification_payload(event):
             or view_model["title"]
         )
         context["subject"] = str(subject)
+        context["brand"] = email_brand()
     template = (
         settings.NOTIFY_EMAIL_TEMPLATE
         if event.channel == "EMAIL"
@@ -616,22 +662,17 @@ def _event_view_model(event):
     if isinstance(extra_details, list):
         details.extend(tuple(item) for item in extra_details if isinstance(item, (list, tuple)) and len(item) == 2)
 
-    return {
-        "brand_name": "QuickBills",
-        "logo_url": settings.EMAIL_LOGO_URL,
-        "brand_tagline": "Schedule bills, pay securely, stay ahead",
-        "code": context.get("otp") if event.event_type in {"LOGIN_OTP", "PASSWORD_RESET"} else None,
-        "expires_in": context.get("expires_in", "10 minutes"),
-        "title": title,
-        "intro": intro,
-        "badge": badge,
-        "user_name": user_name,
-        "details": [(label, value) for label, value in details if value is not None and value != ""],
-        "cta_label": cta_label,
-        "cta_url": cta_url,
-        "support_email": settings.EMAIL_HOST_USER,
-        "sent_at": timezone.localtime(timezone.now()).strftime("%d %b %Y, %I:%M %p"),
-    }
+    return branded_email_context(
+        code=context.get("otp") if event.event_type in {"LOGIN_OTP", "PASSWORD_RESET"} else None,
+        expires_in=context.get("expires_in", "10 minutes"),
+        title=title,
+        intro=intro,
+        badge=badge,
+        user_name=user_name,
+        details=[(label, value) for label, value in details if value is not None and value != ""],
+        cta_label=cta_label,
+        cta_url=cta_url,
+    )
 
 
 def build_email_message(event):
@@ -639,7 +680,7 @@ def build_email_message(event):
     subject_context = dict(event.context or {})
     subject_context.update(view_model)
     subject = _clean_text((event.context or {}).get("subject")) or _render_string(event.template.subject_template, subject_context) or view_model["title"]
-    html_body = render_to_string("notifications/email/corporate.html", view_model)
+    html_body = render_to_string(BRANDED_EMAIL_TEMPLATE, view_model)
     text_body = render_to_string("notifications/email/corporate.txt", view_model)
     return subject, text_body, html_body
 

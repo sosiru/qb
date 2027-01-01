@@ -19,6 +19,7 @@ from notifications.services import (
     build_email_message,
     build_notification_payload,
     create_all_reminder_notifications,
+    email_logo_url,
     queue_notifications_for_user,
     serialize_in_app_notification,
     validate_notification_configuration,
@@ -1894,6 +1895,8 @@ class QuickBillsPlatformTests(TestCase):
         NOTIFY_SYSTEM="radicrunch",
         EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
         DEFAULT_FROM_EMAIL="QuickBills <mvpmtech@gmail.com>",
+        EMAIL_LOGO_URL="https://api-quickbills.tanzira.co.ke/static/notifications/quickbills-logo-email.png",
+        FRONTEND_BASE_URL="https://quickbills.tanzira.co.ke",
     )
     def test_process_notifications_dispatches_sms_and_email(self):
         user = User.objects.create_user(
@@ -1944,9 +1947,19 @@ class QuickBillsPlatformTests(TestCase):
         sms_payload = next(payload["body"] for payload in sent_payloads if payload["body"]["notification_type"] == "sms")
         email_payload = next(payload["body"] for payload in sent_payloads if payload["body"]["notification_type"] == "email")
         self.assertEqual(set(sms_payload["context"]), {"message"})
-        self.assertEqual(set(email_payload["context"]), {"message", "subject", "origin_email"})
+        self.assertEqual(set(email_payload["context"]), {"message", "subject", "origin_email", "brand"})
         self.assertTrue(email_payload["context"]["origin_email"]["html"])
         self.assertTrue(email_payload["context"]["subject"])
+        self.assertEqual(
+            email_payload["context"]["brand"],
+            {
+                "name": "QuickBills",
+                "logo_url": "https://api-quickbills.tanzira.co.ke/static/notifications/quickbills-logo-email.png",
+                "color": "#0369a1",
+                "url": "https://quickbills.tanzira.co.ke",
+                "width": 168,
+            },
+        )
         self.assertTrue(all(payload["headers"].get("X-API-KEY") == "notify-key" for payload in sent_payloads))
         self.assertEqual(len(mail.outbox), 0)
 
@@ -1990,6 +2003,28 @@ class QuickBillsPlatformTests(TestCase):
         subject, text_body, _ = build_email_message(events[0])
         self.assertIn("New sign-in to your QuickBills account", subject)
         self.assertIn("If this was not you, change your password immediately.", text_body)
+
+    @override_settings(EMAIL_LOGO_URL="https://api-quickbills.tanzira.co.ke/static/notifications/quickbills-logo-email.png")
+    def test_email_logo_is_an_absolute_png_url(self):
+        logo_url = "https://api-quickbills.tanzira.co.ke/static/notifications/quickbills-logo-email.png"
+        self.assertEqual(email_logo_url(), logo_url)
+        user = User.objects.create_user(
+            phone_number="254700000096",
+            password="StrongPass123!",
+            full_name="Logo User",
+            email="logo@example.com",
+            account_type="INDIVIDUAL",
+        )
+        event = queue_notifications_for_user(user, "LOGIN_SUCCESS", {"login_time": "Now"})[0]
+        _, _, html_body = build_email_message(event)
+        self.assertIn(f'<img src="{logo_url}" width="168" height="41"', html_body)
+        self.assertNotIn("data:image", html_body)
+
+        with override_settings(EMAIL_LOGO_URL=""):
+            self.assertEqual(email_logo_url(), "")
+            _, _, html_body = build_email_message(event)
+        self.assertNotIn("<img", html_body)
+        self.assertIn("QuickBills</span>", html_body)  # text wordmark fallback
 
     def test_notifications_use_customer_friendly_language(self):
         user = User.objects.create_user(
@@ -2089,6 +2124,8 @@ class QuickBillsPlatformTests(TestCase):
     @override_settings(
         NOTIFY_SMS_TEMPLATE="sms_default",
         NOTIFY_EMAIL_TEMPLATE="email_default",
+        EMAIL_LOGO_URL="https://api-quickbills.tanzira.co.ke/static/notifications/quickbills-logo-email.png",
+        FRONTEND_BASE_URL="https://quickbills.tanzira.co.ke",
     )
     def test_notification_interface_sends_exact_notify_contract(self):
         sent_requests = []
@@ -2140,7 +2177,16 @@ class QuickBillsPlatformTests(TestCase):
                     "template": "email_default",
                     "unique_identifier": "email-reference",
                     "recipients": ["notify@example.com"],
-                    "context": {"message": "Your email message"},
+                    "context": {
+                        "message": "Your email message",
+                        "brand": {
+                            "name": "QuickBills",
+                            "logo_url": "https://api-quickbills.tanzira.co.ke/static/notifications/quickbills-logo-email.png",
+                            "color": "#0369a1",
+                            "url": "https://quickbills.tanzira.co.ke",
+                            "width": 168,
+                        },
+                    },
                 },
             ],
         )
