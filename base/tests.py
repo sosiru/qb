@@ -1894,7 +1894,7 @@ class QuickBillsPlatformTests(TestCase):
         NOTIFY_API_KEY="notify-key",
         NOTIFY_SYSTEM="radicrunch",
         EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
-        DEFAULT_FROM_EMAIL="QuickBills <mvpmtech@gmail.com>",
+        DEFAULT_FROM_EMAIL="Tanzira Notifications <mvpmtech@gmail.com>",
         EMAIL_LOGO_URL="https://api-quickbills.tanzira.co.ke/static/notifications/quickbills-logo-email.png",
         FRONTEND_BASE_URL="https://quickbills.tanzira.co.ke",
     )
@@ -2198,7 +2198,7 @@ class QuickBillsPlatformTests(TestCase):
         NOTIFY_URL="https://notify.example/api/send",
         NOTIFY_API_KEY="notify-key",
         EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
-        DEFAULT_FROM_EMAIL="QuickBills <mvpmtech@gmail.com>",
+        DEFAULT_FROM_EMAIL="Tanzira Notifications <mvpmtech@gmail.com>",
     )
     def test_sms_dispatch_failure_does_not_break_notification_worker(self):
         user = User.objects.create_user(
